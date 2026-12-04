@@ -6,6 +6,7 @@ module it.uniroma2.partyflow {
     requires java.sql;
     requires com.opencsv;
     requires jbcrypt;
+    requires jdk.jdi;
 
 
     // Without this, JavaFX cannot instantiate GuiApplication.

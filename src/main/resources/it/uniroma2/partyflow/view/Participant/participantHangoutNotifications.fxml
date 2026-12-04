@@ -1,66 +1,100 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
-<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.uniroma2.partyflow.graphic_controllers.gui.p_graphic_controllers.PHangoutNotificationsGraphicControllerGUI">
    <center>
-      <AnchorPane prefHeight="462.0" prefWidth="726.0" style="-fx-background-color: #F6F7F9;" BorderPane.alignment="CENTER">
-         <children>
-            <Button alignment="TOP_LEFT" layoutX="16.0" layoutY="353.0" mnemonicParsing="false" prefHeight="58.0" prefWidth="674.0" style="-fx-font-weight: bold; -fx-background-color: #F6F7F9; -fx-border-color: #BEC7D3; -fx-border-width: 1.5; -fx-background-radius: 15; -fx-border-radius: 15; -fx-font-size: 27;" text="Hangout Planning Completion Notifications" textAlignment="CENTER" textFill="#153A5F" wrapText="true">
-               <font>
-                  <Font size="27.0" />
-               </font>
-            </Button>
-            <Button alignment="TOP_LEFT" layoutX="16.0" layoutY="189.0" mnemonicParsing="false" prefHeight="58.0" prefWidth="572.0" style="-fx-font-weight: bold; -fx-background-color: #F6F7F9; -fx-border-color: #BEC7D3; -fx-border-width: 1.5; -fx-background-radius: 15; -fx-border-radius: 15; -fx-font-size: 27;" text="Hangout Management Notifications" textAlignment="CENTER" textFill="#153A5F" wrapText="true">
-               <font>
-                  <Font size="27.0" />
-               </font>
-            </Button>
-            <Button alignment="TOP_LEFT" layoutX="16.0" layoutY="106.0" mnemonicParsing="false" prefHeight="58.0" prefWidth="256.0" style="-fx-font-weight: bold; -fx-background-color: #F6F7F9; -fx-border-color: #BEC7D3; -fx-border-width: 1.5; -fx-background-radius: 15; -fx-border-radius: 15; -fx-font-size: 27;" text="Invitations" textAlignment="CENTER" textFill="#153A5F" wrapText="true">
-               <font>
-                  <Font size="27.0" />
-               </font>
-            </Button>
-            <Button alignment="TOP_LEFT" layoutX="16.0" layoutY="272.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="582.0" style="-fx-font-weight: bold; -fx-background-color: #F6F7F9; -fx-border-color: #BEC7D3; -fx-border-width: 1.5; -fx-background-radius: 15; -fx-border-radius: 15; -fx-font-size: 27;" text="Hangout Plan Proposal Notifications" textAlignment="CENTER" textFill="#153A5F" wrapText="true">
-               <font>
-                  <Font size="27.0" />
-               </font>
-            </Button>
-            <Button alignment="TOP_LEFT" layoutX="16.0" layoutY="28.0" mnemonicParsing="false" prefHeight="63.0" prefWidth="255.0" style="-fx-font-weight: bold; -fx-background-color: #F6F7F9; -fx-border-color: #BEC7D3; -fx-border-width: 1.5; -fx-background-radius: 15; -fx-border-radius: 15; -fx-font-size: 27;" text="Reminders" textAlignment="CENTER" textFill="#153A5F" wrapText="true">
-               <font>
-                  <Font size="27.0" />
-               </font>
-            </Button>
-            <Label alignment="CENTER" layoutX="178.0" layoutY="35.0" prefHeight="46.0" prefWidth="76.0" style="-fx-font-weight: bold; -fx-background-radius: 5; -fx-border-radius: 5; -fx-background-color: #2978DE; -fx-border-color: #2978DE; -fx-border-width: 3;" text="num" textFill="#f6f7f9">
-               <font>
-                  <Font size="27.0" />
-               </font>
-            </Label>
-            <Label alignment="CENTER" layoutX="180.0" layoutY="112.0" prefHeight="46.0" prefWidth="76.0" style="-fx-font-weight: bold; -fx-background-radius: 5; -fx-border-radius: 5; -fx-background-color: #2978DE; -fx-border-color: #2978DE; -fx-border-width: 3;" text="num" textFill="#f6f7f9">
-               <font>
-                  <Font size="27.0" />
-               </font>
-            </Label>
-            <Label alignment="CENTER" layoutX="499.0" layoutY="195.0" prefHeight="46.0" prefWidth="76.0" style="-fx-font-weight: bold; -fx-background-radius: 5; -fx-border-radius: 5; -fx-background-color: #2978DE; -fx-border-color: #2978DE; -fx-border-width: 3;" text="num" textFill="#f6f7f9">
-               <font>
-                  <Font size="27.0" />
-               </font>
-            </Label>
-            <Label alignment="CENTER" layoutX="505.0" layoutY="278.0" prefHeight="46.0" prefWidth="76.0" style="-fx-font-weight: bold; -fx-background-radius: 5; -fx-border-radius: 5; -fx-background-color: #2978DE; -fx-border-color: #2978DE; -fx-border-width: 3;" text="num" textFill="#f6f7f9">
-               <font>
-                  <Font size="27.0" />
-               </font>
-            </Label>
-            <Label alignment="CENTER" layoutX="598.0" layoutY="359.0" prefHeight="46.0" prefWidth="76.0" style="-fx-font-weight: bold; -fx-background-radius: 5; -fx-border-radius: 5; -fx-background-color: #2978DE; -fx-border-color: #2978DE; -fx-border-width: 3;" text="num" textFill="#f6f7f9">
-               <font>
-                  <Font size="27.0" />
-               </font>
-            </Label>
-         </children>
-      </AnchorPane>
+      <VBox alignment="CENTER" spacing="18.0" style="-fx-background-color: #F6F7F9;" BorderPane.alignment="CENTER">
+
+         <padding>
+            <Insets bottom="25" left="35" right="35" top="25" />
+         </padding>
+
+         <!-- Reminders -->
+         <HBox alignment="CENTER_LEFT" maxHeight="60" minHeight="60" prefHeight="60" spacing="15" style="-fx-background-color: white;                    -fx-background-radius: 15;                    -fx-border-color: #BEC7D3;                    -fx-border-width: 1.5;                    -fx-border-radius: 15;">
+
+            <padding>
+               <Insets left="20" right="15" />
+            </padding>
+
+            <Label maxWidth="Infinity" style="-fx-font-size: 21; -fx-font-weight: bold;" text="Reminders" textFill="#153A5F" wrapText="true" HBox.hgrow="ALWAYS" />
+
+            <Label alignment="CENTER" maxWidth="60" minWidth="60" prefHeight="40" prefWidth="60" style="-fx-background-color: #2978DE;                        -fx-background-radius: 8;                        -fx-font-size: 20;                        -fx-font-weight: bold;" text="0" textFill="#F6F7F9" />
+
+            <Button maxWidth="170" minWidth="170" mnemonicParsing="false" onMouseClicked="#viewHangoutReminders" prefHeight="40" prefWidth="170" style="-fx-background-color: #2978DE;                         -fx-background-radius: 8;                         -fx-text-fill: #F6F7F9;                         -fx-font-size: 17;                         -fx-font-weight: bold;                         -fx-cursor: hand;" text="View Reminders" />
+
+         </HBox>
+
+         <!-- Invitations -->
+         <HBox alignment="CENTER_LEFT" maxHeight="60" minHeight="60" prefHeight="60" spacing="15" style="-fx-background-color: white;                    -fx-background-radius: 15;                    -fx-border-color: #BEC7D3;                    -fx-border-width: 1.5;                    -fx-border-radius: 15;">
+
+            <padding>
+               <Insets left="20" right="15" />
+            </padding>
+
+            <Label maxWidth="Infinity" style="-fx-font-size: 21; -fx-font-weight: bold;" text="Invitations" textFill="#153A5F" wrapText="true" HBox.hgrow="ALWAYS" />
+
+            <Label alignment="CENTER" maxWidth="60" minWidth="60" prefHeight="40" prefWidth="60" style="-fx-background-color: #2978DE;                        -fx-background-radius: 8;                        -fx-font-size: 20;                        -fx-font-weight: bold;" text="0" textFill="#F6F7F9" />
+
+            <Button maxWidth="170" minWidth="170" mnemonicParsing="false" onMouseClicked="#viewHangoutInvitations" prefHeight="40" prefWidth="170" style="-fx-background-color: #2978DE;                         -fx-background-radius: 8;                         -fx-text-fill: #F6F7F9;                         -fx-font-size: 17;                         -fx-font-weight: bold;                         -fx-cursor: hand;" text="View Invitations" />
+
+         </HBox>
+
+         <!-- Hangout Management Notifications -->
+         <HBox alignment="CENTER_LEFT" maxHeight="60" minHeight="60" prefHeight="60" spacing="15" style="-fx-background-color: white;                    -fx-background-radius: 15;                    -fx-border-color: #BEC7D3;                    -fx-border-width: 1.5;                    -fx-border-radius: 15;">
+
+            <padding>
+               <Insets left="20" right="15" />
+            </padding>
+
+            <Label maxWidth="Infinity" style="-fx-font-size: 21; -fx-font-weight: bold;" text="Hangout Management Notifications" textFill="#153A5F" wrapText="true" HBox.hgrow="ALWAYS" />
+
+            <Label alignment="CENTER" maxWidth="60" minWidth="60" prefHeight="40" prefWidth="60" style="-fx-background-color: #2978DE;                        -fx-background-radius: 8;                        -fx-font-size: 20;                        -fx-font-weight: bold;" text="0" textFill="#F6F7F9" />
+
+            <Button maxWidth="170" minWidth="170" mnemonicParsing="false" onMouseClicked="#viewHangoutManagementNotifications" prefHeight="40" prefWidth="170" style="-fx-background-color: #2978DE;                         -fx-background-radius: 8;                         -fx-text-fill: #F6F7F9;                         -fx-font-size: 17;                         -fx-font-weight: bold;                         -fx-cursor: hand;" text="View Updates" />
+
+         </HBox>
+
+         <!-- Hangout Plan Proposal Notifications -->
+         <HBox alignment="CENTER_LEFT" maxHeight="60" minHeight="60" prefHeight="60" spacing="15" style="-fx-background-color: white;                    -fx-background-radius: 15;                    -fx-border-color: #BEC7D3;                    -fx-border-width: 1.5;                    -fx-border-radius: 15;">
+
+            <padding>
+               <Insets left="20" right="15" />
+            </padding>
+
+            <Label maxWidth="Infinity" style="-fx-font-size: 21; -fx-font-weight: bold;" text="Hangout Plan Proposal Notifications" textFill="#153A5F" wrapText="true" HBox.hgrow="ALWAYS" />
+
+            <Label alignment="CENTER" maxWidth="60" minWidth="60" prefHeight="40" prefWidth="60" style="-fx-background-color: #2978DE;                        -fx-background-radius: 8;                        -fx-font-size: 20;                        -fx-font-weight: bold;" text="0" textFill="#F6F7F9" />
+
+            <Button maxWidth="170" minWidth="170" mnemonicParsing="false" onMouseClicked="#viewHangoutPlanProposalNotifications" prefHeight="40" prefWidth="170" style="-fx-background-color: #2978DE;                         -fx-background-radius: 8;                         -fx-text-fill: #F6F7F9;                         -fx-font-size: 17;                         -fx-font-weight: bold;                         -fx-cursor: hand;" text="View Proposals" />
+
+         </HBox>
+
+         <!-- Hangout Planning Completion Notifications -->
+         <HBox alignment="CENTER_LEFT" maxHeight="60" minHeight="60" prefHeight="60" spacing="15" style="-fx-background-color: white;                    -fx-background-radius: 15;                    -fx-border-color: #BEC7D3;                    -fx-border-width: 1.5;                    -fx-border-radius: 15;">
+
+            <padding>
+               <Insets left="20" right="15" />
+            </padding>
+
+            <Label maxHeight="Infinity" maxWidth="Infinity" minHeight="0" style="-fx-font-size: 19; -fx-font-weight: bold;" text="Hangout Planning Completion Notifications" textFill="#153A5F" wrapText="true" HBox.hgrow="ALWAYS" />
+
+            <Label alignment="CENTER" maxWidth="60" minWidth="60" prefHeight="40" prefWidth="60" style="-fx-background-color: #2978DE;                        -fx-background-radius: 8;                        -fx-font-size: 20;                        -fx-font-weight: bold;" text="0" textFill="#F6F7F9" />
+
+            <Button maxWidth="170" minWidth="170" mnemonicParsing="false" onMouseClicked="#viewHangoutPlanningCompletionNotifications" prefHeight="40" prefWidth="170" style="-fx-background-color: #2978DE;                         -fx-background-radius: 8;                         -fx-text-fill: #F6F7F9;                         -fx-font-size: 17;                         -fx-font-weight: bold;                         -fx-cursor: hand;" text="View Plans" />
+
+         </HBox>
+
+      </VBox>
    </center>
+
    <bottom>
       <!-- Navigation bar -->
       <fx:include source="../view_in_common/navigationBar.fxml" />

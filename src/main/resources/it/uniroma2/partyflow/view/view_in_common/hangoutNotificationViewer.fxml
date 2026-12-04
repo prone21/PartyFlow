@@ -1,16 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
-<?import javafx.scene.text.*?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.uniroma2.partyflow.graphic_controllers.gui.graphic_controllers_in_common.HangoutNotificationViewerGUI">
    <center>
       <AnchorPane prefHeight="462.0" prefWidth="726.0" style="-fx-background-color: #f6f7f9;" BorderPane.alignment="CENTER">
          <children>
             <ScrollPane fitToWidth="true" hbarPolicy="NEVER" layoutX="50.0" layoutY="27.0" prefHeight="400.0" prefWidth="700.0" style="-fx-background-color: #F6F7F9; -fx-border-color: rgba(21,58,95,0.15);">
                <content>
-                  <VBox prefHeight="498.0" prefWidth="685.0" style="-fx-background-color: #F6F7F9;" />
+                  <VBox fx:id="notificationsContainer" prefHeight="498.0" prefWidth="685.0" style="-fx-background-color: #F6F7F9;" />
                </content>
             </ScrollPane>
          </children>

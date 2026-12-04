@@ -10,12 +10,12 @@
    <children>
       <AnchorPane prefHeight="80.0" prefWidth="373.0" style="-fx-background-color: transparent; -fx-border-width: 0;">
          <children>
-            <Label layoutX="28.0" layoutY="3.0" prefHeight="74.0" prefWidth="133.0" style="-fx-font-weight: bold; -fx-text-fill: #153A5F;" text="Label" textFill="#f6f7f9">
+            <Label fx:id="notificationLabel" layoutX="28.0" layoutY="3.0" prefHeight="74.0" prefWidth="133.0" style="-fx-font-weight: bold; -fx-text-fill: #153A5F;" text="Label" textFill="#f6f7f9">
                <font>
                   <Font size="40.0" />
                </font>
             </Label>
-            <Button layoutX="236.0" layoutY="19.0" mnemonicParsing="false" prefHeight="32.0" prefWidth="114.0" style="-fx-background-radius: 20; -fx-border-radius: 20; -fx-background-color: #2978DE; -fx-font-weight: bold; -fx-border-width: 1; -fx-background-insets: 0; -fx-border-insets: 0; -fx-text-fill: #F6F7F9; -fx-font-size: 20;" text="button" textFill="#f6f7f9">
+            <Button fx:id="notificationButton" layoutX="236.0" layoutY="19.0" mnemonicParsing="false" prefHeight="32.0" prefWidth="114.0" style="-fx-background-radius: 20; -fx-border-radius: 20; -fx-background-color: #2978DE; -fx-font-weight: bold; -fx-border-width: 1; -fx-background-insets: 0; -fx-border-insets: 0; -fx-text-fill: #F6F7F9; -fx-font-size: 20;" text="button" textFill="#f6f7f9">
                <font>
                   <Font size="20.0" />
                </font>
