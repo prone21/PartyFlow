@@ -37,8 +37,7 @@ public interface UserDaoInterface {
      * provided login credentials.
      *
      * @param cred the credentials used to identify the user
-     * @return the account type associated with the user,
-     *         or null if no matching account is found
+     * @return the account type of the authenticated user
      * @throws PersistenceServiceUnavailableException if the
      *         persistence service is unavailable
      * @throws EntityNotFound if no matching account is found
@@ -63,6 +62,7 @@ public interface UserDaoInterface {
      * required by the operation
      * @throws PersistenceGenericException if an unexpected persistence error occurs
      * @throws EntityNotFound if no matching account is found
+     * @throws PersistenceConstraintViolationException if a persistence constraint is violated
      */
 
     User retriveUserByEmail(String email) throws PersistenceServiceUnavailableException, InvalidPersistenceTypeException, PersistenceGenericException, EntityNotFound, PersistenceConstraintViolationException;
