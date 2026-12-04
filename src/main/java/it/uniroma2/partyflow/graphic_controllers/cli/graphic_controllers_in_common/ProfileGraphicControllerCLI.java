@@ -1,6 +1,6 @@
 package it.uniroma2.partyflow.graphic_controllers.cli.graphic_controllers_in_common;
 
-import it.uniroma2.partyflow.app_controllers.ProfileController;
+import it.uniroma2.partyflow.app_controllers.ManageProfileController;
 import it.uniroma2.partyflow.beans.UserBean;
 import it.uniroma2.partyflow.errorhandlers.HandlerSystemError;
 import it.uniroma2.partyflow.errorhandlers.handlerui.HandlerCLIError;
@@ -25,7 +25,7 @@ public class ProfileGraphicControllerCLI {
     private final ConsolePrinter printer = ConsolePrinter.getInstance();
     private final ConsoleReader consoleReader = ConsoleReader.getInstance();
 
-    private final ProfileController profileController = new ProfileController();
+    private final ManageProfileController manageProfileController = new ManageProfileController();
 
     /**
      * Displays the user profile and processes the user's input.
@@ -105,7 +105,7 @@ public class ProfileGraphicControllerCLI {
      */
     private void showProfile()  {
         try{
-            UserBean user = this.profileController.retriveProfile();
+            UserBean user = this.manageProfileController.retriveProfile();
 
             printer.println();
             printer.println("--- PERSONAL INFORMATION ---");
@@ -158,7 +158,7 @@ public class ProfileGraphicControllerCLI {
      * back to the initial menu.</p>
      */
     private void logOut() {
-        this.profileController.logOut();
+        this.manageProfileController.logOut();
         printer.println();
     }
 }

@@ -1,6 +1,6 @@
 package it.uniroma2.partyflow.graphic_controllers.gui.graphic_controllers_in_common;
 
-import it.uniroma2.partyflow.app_controllers.ProfileController;
+import it.uniroma2.partyflow.app_controllers.ManageProfileController;
 import it.uniroma2.partyflow.beans.UserBean;
 import it.uniroma2.partyflow.errorhandlers.HandlerSystemError;
 import it.uniroma2.partyflow.errorhandlers.handlerui.HandlerJavaFxGUIError;
@@ -48,7 +48,7 @@ public class ProfileGraphicControllerGUI {
     private Label roleBadgeLabel;
     // --------------------------------
 
-    private final ProfileController profileController =  new ProfileController();
+    private final ManageProfileController manageProfileController =  new ManageProfileController();
 
     /**
      * Initializes the profile view with the authenticated user's information.
@@ -66,7 +66,7 @@ public class ProfileGraphicControllerGUI {
     @FXML
     public void initialize(){
         try{
-            UserBean user = this.profileController.retriveProfile();
+            UserBean user = this.manageProfileController.retriveProfile();
 
             nameLabel.setText(user.getName());
             surnameLabel.setText(user.getSurname());
@@ -119,7 +119,7 @@ public class ProfileGraphicControllerGUI {
     @FXML
     public void logOut(){
         try {
-            this.profileController.logOut();
+            this.manageProfileController.logOut();
             GUINavigatorSingleton nav = GUINavigatorSingleton.getInstance();
             nav.goToView("/it/uniroma2/partyflow/view/view_in_common/firstScene.fxml");
         }
