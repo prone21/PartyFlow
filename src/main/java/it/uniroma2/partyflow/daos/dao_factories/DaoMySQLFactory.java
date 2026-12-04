@@ -1,6 +1,12 @@
 package it.uniroma2.partyflow.daos.dao_factories;
 
+import it.uniroma2.partyflow.daos.dao_interfaces.HangoutDaoInterface;
+import it.uniroma2.partyflow.daos.dao_interfaces.HangoutOpinionDaoInterface;
+import it.uniroma2.partyflow.daos.dao_interfaces.HangoutPlanProposalDaoInterface;
 import it.uniroma2.partyflow.daos.dao_interfaces.UserDaoInterface;
+import it.uniroma2.partyflow.daos.dao_mysql.HangoutDaoMySQL;
+import it.uniroma2.partyflow.daos.dao_mysql.HangoutOpinionDaoMySQL;
+import it.uniroma2.partyflow.daos.dao_mysql.HangoutPlanProposalDaoMySQL;
 import it.uniroma2.partyflow.daos.dao_mysql.UserDaoMySQL;
 import it.uniroma2.partyflow.errorhandlers.HandlerSystemError;
 
@@ -34,4 +40,14 @@ public class DaoMySQLFactory extends DaoAbstractFactory {
         return new UserDaoMySQL();
     }
 
+    @Override
+    public HangoutOpinionDaoInterface getHangoutOpinionDao(){
+        return new HangoutOpinionDaoMySQL();
+    }
+
+    @Override
+    public HangoutPlanProposalDaoInterface getHangoutPlanProposalDao(){return new HangoutPlanProposalDaoMySQL();}
+
+    @Override
+    public HangoutDaoInterface getHangoutDao(){return new HangoutDaoMySQL();}
 }
