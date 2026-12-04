@@ -46,6 +46,7 @@ public class HangoutDaoCSV implements HangoutDaoInterface {
     @Override
     public int numOfTiesToResolve(String partyPlannerEmail) throws PersistenceConstraintViolationException, PersistenceServiceUnavailableException {
 
+        // Use CSVReaderHeaderAware to access column values by header name rather than by index.
         try(CSVReaderHeaderAware reader = new CSVReaderHeaderAware(new FileReader(filePath))){
                 int numOfTies = 0;
 
@@ -84,8 +85,10 @@ public class HangoutDaoCSV implements HangoutDaoInterface {
      * @throws PersistenceConstraintViolationException if a CSV record fails validation
      */
     public Set<String> retriveHangoutNames(String partyPlannerEmail) throws PersistenceServiceUnavailableException, PersistenceConstraintViolationException {
+        // Use a Set to ensure uniqueness and efficiently check membership.
         Set<String> hangoutNames = new HashSet<>();
 
+        // Use CSVReaderHeaderAware to access column values by header name rather than by index.
         try (CSVReaderHeaderAware reader = new CSVReaderHeaderAware(
                    new FileReader(filePath))) {
 
