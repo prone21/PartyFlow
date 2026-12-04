@@ -1,31 +1,11 @@
-﻿proposal,participant,date,time
-Aperitivo 2026,chiara.mancini@partyflow.test,2026-09-14,17:00:00
-Aperitivo 2026,luca.ferrari@partyflow.test,2026-09-14,17:00:00
-Aperitivo 2026,matteo.greco@partyflow.test,2026-09-14,17:00:00
-Aperitivo 2026,paolo.gallo@partyflow.test,2026-09-14,17:00:00
-Aperitivo 2026,sara.esposito@partyflow.test,2026-09-14,17:00:00
-Bowling Night 2026,chiara.mancini@partyflow.test,2026-09-12,10:30:00
-Bowling Night 2026,luca.ferrari@partyflow.test,2026-09-12,10:30:00
-Bowling Night 2026,matteo.greco@partyflow.test,2026-09-12,10:30:00
-Bowling Night 2026,paolo.gallo@partyflow.test,2026-09-12,10:30:00
-Bowling Night 2026,sara.esposito@partyflow.test,2026-09-12,10:30:00
-Cinema Night 2026,chiara.mancini@partyflow.test,2026-09-08,11:00:00
-Cinema Night 2026,luca.ferrari@partyflow.test,2026-09-08,11:00:00
-Cinema Night 2026,matteo.greco@partyflow.test,2026-09-08,11:00:00
-Cinema Night 2026,paolo.gallo@partyflow.test,2026-09-08,11:00:00
-Cinema Night 2026,sara.esposito@partyflow.test,2026-09-08,11:00:00
-Escape Room 2026,chiara.mancini@partyflow.test,2026-09-10,12:00:00
-Escape Room 2026,luca.ferrari@partyflow.test,2026-09-10,12:00:00
-Escape Room 2026,matteo.greco@partyflow.test,2026-09-10,12:00:00
-Escape Room 2026,paolo.gallo@partyflow.test,2026-09-10,12:00:00
-Escape Room 2026,sara.esposito@partyflow.test,2026-09-10,12:00:00
-Halloween 2026,chiara.mancini@partyflow.test,2026-10-20,10:00:00
-Halloween 2026,luca.ferrari@partyflow.test,2026-10-20,10:00:00
-Halloween 2026,matteo.greco@partyflow.test,2026-10-20,10:00:00
-Halloween 2026,paolo.gallo@partyflow.test,2026-10-20,10:00:00
-Halloween 2026,sara.esposito@partyflow.test,2026-10-20,10:00:00
-Pizza Night 2026,chiara.mancini@partyflow.test,2026-09-04,09:30:00
-Pizza Night 2026,luca.ferrari@partyflow.test,2026-09-04,09:30:00
-Pizza Night 2026,matteo.greco@partyflow.test,2026-09-04,09:30:00
-Pizza Night 2026,paolo.gallo@partyflow.test,2026-09-04,09:30:00
-Pizza Night 2026,sara.esposito@partyflow.test,2026-09-04,09:30:00
+proposal,participant,receptionDate,receptionTime,viewingDate,viewingTime
+Pizza Night,marco@gmail.com,2026-11-27,09:00:00,2026-11-27,10:00:00
+Cinema Night,andrea@gmail.com,2026-11-28,10:00:00,2026-11-28,11:00:00
+Pizza Night,luca@gmail.com,2026-11-27,09:00:00,2026-11-27,10:30:00
+Cinema Night,francesca@gmail.com,2026-11-28,10:00:00,2026-11-28,11:30:00
+Pizza Night,anna@gmail.com,2026-11-27,09:00:00,2026-11-27,11:00:00
+Cinema Night,davide@gmail.com,2026-11-28,10:00:00,2026-11-28,12:00:00
+Pizza Night,matteo@gmail.com,2026-11-27,09:00:00,2026-11-27,11:30:00
+Cinema Night,chiara@gmail.com,2026-11-28,10:00:00,2026-11-28,12:30:00
+Pizza Night,sara@gmail.com,2026-11-27,09:00:00,2026-11-27,12:00:00
+Cinema Night,paolo@gmail.com,2026-11-28,10:00:00,2026-11-28,13:00:00
