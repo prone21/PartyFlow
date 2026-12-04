@@ -1,5 +1,8 @@
 package it.uniroma2.partyflow.daos.dao_factories;
 
+import it.uniroma2.partyflow.daos.dao_interfaces.HangoutDaoInterface;
+import it.uniroma2.partyflow.daos.dao_interfaces.HangoutOpinionDaoInterface;
+import it.uniroma2.partyflow.daos.dao_interfaces.HangoutPlanProposalDaoInterface;
 import it.uniroma2.partyflow.daos.dao_interfaces.UserDaoInterface;
 import it.uniroma2.partyflow.enums.PersistenceType;
 import it.uniroma2.partyflow.errorhandlers.HandlerSystemError;
@@ -42,5 +45,9 @@ public abstract class DaoAbstractFactory {
 
     public abstract UserDaoInterface getUserDao();
 
+    public abstract HangoutOpinionDaoInterface getHangoutOpinionDao();
+    public abstract HangoutDaoInterface getHangoutDao();
+
+    public abstract HangoutPlanProposalDaoInterface getHangoutPlanProposalDao();
 
 }

@@ -1,6 +1,9 @@
 package it.uniroma2.partyflow.daos.dao_factories;
 
 import it.uniroma2.partyflow.daos.dao_inmemory.UserDaoInMemory;
+import it.uniroma2.partyflow.daos.dao_interfaces.HangoutDaoInterface;
+import it.uniroma2.partyflow.daos.dao_interfaces.HangoutOpinionDaoInterface;
+import it.uniroma2.partyflow.daos.dao_interfaces.HangoutPlanProposalDaoInterface;
 import it.uniroma2.partyflow.daos.dao_interfaces.UserDaoInterface;
 import it.uniroma2.partyflow.errorhandlers.HandlerSystemError;
 
@@ -33,6 +36,21 @@ public class DaoInMemoryFactory extends DaoAbstractFactory {
     @Override
     public UserDaoInterface getUserDao(){
         return new UserDaoInMemory();
+    }
+
+    @Override
+    public HangoutOpinionDaoInterface getHangoutOpinionDao(){
+        return null;
+    }
+
+    @Override
+    public HangoutDaoInterface getHangoutDao(){
+        return null;
+    }
+
+    @Override
+    public HangoutPlanProposalDaoInterface getHangoutPlanProposalDao(){
+        return null;
     }
 
 }
