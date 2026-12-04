@@ -11,10 +11,7 @@ import it.uniroma2.partyflow.utilities.CSVDaoHelper;
 
 import java.io.FileReader;
 import java.io.IOException;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-import java.util.TreeMap;
+import java.util.*;
 
 /**
  * CSV implementation of the HangoutOpinion DAO interface.
@@ -86,7 +83,7 @@ public class HangoutOpinionDaoCSV implements HangoutOpinionDaoInterface {
 
                 while ((row = reader.readMap()) != null) {
 
-                    if (proposals.contains(row.get("proposal"))
+                    if (proposals.contains(row.get("proposal").toLowerCase(Locale.ROOT))
                             && "0".equals(row.get("viewed"))) {
 
                         numOfDanglingHangoutOpinion++;

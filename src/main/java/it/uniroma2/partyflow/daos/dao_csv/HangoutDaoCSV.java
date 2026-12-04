@@ -9,6 +9,7 @@ import it.uniroma2.partyflow.utilities.CSVDaoHelper;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.HashSet;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
@@ -96,7 +97,7 @@ public class HangoutDaoCSV implements HangoutDaoInterface {
 
                while ((row = reader.readMap()) != null) {
                    if (partyPlannerEmail.equals(row.get("partyPlannerPlanning"))) {
-                       hangoutNames.add(row.get("name"));
+                       hangoutNames.add(row.get("name").toLowerCase(Locale.ROOT));
                    }
                }
 
