@@ -41,6 +41,33 @@ public class UserBean {
         this.setAccountType(accountType);
     }
 
+// -----------------------------------------------------------------------------------------------------------------
+    /*
+     * The methods are used to create a UserBean for profile
+     * visualization without including the user's password hash.
+     * This prevents sensitive credentials from reaching the presentation
+     * layer while allowing the same bean to be reused for registration
+     * and profile management.
+     */
+
+    private UserBean(String name, String surname, String dateOfBirth, String email, Gender gender,
+                    AccountType accountType) throws RequiredFieldException, InvalidFieldFormatException {
+        this.setName(name);
+        this.setSurname(surname);
+        this.setDateOfBirth(dateOfBirth);
+        this.setEmail(email);
+        this.password = null;
+        this.setGender(gender);
+        this.setAccountType(accountType);
+    }
+
+    public static UserBean createUserBeanWithoutPassword(String name, String surname, String dateOfBirth, String email, Gender gender,
+                                                         AccountType accountType) throws RequiredFieldException, InvalidFieldFormatException {
+        return new UserBean(name, surname, dateOfBirth, email, gender, accountType);
+    }
+
+// -----------------------------------------------------------------------------------------------------------------
+
 // ---------------------Name------------------------
     public String getName() {
         return this.name;

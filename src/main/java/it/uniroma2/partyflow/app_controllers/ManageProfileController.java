@@ -22,7 +22,7 @@ import java.time.format.DateTimeFormatter;
  * persistence exceptions into application-level exceptions.</p>
  */
 
-public class ProfileController {
+public class ManageProfileController {
     private static final String PROFILE_ERRSTR = "Failed to retrieve user profile: ";
 
     /**
@@ -67,11 +67,11 @@ public class ProfileController {
             UserDaoInterface userDao = daoAbstractFactory.getUserDao();
             User user = userDao.retriveUserByEmail(email);
 
-            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/uuuu");
             String date = user.getDateOfBirth().format(formatter);
 
-            return new UserBean(user.getName(), user.getSurname(), date,
-                    user.getEmail(), user.getPwd(), user.getGender(), user.getAccountType());
+            return UserBean.createUserBeanWithoutPassword(user.getName(), user.getSurname(), date,
+                    user.getEmail(), user.getGender(), user.getAccountType());
             // -----------------------------------
         }
         catch (PersistenceGenericException | PersistenceConstraintViolationException e){
