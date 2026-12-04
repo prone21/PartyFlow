@@ -1,9 +1,16 @@
 package it.uniroma2.partyflow.daos.dao_factories;
 
 
+import it.uniroma2.partyflow.daos.dao_csv.HangoutDaoCSV;
+import it.uniroma2.partyflow.daos.dao_csv.HangoutOpinionDaoCSV;
 import it.uniroma2.partyflow.daos.dao_csv.UserDaoCSV;
+import it.uniroma2.partyflow.daos.dao_interfaces.HangoutDaoInterface;
+import it.uniroma2.partyflow.daos.dao_interfaces.HangoutOpinionDaoInterface;
+import it.uniroma2.partyflow.daos.dao_interfaces.HangoutPlanProposalDaoInterface;
 import it.uniroma2.partyflow.daos.dao_interfaces.UserDaoInterface;
 import it.uniroma2.partyflow.errorhandlers.HandlerSystemError;
+import it.uniroma2.partyflow.exceptions.daoexception.InvalidPersistenceTypeException;
+import it.uniroma2.partyflow.exceptions.daoexception.PersistenceServiceUnavailableException;
 
 /**
  * Concrete factory responsible for creating CSV DAO objects.
@@ -31,7 +38,24 @@ public class DaoCSVFactory extends DaoAbstractFactory {
     }
 
     @Override
-    public UserDaoInterface getUserDao(){
+    public UserDaoInterface getUserDao() throws PersistenceServiceUnavailableException, InvalidPersistenceTypeException {
         return new UserDaoCSV();
     }
+
+    @Override
+    public HangoutOpinionDaoInterface getHangoutOpinionDao() throws PersistenceServiceUnavailableException, InvalidPersistenceTypeException {
+        return new HangoutOpinionDaoCSV();
+    }
+
+    @Override
+    public HangoutDaoInterface getHangoutDao() throws PersistenceServiceUnavailableException, InvalidPersistenceTypeException {
+        return new HangoutDaoCSV();
+    }
+
+    @Override
+    public HangoutPlanProposalDaoInterface getHangoutPlanProposalDao(){
+        return null;
+    }
+
+
 }

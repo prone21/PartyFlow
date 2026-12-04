@@ -6,7 +6,9 @@ import it.uniroma2.partyflow.daos.dao_interfaces.HangoutPlanProposalDaoInterface
 import it.uniroma2.partyflow.daos.dao_interfaces.UserDaoInterface;
 import it.uniroma2.partyflow.enums.PersistenceType;
 import it.uniroma2.partyflow.errorhandlers.HandlerSystemError;
+import it.uniroma2.partyflow.exceptions.daoexception.InvalidPersistenceTypeException;
 import it.uniroma2.partyflow.exceptions.daoexception.PersistenceGenericException;
+import it.uniroma2.partyflow.exceptions.daoexception.PersistenceServiceUnavailableException;
 import it.uniroma2.partyflow.utilities.configurators.PersistenceConfigurator;
 
 import java.io.IOException;
@@ -43,10 +45,10 @@ public abstract class DaoAbstractFactory {
     }
 
 
-    public abstract UserDaoInterface getUserDao();
+    public abstract UserDaoInterface getUserDao() throws PersistenceServiceUnavailableException, InvalidPersistenceTypeException;
 
-    public abstract HangoutOpinionDaoInterface getHangoutOpinionDao();
-    public abstract HangoutDaoInterface getHangoutDao();
+    public abstract HangoutOpinionDaoInterface getHangoutOpinionDao() throws PersistenceServiceUnavailableException, InvalidPersistenceTypeException;
+    public abstract HangoutDaoInterface getHangoutDao() throws PersistenceServiceUnavailableException, InvalidPersistenceTypeException;
 
     public abstract HangoutPlanProposalDaoInterface getHangoutPlanProposalDao();
 
