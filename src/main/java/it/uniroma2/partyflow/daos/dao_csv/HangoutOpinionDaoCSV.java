@@ -1,0 +1,119 @@
+package it.uniroma2.partyflow.daos.dao_csv;
+
+import com.opencsv.CSVReaderHeaderAware;
+import com.opencsv.exceptions.CsvValidationException;
+import it.uniroma2.partyflow.daos.dao_interfaces.HangoutOpinionDaoInterface;
+import it.uniroma2.partyflow.exceptions.daoexception.InvalidPersistenceTypeException;
+import it.uniroma2.partyflow.exceptions.daoexception.PersistenceConstraintViolationException;
+import it.uniroma2.partyflow.exceptions.daoexception.PersistenceServiceUnavailableException;
+import it.uniroma2.partyflow.models.HangoutOpinion;
+import it.uniroma2.partyflow.utilities.CSVDaoHelper;
+
+import java.io.FileReader;
+import java.io.IOException;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeMap;
+
+/**
+ * CSV implementation of the HangoutOpinion DAO interface.
+ * Provides access to the hangout opinions stored in the corresponding CSV file.
+ */
+
+public class HangoutOpinionDaoCSV implements HangoutOpinionDaoInterface {
+
+    private static String filePath = null;
+    private static final String FILE_NAME = "hangoutopinion.csv";
+    private static final CSVDaoHelper csvDaoHelper = CSVDaoHelper.getInstance();
+
+    public HangoutOpinionDaoCSV() throws PersistenceServiceUnavailableException, InvalidPersistenceTypeException {
+        setFileName();
+    }
+
+    private static void setFileName() throws PersistenceServiceUnavailableException, InvalidPersistenceTypeException {
+        filePath = csvDaoHelper.initialize(FILE_NAME);
+    }
+
+    //REVIEW da rivedere
+    @Override
+    public TreeMap<String, List<HangoutOpinion>> retriveHangoutOpinions(String emailUser){
+        return null;
+    }
+
+    /**
+     * Counts the unviewed hangout opinions associated with the hangouts
+     * managed by the specified party planner.
+     *
+     * <p>Retrieves hangouts and their associated planning proposals through
+     * the corresponding CSV DAOs, then counts their unviewed opinions.</p>
+     *
+     * @param partyPlannerEmail the email address identifying the party planner
+     * @return the number of unviewed hangout opinions, or zero if none exist
+     * @throws PersistenceServiceUnavailableException if an I/O error occurs
+     *         or the persistence service is unavailable
+     * @throws InvalidPersistenceTypeException if the configured persistence type is invalid
+     * @throws PersistenceConstraintViolationException if a CSV record fails validation
+     */
+    @Override
+    public int numOfDanglingHangoutOpinion(String partyPlannerEmail) throws PersistenceServiceUnavailableException, InvalidPersistenceTypeException, PersistenceConstraintViolationException {
+
+        try {
+            /* --------------------------- Retrieve the required DAOs ----------------------------
+               Instantiate the CSV DAOs required to navigate the relationships
+               between hangouts, planning proposals and opinions.
+             */
+
+            HangoutDaoCSV hangoutDaoCSV = new HangoutDaoCSV();
+            HangoutPlanProposalDaoCSV hangoutPlanProposalDaoCSV = new HangoutPlanProposalDaoCSV();
+
+            // -----------------------------------------------------------------------------------
+
+
+            // ---- Retrieve the names of all hangouts managed by the specified party planner ----
+            Set<String> hangouts = hangoutDaoCSV.retriveHangoutNames(partyPlannerEmail);
+
+            // --- Filter the retrieved hangouts by checking whether a planning proposal exists ---
+            Set<String> proposals = hangoutPlanProposalDaoCSV.retrieveHangoutNamesWithProposals(hangouts);
+
+            // --------------------------- Count unread hangout opinions --------------------------
+            int numOfDanglingHangoutOpinion = 0;
+
+            try (CSVReaderHeaderAware reader = new CSVReaderHeaderAware(
+                    new FileReader(filePath))) {
+
+                Map<String, String> row;
+
+                while ((row = reader.readMap()) != null) {
+
+                    if (proposals.contains(row.get("proposal"))
+                            && "0".equals(row.get("viewed"))) {
+
+                        numOfDanglingHangoutOpinion++;
+                    }
+                }
+            }
+            // -----------------------------------------------------------------------------------
+
+            return numOfDanglingHangoutOpinion;
+
+        }
+        catch (IOException e){
+            csvDaoHelper.logIOException(e);
+            throw new PersistenceServiceUnavailableException();
+        }
+        catch (CsvValidationException e){
+            csvDaoHelper.logCsvValidationException(e);
+            throw new PersistenceConstraintViolationException();
+        }
+        catch (InvalidPersistenceTypeException | PersistenceServiceUnavailableException e){
+            csvDaoHelper.stdLog(e);
+            throw e;
+        }
+
+
+    }
+
+
+
+}
