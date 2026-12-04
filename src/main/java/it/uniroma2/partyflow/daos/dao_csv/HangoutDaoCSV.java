@@ -1,0 +1,114 @@
+package it.uniroma2.partyflow.daos.dao_csv;
+
+import com.opencsv.CSVReaderHeaderAware;
+import com.opencsv.exceptions.CsvValidationException;
+import it.uniroma2.partyflow.daos.dao_interfaces.HangoutDaoInterface;
+import it.uniroma2.partyflow.exceptions.daoexception.*;
+import it.uniroma2.partyflow.utilities.CSVDaoHelper;
+
+import java.io.FileReader;
+import java.io.IOException;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
+
+/**
+ * CSV implementation of the Hangout DAO interface.
+ * Provides access to the hangout data stored in the corresponding CSV file.
+ */
+
+
+public class HangoutDaoCSV implements HangoutDaoInterface {
+
+    private static String filePath = null;
+    private static final String FILE_NAME = "hangout.csv";
+    private static final CSVDaoHelper csvDaoHelper = CSVDaoHelper.getInstance();
+
+    public HangoutDaoCSV() throws PersistenceServiceUnavailableException, InvalidPersistenceTypeException {
+        setFileName();
+    }
+
+    private static void setFileName() throws PersistenceServiceUnavailableException, InvalidPersistenceTypeException {
+        filePath = csvDaoHelper.initialize(FILE_NAME);
+
+    }
+
+
+    /**
+     * Counts the hangouts managed by the specified party planner
+     * that are awaiting tie resolution.
+     *
+     * @param partyPlannerEmail the email address identifying the party planner
+     * @return the number of hangouts awaiting tie resolution, or zero if none exist
+     * @throws PersistenceConstraintViolationException if a CSV record fails validation
+     * @throws PersistenceServiceUnavailableException if an I/O error occurs
+     */
+    @Override
+    public int numOfTiesToResolve(String partyPlannerEmail) throws PersistenceConstraintViolationException, PersistenceServiceUnavailableException {
+
+        try(CSVReaderHeaderAware reader = new CSVReaderHeaderAware(new FileReader(filePath))){
+                int numOfTies = 0;
+
+                Map<String, String> row;
+
+                while ((row = reader.readMap()) != null) {
+
+                    if (partyPlannerEmail.equals(row.get("partyPlannerPlanning"))
+                            && "WAITING_FOR_TIE_RESOLUTION".equals(row.get("state"))) {
+
+                        numOfTies++;
+                    }
+                }
+
+                return numOfTies;
+        }
+
+        catch (CsvValidationException e){
+            csvDaoHelper.logCsvValidationException(e);
+            throw new PersistenceConstraintViolationException();
+        }
+        catch (IOException e){
+            csvDaoHelper.logIOException(e);
+            throw new PersistenceServiceUnavailableException();
+        }
+
+
+    }
+
+    /**
+     * Retrieves the names of all hangouts managed by the specified party planner.
+     *
+     * @param partyPlannerEmail the email address identifying the party planner
+     * @return a set containing the hangout names, or an empty set if none exist
+     * @throws PersistenceServiceUnavailableException if an I/O error occurs
+     * @throws PersistenceConstraintViolationException if a CSV record fails validation
+     */
+    public Set<String> retriveHangoutNames(String partyPlannerEmail) throws PersistenceServiceUnavailableException, PersistenceConstraintViolationException {
+        Set<String> hangoutNames = new HashSet<>();
+
+        try (CSVReaderHeaderAware reader = new CSVReaderHeaderAware(
+                   new FileReader(filePath))) {
+
+               Map<String, String> row;
+
+               while ((row = reader.readMap()) != null) {
+                   if (partyPlannerEmail.equals(row.get("partyPlannerPlanning"))) {
+                       hangoutNames.add(row.get("name"));
+                   }
+               }
+
+               return hangoutNames;
+        }
+        catch (IOException e){
+            csvDaoHelper.logIOException(e);
+            throw new PersistenceServiceUnavailableException();
+        }
+        catch (CsvValidationException e){
+            csvDaoHelper.logCsvValidationException(e);
+            throw new PersistenceConstraintViolationException();
+        }
+
+
+    }
+
+}
