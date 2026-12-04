@@ -39,6 +39,8 @@ public class HangoutDaoCSV implements HangoutDaoInterface {
      * Counts the hangouts managed by the specified party planner
      * that are awaiting tie resolution.
      *
+     * <p>Email addresses are compared in a case-sensitive manner.</p>
+     *
      * @param partyPlannerEmail the email address identifying the party planner
      * @return the number of hangouts awaiting tie resolution, or zero if none exist
      * @throws PersistenceConstraintViolationException if a CSV record fails validation
@@ -80,8 +82,14 @@ public class HangoutDaoCSV implements HangoutDaoInterface {
     /**
      * Retrieves the names of all hangouts managed by the specified party planner.
      *
+     * <p>Hangout names are normalized to lowercase using {@link Locale#ROOT}
+     * to ensure consistent case-insensitive comparisons across CSV DAOs.</p>
+     *
+     * <p>Email addresses are compared in a case-sensitive manner.</p>
+     *
      * @param partyPlannerEmail the email address identifying the party planner
-     * @return a set containing the hangout names, or an empty set if none exist
+     * @return a set containing the normalized hangout names,
+     *         or an empty set if none exist
      * @throws PersistenceServiceUnavailableException if an I/O error occurs
      * @throws PersistenceConstraintViolationException if a CSV record fails validation
      */

@@ -45,6 +45,12 @@ public class HangoutOpinionDaoCSV implements HangoutOpinionDaoInterface {
      * <p>Retrieves hangouts and their associated planning proposals through
      * the corresponding CSV DAOs, then counts their unviewed opinions.</p>
      *
+     * <p>Hangout identifiers are normalized to lowercase using {@link Locale#ROOT}
+     * to ensure consistent case-insensitive comparisons across CSV DAOs.</p>
+     *
+     * <p>The party planner's email address is compared in a case-sensitive
+     * manner by the Hangout DAO.</p>
+     *
      * @param partyPlannerEmail the email address identifying the party planner
      * @return the number of unviewed hangout opinions, or zero if none exist
      * @throws PersistenceServiceUnavailableException if an I/O error occurs
@@ -52,6 +58,7 @@ public class HangoutOpinionDaoCSV implements HangoutOpinionDaoInterface {
      * @throws InvalidPersistenceTypeException if the configured persistence type is invalid
      * @throws PersistenceConstraintViolationException if a CSV record fails validation
      */
+
     @Override
     public int numOfDanglingHangoutOpinion(String partyPlannerEmail) throws PersistenceServiceUnavailableException, InvalidPersistenceTypeException, PersistenceConstraintViolationException {
 
@@ -68,6 +75,7 @@ public class HangoutOpinionDaoCSV implements HangoutOpinionDaoInterface {
 
 
             // ---- Retrieve the names of all hangouts managed by the specified party planner ----
+            // Use a Set to ensure uniqueness and efficiently check membership.
             Set<String> hangouts = hangoutDaoCSV.retriveHangoutNames(partyPlannerEmail);
 
             // --- Filter the retrieved hangouts by checking whether a planning proposal exists ---
@@ -76,6 +84,7 @@ public class HangoutOpinionDaoCSV implements HangoutOpinionDaoInterface {
             // --------------------------- Count unread hangout opinions --------------------------
             int numOfDanglingHangoutOpinion = 0;
 
+            // Use CSVReaderHeaderAware to access column values by header name rather than by index.
             try (CSVReaderHeaderAware reader = new CSVReaderHeaderAware(
                     new FileReader(filePath))) {
 
