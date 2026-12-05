@@ -7,7 +7,6 @@
     <file url="file://$PROJECT_DIR$/src/main/java/it/uniroma2/partyflow/daos/dao_mysql/ParticipantDaoMySQL.java" value="320f8d9d-3ea9-4a96-817a-9d3a79a9498c" />
     <file url="file://$PROJECT_DIR$/src/main/java/it/uniroma2/partyflow/daos/dao_mysql/PartyPlannerDaoMySQL.java" value="320f8d9d-3ea9-4a96-817a-9d3a79a9498c" />
     <file url="file://$PROJECT_DIR$/src/main/java/it/uniroma2/partyflow/daos/dao_mysql/UserDaoMySQL.java" value="320f8d9d-3ea9-4a96-817a-9d3a79a9498c" />
-    <file url="file://$PROJECT_DIR$/src/main/java/it/uniroma2/partyflow/utilities/daoHelpers/QueryMySQLManager.java" value="320f8d9d-3ea9-4a96-817a-9d3a79a9498c" />
     <file url="file://$PROJECT_DIR$/../PartyFlowDoc/IMPLEMENTATION/PartyFlowDB/PartyFlowSchema.sql" value="320f8d9d-3ea9-4a96-817a-9d3a79a9498c" />
     <file url="file://$PROJECT_DIR$/../PartyFlowDoc/IMPLEMENTATION/PartyFlow_DBMS_Populated/PartyFlowPopulate.sql" value="320f8d9d-3ea9-4a96-817a-9d3a79a9498c" />
   </component>

@@ -1,6 +1,9 @@
 package it.uniroma2.partyflow.utilities.navigators;
 
 import it.uniroma2.partyflow.enums.AccountType;
+import it.uniroma2.partyflow.enums.Page;
+import it.uniroma2.partyflow.graphic_controllers.cli.GraphicControllerCLI;
+import it.uniroma2.partyflow.graphic_controllers.cli.graphic_controllers_in_common.FirstSceneGraphicControllerCLI;
 import it.uniroma2.partyflow.graphic_controllers.cli.p_graphic_controllers.PHomePageGraphicControllerCLI;
 import it.uniroma2.partyflow.graphic_controllers.cli.pp_graphic_controllers.PpHomePageGraphicControllerCLI;
 import it.uniroma2.partyflow.utilities.console.ConsolePrinter;
@@ -12,15 +15,34 @@ import it.uniroma2.partyflow.utilities.console.ConsolePrinter;
 
 public class CLINavigatorSingleton {
     private static CLINavigatorSingleton instance;
-    private final ConsolePrinter printer = ConsolePrinter.getInstance();
+    private static final ConsolePrinter printer = ConsolePrinter.getInstance();
+    private static GraphicControllerCLI currentGraphicController;
+    private static boolean ednCLI = false;
+
     private CLINavigatorSingleton(){}
 
     // Ensures a single instance
     public static CLINavigatorSingleton getInstance(){
         if(instance == null){
             instance = new CLINavigatorSingleton();
+            currentGraphicController = new FirstSceneGraphicControllerCLI();
         }
         return instance;
+    }
+
+    public static void startCLI() {
+        while(!ednCLI){
+            currentGraphicController.execute();
+            printer.println();
+        }
+    }
+
+    public static void stopCLI() {
+        ednCLI = true;
+    }
+
+    public static void setCurrentGraphicController(GraphicControllerCLI currentGraphicController) {
+        CLINavigatorSingleton.currentGraphicController = currentGraphicController;
     }
 
     /**
@@ -36,14 +58,12 @@ public class CLINavigatorSingleton {
         switch (accountType) {
             case PARTICIPANT -> {
                 PHomePageGraphicControllerCLI homePage = new PHomePageGraphicControllerCLI();
-                printer.println();
-                homePage.execute();
+                setCurrentGraphicController(homePage);
             }
 
             case PARTY_PLANNER -> {
                 PpHomePageGraphicControllerCLI homePage = new PpHomePageGraphicControllerCLI();
-                printer.println();
-                homePage.execute();
+                setCurrentGraphicController(homePage);
             }
 
         }

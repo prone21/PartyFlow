@@ -1,7 +1,9 @@
 package it.uniroma2.partyflow.graphic_controllers.cli.p_graphic_controllers;
 
-public class PHomePageGraphicControllerCLI {
+import it.uniroma2.partyflow.graphic_controllers.cli.GraphicControllerCLI;
+
+public class PHomePageGraphicControllerCLI implements GraphicControllerCLI {
     public void execute() {
-        System.out.println("");
+        System.out.println("Prova");
     }
 }

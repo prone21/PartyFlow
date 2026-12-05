@@ -33,6 +33,7 @@ public class MyNotificationsGraphicControllerGUI {
     @FXML
     public void initialize() {
         try{
+            //REVIEW devo consentire le cose anche per il participant
             ManagePPHangoutNotificationController managePPHangoutNotificationController = new ManagePPHangoutNotificationController();
             String num = managePPHangoutNotificationController.numOfDanglingHangoutNotifications();
 

@@ -2,10 +2,12 @@ package it.uniroma2.partyflow.graphic_controllers.cli.pp_graphic_controllers;
 
 import it.uniroma2.partyflow.errorhandlers.handlerui.HandlerCLIError;
 import it.uniroma2.partyflow.exceptions.uiexception.ApplicationException;
+import it.uniroma2.partyflow.graphic_controllers.cli.GraphicControllerCLI;
 import it.uniroma2.partyflow.graphic_controllers.cli.graphic_controllers_in_common.MyNotificationsGraphicControllerCLI;
 import it.uniroma2.partyflow.graphic_controllers.cli.graphic_controllers_in_common.ProfileGraphicControllerCLI;
 import it.uniroma2.partyflow.utilities.console.ConsolePrinter;
 import it.uniroma2.partyflow.utilities.console.ConsoleReader;
+import it.uniroma2.partyflow.utilities.navigators.CLINavigatorSingleton;
 
 
 /**
@@ -20,7 +22,7 @@ import it.uniroma2.partyflow.utilities.console.ConsoleReader;
  */
 
 
-public class PpHomePageGraphicControllerCLI {
+public class PpHomePageGraphicControllerCLI implements GraphicControllerCLI {
     private final ConsolePrinter printer = ConsolePrinter.getInstance();
     private final ConsoleReader consoleReader = ConsoleReader.getInstance();
 
@@ -64,7 +66,7 @@ public class PpHomePageGraphicControllerCLI {
                     case "2" -> this.myEvents();
                     case "3" -> this.createPublicEvent();
                     case "4" -> this.myNotifications();
-                    case "5" -> loggedOut = this.myProfile();
+                    case "5" -> this.myProfile();
 
                     default -> throw new ApplicationException("Invalid choice");
                 }
@@ -132,10 +134,9 @@ public class PpHomePageGraphicControllerCLI {
      * @return true if the user logs out, false if the user
      *         returns to the Party Planner home menu
      */
-    private boolean myProfile() {
+    private void myProfile() {
         ProfileGraphicControllerCLI profileGraphicControllerCLI = new ProfileGraphicControllerCLI();
-        printer.println();
-        return profileGraphicControllerCLI.execute();
+        CLINavigatorSingleton.setCurrentGraphicController(profileGraphicControllerCLI);
     }
 
 }

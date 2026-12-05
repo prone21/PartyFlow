@@ -8,6 +8,7 @@ import it.uniroma2.partyflow.errorhandlers.handlerui.HandlerCLIError;
 import it.uniroma2.partyflow.exceptions.uiexception.ApplicationException;
 import it.uniroma2.partyflow.exceptions.uiexception.InvalidFieldFormatException;
 import it.uniroma2.partyflow.exceptions.uiexception.RequiredFieldException;
+import it.uniroma2.partyflow.graphic_controllers.cli.GraphicControllerCLI;
 import it.uniroma2.partyflow.utilities.console.ConsolePrinter;
 import it.uniroma2.partyflow.utilities.console.ConsoleReader;
 import it.uniroma2.partyflow.utilities.navigators.CLINavigatorSingleton;
@@ -25,7 +26,7 @@ import it.uniroma2.partyflow.utilities.navigators.CLINavigatorSingleton;
  */
 
 
-public class SignUpGraphicControllerCLI {
+public class SignUpGraphicControllerCLI implements GraphicControllerCLI {
     private static final String SELECTION_CHOICE = "Choice";
     private final ConsolePrinter printer = ConsolePrinter.getInstance();
     private final ConsoleReader consoleReader = ConsoleReader.getInstance();
@@ -42,7 +43,6 @@ public class SignUpGraphicControllerCLI {
      */
 
     public void execute() {
-        while (true) {
             try {
                 printer.println();
                 printer.println("=== PARTYFLOW - SIGN UP ===");
@@ -69,7 +69,6 @@ public class SignUpGraphicControllerCLI {
                 HandlerCLIError handlerCLIError = HandlerCLIError.getInstance();
                 handlerCLIError.errorMessage(e.getMessage());
             }
-        }
 
     }
 

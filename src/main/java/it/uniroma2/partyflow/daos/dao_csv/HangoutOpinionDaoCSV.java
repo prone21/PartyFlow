@@ -42,8 +42,22 @@ public class HangoutOpinionDaoCSV implements HangoutOpinionDaoInterface {
      * Counts the unviewed hangout opinions associated with the hangouts
      * managed by the specified party planner.
      *
-     * <p>Retrieves hangouts and their associated planning proposals through
-     * the corresponding CSV DAOs, then counts their unviewed opinions.</p>
+     * <p>The retrieval process involves three CSV DAOs because hangout
+     * opinions are associated with hangout planning proposals rather than
+     * directly with hangouts.</p>
+     *
+     * <p>First, {@link HangoutDaoCSV} retrieves the hangouts managed by
+     * the specified Party Planner, since ownership information is stored
+     * exclusively in the hangout records.</p>
+     *
+     * <p>Then, {@link HangoutPlanProposalDaoCSV} filters these hangouts
+     * to identify only those for which a planning proposal exists.
+     * This intermediate step is necessary because not every hangout
+     * has reached the planning proposal stage and, consequently,
+     * not every hangout can have associated opinions.</p>
+     *
+     * <p>Finally, this DAO counts the unviewed opinions associated
+     * with the identified planning proposals.</p>
      *
      * <p>Hangout identifiers are normalized to lowercase using {@link Locale#ROOT}
      * to ensure consistent case-insensitive comparisons across CSV DAOs.</p>

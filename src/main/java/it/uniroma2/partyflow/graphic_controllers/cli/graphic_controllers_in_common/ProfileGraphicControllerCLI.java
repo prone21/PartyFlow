@@ -7,8 +7,10 @@ import it.uniroma2.partyflow.errorhandlers.handlerui.HandlerCLIError;
 import it.uniroma2.partyflow.exceptions.uiexception.ApplicationException;
 import it.uniroma2.partyflow.exceptions.uiexception.InvalidFieldFormatException;
 import it.uniroma2.partyflow.exceptions.uiexception.RequiredFieldException;
+import it.uniroma2.partyflow.graphic_controllers.cli.GraphicControllerCLI;
 import it.uniroma2.partyflow.utilities.console.ConsolePrinter;
 import it.uniroma2.partyflow.utilities.console.ConsoleReader;
+import it.uniroma2.partyflow.utilities.navigators.CLINavigatorSingleton;
 
 /**
  * Graphic controller responsible for managing the CLI user profile.
@@ -21,7 +23,7 @@ import it.uniroma2.partyflow.utilities.console.ConsoleReader;
  * to HandlerCLIError.</p>
  */
 
-public class ProfileGraphicControllerCLI {
+public class ProfileGraphicControllerCLI implements GraphicControllerCLI {
     private final ConsolePrinter printer = ConsolePrinter.getInstance();
     private final ConsoleReader consoleReader = ConsoleReader.getInstance();
 
@@ -43,14 +45,13 @@ public class ProfileGraphicControllerCLI {
      * @return true if the user logs out, false if the user
      *         chooses to return to the previous menu
      */
-    public boolean execute() {
+    public void execute() {
         // -------show my profile information------
         printer.println();
         printer.println("=== PARTYFLOW - MY PROFILE ===");
         this.showProfile();
         // ----------------------------------------
 
-        while (true) {
             try {
                 printer.println();
                 printer.println("1 - Edit Profile");
@@ -70,15 +71,16 @@ public class ProfileGraphicControllerCLI {
                     case "3" -> {
                         // go to FirstPageCli
                         this.logOut();
-                        return true;
                     }
 
                     case "4" -> this.showProfile();
 
-                    case "0" -> {
+                    /*case "0" -> {
                         // go back
                         return false;
                     }
+
+                     */
 
                     default -> throw new ApplicationException("Invalid choice");
                 }
@@ -88,7 +90,6 @@ public class ProfileGraphicControllerCLI {
                 HandlerCLIError handlerCLIError = HandlerCLIError.getInstance();
                 handlerCLIError.errorMessage(e.getMessage());
             }
-        }
     }
 
     /**
@@ -159,7 +160,7 @@ public class ProfileGraphicControllerCLI {
      */
     private void logOut() {
         this.manageProfileController.logOut();
-        printer.println();
+        CLINavigatorSingleton.stopCLI();
     }
 }
 

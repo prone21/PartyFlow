@@ -24,7 +24,7 @@ import java.util.Map;
 import java.util.TreeMap;
 
 public class HangoutNotificationViewerGUI {
-    @FXML
+    /*@FXML
     private VBox notificationsContainer;
 
 
@@ -111,7 +111,7 @@ public class HangoutNotificationViewerGUI {
                             viewHangoutOpinionDetails(opinion)
                     );
 
-                    */
+
 
                     notificationsContainer.getChildren()
                             .add(notification);
@@ -124,6 +124,8 @@ public class HangoutNotificationViewerGUI {
             }
         }
     }
+
+     */
 
 
 }

@@ -7,6 +7,7 @@ import it.uniroma2.partyflow.enums.AccountType;
 import it.uniroma2.partyflow.errorhandlers.handlerui.HandlerCLIError;
 import it.uniroma2.partyflow.exceptions.uiexception.ApplicationException;
 import it.uniroma2.partyflow.exceptions.uiexception.RequiredFieldException;
+import it.uniroma2.partyflow.graphic_controllers.cli.GraphicControllerCLI;
 import it.uniroma2.partyflow.utilities.console.ConsolePrinter;
 import it.uniroma2.partyflow.utilities.console.ConsoleReader;
 import it.uniroma2.partyflow.utilities.navigators.CLINavigatorSingleton;
@@ -23,7 +24,7 @@ import it.uniroma2.partyflow.utilities.navigators.CLINavigatorSingleton;
  * of error messages to HandlerCLIError.</p>
  */
 
-public class LoginGraphicControllerCLI {
+public class LoginGraphicControllerCLI implements GraphicControllerCLI {
 
     private final ConsolePrinter printer = ConsolePrinter.getInstance();
     private final ConsoleReader consoleReader = ConsoleReader.getInstance();
@@ -39,7 +40,6 @@ public class LoginGraphicControllerCLI {
      */
 
     public void execute() {
-        while (true) {
             try {
                 printer.println();
                 printer.println("=== PARTYFLOW - LOGIN ===");
@@ -53,24 +53,24 @@ public class LoginGraphicControllerCLI {
 
                 switch (choice) {
                     case "1" -> {
-                        boolean statusSubmitCredentials = this.submitCredentials();
-                        if (statusSubmitCredentials) {
+                         this.submitCredentials();
+                       /* if (statusSubmitCredentials) {
                             return;
                         }
+                        ù
+                        */
                     }
 
                     case "2" -> {
                         this.signUp();
-                        return;
+
                     }
 
                     case "3" -> this.continueWithGoogle();
 
                     case "4" -> this.continueWithFacebook();
 
-                    case "0" -> {
-                        return;
-                    }
+                    case "0" -> CLINavigatorSingleton.stopCLI();
 
                     default -> throw new ApplicationException("Invalid choice");
                 }
@@ -79,7 +79,6 @@ public class LoginGraphicControllerCLI {
                 handlerCLIError.errorMessage(e.getMessage());
             }
 
-        }
     }
 
 
@@ -137,8 +136,8 @@ public class LoginGraphicControllerCLI {
     private void signUp() {
         SignUpGraphicControllerCLI signUpController =
                 new SignUpGraphicControllerCLI();
-        printer.println();
-        signUpController.execute();
+
+        CLINavigatorSingleton.setCurrentGraphicController(signUpController);
     }
 
     /**

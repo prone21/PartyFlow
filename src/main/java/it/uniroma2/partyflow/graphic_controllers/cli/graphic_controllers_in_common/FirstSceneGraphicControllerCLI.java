@@ -2,8 +2,10 @@ package it.uniroma2.partyflow.graphic_controllers.cli.graphic_controllers_in_com
 
 import it.uniroma2.partyflow.errorhandlers.handlerui.HandlerCLIError;
 import it.uniroma2.partyflow.exceptions.uiexception.ApplicationException;
+import it.uniroma2.partyflow.graphic_controllers.cli.GraphicControllerCLI;
 import it.uniroma2.partyflow.utilities.console.ConsolePrinter;
 import it.uniroma2.partyflow.utilities.console.ConsoleReader;
+import it.uniroma2.partyflow.utilities.navigators.CLINavigatorSingleton;
 
 
 /**
@@ -18,7 +20,7 @@ import it.uniroma2.partyflow.utilities.console.ConsoleReader;
  */
 
 
-public class FirstSceneGraphicControllerCLI {
+public class FirstSceneGraphicControllerCLI implements GraphicControllerCLI {
 
     private final ConsoleReader consoleReader = ConsoleReader.getInstance();
     private final ConsolePrinter printer = ConsolePrinter.getInstance();
@@ -35,9 +37,7 @@ public class FirstSceneGraphicControllerCLI {
      */
 
     public void execute() {
-
-        while (true) {
-            try {
+        try {
                 printer.println();
                 printer.println("===== PARTYFLOW =====");
                 printer.println("1 - Log in");
@@ -65,12 +65,11 @@ public class FirstSceneGraphicControllerCLI {
                         throw new ApplicationException("Invalid choice");
 
                 }
-            }
+        }
 
-            catch (ApplicationException e){
+        catch (ApplicationException e){
                 HandlerCLIError handlerCLIError = HandlerCLIError.getInstance();
                 handlerCLIError.errorMessage(e.getMessage());
-            }
         }
     }
 
@@ -84,7 +83,7 @@ public class FirstSceneGraphicControllerCLI {
         LoginGraphicControllerCLI loginController =
                 new LoginGraphicControllerCLI();
 
-        loginController.execute();
+        CLINavigatorSingleton.setCurrentGraphicController(loginController);
     }
 
 
@@ -97,7 +96,7 @@ public class FirstSceneGraphicControllerCLI {
         SignUpGraphicControllerCLI signUpController =
                 new SignUpGraphicControllerCLI();
 
-        signUpController.execute();
+        CLINavigatorSingleton.setCurrentGraphicController(signUpController);
     }
 
 

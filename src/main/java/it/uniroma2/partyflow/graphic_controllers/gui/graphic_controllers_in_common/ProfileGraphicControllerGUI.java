@@ -12,6 +12,8 @@ import it.uniroma2.partyflow.utilities.navigators.GUINavigatorSingleton;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 
+import java.util.Locale;
+
 /**
  * Graphic controller responsible for managing the JavaFX user profile view.
  *
@@ -75,8 +77,8 @@ public class ProfileGraphicControllerGUI {
             dateOfBirthLabel.setText(user.getDateOfBirth());
             genderLabel.setText(user.getGender().toString());
 
-            initialsLabel.setText(user.getName().substring(0,1).toUpperCase()+
-                    user.getSurname().substring(0,1).toUpperCase());
+            initialsLabel.setText(user.getName().substring(0,1).toUpperCase(Locale.ROOT)+
+                    user.getSurname().substring(0,1).toUpperCase(Locale.ROOT));
             fullNameLabel.setText(user.getName()+" "+user.getSurname());
             roleBadgeLabel.setText(user.getAccountType().toString());
         }

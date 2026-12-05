@@ -6,6 +6,7 @@ import it.uniroma2.partyflow.errorhandlers.HandlerSystemError;
 import it.uniroma2.partyflow.exceptions.systemexception.ApplicationTerminationException;
 import it.uniroma2.partyflow.graphic_controllers.cli.graphic_controllers_in_common.FirstSceneGraphicControllerCLI;
 import it.uniroma2.partyflow.utilities.configurators.PersistenceConfigurator;
+import it.uniroma2.partyflow.utilities.navigators.CLINavigatorSingleton;
 
 /**
  * Entry point for the CLI application.
@@ -32,11 +33,8 @@ public class CLIApplication implements UIApplication {
 
 
     private void start() {
-
-        FirstSceneGraphicControllerCLI controller =
-                new FirstSceneGraphicControllerCLI();
-
-        controller.execute();
+        CLINavigatorSingleton instance = CLINavigatorSingleton.getInstance();
+        CLINavigatorSingleton.startCLI();
     }
 
 
