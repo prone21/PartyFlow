@@ -9,7 +9,7 @@ import it.uniroma2.partyflow.enums.Gender;
 import it.uniroma2.partyflow.exceptions.daoexception.*;
 import it.uniroma2.partyflow.models.LoginCredential;
 import it.uniroma2.partyflow.models.User;
-import it.uniroma2.partyflow.utilities.CSVDaoHelper;
+import it.uniroma2.partyflow.utilities.daoHelpers.CSVDaoHelper;
 import it.uniroma2.partyflow.utilities.PasswordProtector;
 
 import java.io.FileReader;

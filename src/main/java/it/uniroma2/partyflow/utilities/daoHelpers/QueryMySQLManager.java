@@ -1,4 +1,4 @@
-package it.uniroma2.partyflow.utilities;
+package it.uniroma2.partyflow.utilities.daoHelpers;
 
 import it.uniroma2.partyflow.daos.ConnectionFactory;
 import it.uniroma2.partyflow.enums.AccountType;

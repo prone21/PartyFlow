@@ -7,7 +7,7 @@ import it.uniroma2.partyflow.exceptions.daoexception.InvalidPersistenceTypeExcep
 import it.uniroma2.partyflow.exceptions.daoexception.PersistenceConstraintViolationException;
 import it.uniroma2.partyflow.exceptions.daoexception.PersistenceServiceUnavailableException;
 import it.uniroma2.partyflow.models.HangoutOpinion;
-import it.uniroma2.partyflow.utilities.CSVDaoHelper;
+import it.uniroma2.partyflow.utilities.daoHelpers.CSVDaoHelper;
 
 import java.io.FileReader;
 import java.io.IOException;

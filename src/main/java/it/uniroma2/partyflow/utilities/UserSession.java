@@ -1,6 +1,8 @@
 package it.uniroma2.partyflow.utilities;
 
 import it.uniroma2.partyflow.enums.AccountType;
+import it.uniroma2.partyflow.enums.PNotificationType;
+import it.uniroma2.partyflow.enums.PPNotificationType;
 import it.uniroma2.partyflow.exceptions.systemexception.InternalException;
 
 
@@ -20,10 +22,16 @@ import it.uniroma2.partyflow.exceptions.systemexception.InternalException;
  * session at a time.</p>
  */
 
+//REVIEW da rivedere per i motivi che leggi nel file
+
 public class UserSession {
     private static UserSession instance = null;
     private final String userEmail;
     private final AccountType userAccountType;
+
+    //REVIEW da capire quanto ha senso sta roba del tipo di notifica
+    private PPNotificationType currentPPNotificationType = null;
+    private PNotificationType currentPNotificationType = null;
 
     private UserSession(String userEmail, AccountType userAccountType) {
         this.userEmail = userEmail;
@@ -92,6 +100,20 @@ public class UserSession {
      */
     public static void logOut() {
         instance = null;
+    }
+
+    public PPNotificationType getCurrentPPNotificationType() {
+        return this.currentPPNotificationType;
+    }
+    public void setCurrentPPNotificationType(PPNotificationType currentPPNotificationType) {
+        this.currentPPNotificationType = currentPPNotificationType;
+    }
+
+    public PNotificationType getCurrentPNotificationType() {
+        return this.currentPNotificationType;
+    }
+    public void setCurrentPNotificationType(PNotificationType currentPNotificationType) {
+        this.currentPNotificationType = currentPNotificationType;
     }
 
 

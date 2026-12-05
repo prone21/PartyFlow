@@ -4,7 +4,7 @@ import com.opencsv.CSVReaderHeaderAware;
 import com.opencsv.exceptions.CsvValidationException;
 import it.uniroma2.partyflow.daos.dao_interfaces.HangoutDaoInterface;
 import it.uniroma2.partyflow.exceptions.daoexception.*;
-import it.uniroma2.partyflow.utilities.CSVDaoHelper;
+import it.uniroma2.partyflow.utilities.daoHelpers.CSVDaoHelper;
 
 import java.io.FileReader;
 import java.io.IOException;
