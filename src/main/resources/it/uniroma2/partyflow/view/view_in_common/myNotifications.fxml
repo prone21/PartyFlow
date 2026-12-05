@@ -31,7 +31,7 @@
                         <Font size="27.0" />
                      </font>
                   </Button>
-                  <Label alignment="CENTER" layoutX="47.0" layoutY="71.0" prefHeight="46.0" prefWidth="76.0" style="-fx-font-weight: bold; -fx-background-radius: 5; -fx-border-radius: 5; -fx-border-color: #F6F7F9; -fx-border-width: 3;" text="0" textFill="#f6f7f9">
+                  <Label fx:id="hangoutNotifications" alignment="CENTER" layoutX="47.0" layoutY="71.0" prefHeight="46.0" prefWidth="76.0" style="-fx-font-weight: bold; -fx-background-radius: 5; -fx-border-radius: 5; -fx-border-color: #F6F7F9; -fx-border-width: 3;" text="0" textFill="#f6f7f9">
                      <font>
                         <Font size="27.0" />
                      </font>
