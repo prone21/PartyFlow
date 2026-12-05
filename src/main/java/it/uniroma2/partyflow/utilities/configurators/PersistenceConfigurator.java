@@ -9,6 +9,7 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Properties;
 
 /**
@@ -58,8 +59,10 @@ public class PersistenceConfigurator {
 
     public PersistenceType getPersistenceType(){
 
-        return switch (ApplicationMode.valueOf(this.properties.getProperty("application.modalities"))){
-            case ApplicationMode.FULL -> PersistenceType.valueOf(this.properties.getProperty("persistence.type"));
+        return switch (ApplicationMode.valueOf(
+                this.properties.getProperty("application.modalities")
+                        .trim().toUpperCase(Locale.ROOT))){
+            case ApplicationMode.FULL -> PersistenceType.valueOf(this.properties.getProperty("persistence.type").trim().toUpperCase(Locale.ROOT));
             case ApplicationMode.DEMO -> PersistenceType.IN_MEMORY;
         };
     }

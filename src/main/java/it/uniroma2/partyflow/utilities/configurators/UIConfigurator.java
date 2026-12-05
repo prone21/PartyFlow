@@ -5,6 +5,7 @@ import it.uniroma2.partyflow.errorhandlers.HandlerSystemError;
 
 import java.io.FileInputStream;
 import java.io.IOException;
+import java.util.Locale;
 import java.util.Properties;
 
 
@@ -53,8 +54,12 @@ public class UIConfigurator {
      */
 
     public UIType getUI(){
-        return UIType.valueOf(this.properties.getProperty("interface.type"));
+        return UIType.valueOf(
+                this.properties.getProperty("interface.type")
+                        .trim().toUpperCase(Locale.ROOT)
+        );
     }
+
 
 
 }
