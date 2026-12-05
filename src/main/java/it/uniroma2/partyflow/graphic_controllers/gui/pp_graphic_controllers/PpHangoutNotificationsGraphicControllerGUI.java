@@ -8,6 +8,8 @@ import it.uniroma2.partyflow.utilities.UserSession;
 import it.uniroma2.partyflow.utilities.navigators.GUINavigatorSingleton;
 import javafx.fxml.FXML;
 
+//REVIEW da vedere tutta da 0
+
 public class PpHangoutNotificationsGraphicControllerGUI {
     //REVIEW e ti serve per il conteggio
     @FXML
