@@ -2,10 +2,13 @@ package it.uniroma2.partyflow.graphic_controllers.cli.graphic_controllers_in_com
 
 import it.uniroma2.partyflow.errorhandlers.handlerui.HandlerCLIError;
 import it.uniroma2.partyflow.exceptions.uiexception.ApplicationException;
-import it.uniroma2.partyflow.graphic_controllers.cli.GraphicControllerCLI;
+import it.uniroma2.partyflow.graphic_controllers.cli.interfaces.GraphicControllerCLI;
+import it.uniroma2.partyflow.launchers.CLIApplication;
 import it.uniroma2.partyflow.utilities.console.ConsolePrinter;
 import it.uniroma2.partyflow.utilities.console.ConsoleReader;
 import it.uniroma2.partyflow.utilities.navigators.CLINavigatorSingleton;
+
+import java.sql.ClientInfoStatus;
 
 
 /**
@@ -25,17 +28,16 @@ public class FirstSceneGraphicControllerCLI implements GraphicControllerCLI {
     private final ConsoleReader consoleReader = ConsoleReader.getInstance();
     private final ConsolePrinter printer = ConsolePrinter.getInstance();
 
+    private static final CLINavigatorSingleton cliNavigatorSingleton =  CLINavigatorSingleton.getInstance();
+    private static final CLIApplication cliApplication =  CLIApplication.getInstance();
 
     /**
      * Displays the initial CLI menu and processes the user's input.
      *
-     * <p>Repeatedly displays the menu and executes the operation
-     * corresponding to the selected option until the user chooses to exit.</p>
-     *
      * <p>Delegates the display of error messages related to invalid
      * menu choices to HandlerCLIError.</p>
      */
-
+    @Override
     public void execute() {
         try {
                 printer.println();
@@ -59,7 +61,7 @@ public class FirstSceneGraphicControllerCLI implements GraphicControllerCLI {
 
                     case "0":
                         this.exit();
-                        return;
+                        break;
 
                     default:
                         throw new ApplicationException("Invalid choice");
@@ -83,7 +85,8 @@ public class FirstSceneGraphicControllerCLI implements GraphicControllerCLI {
         LoginGraphicControllerCLI loginController =
                 new LoginGraphicControllerCLI();
 
-        CLINavigatorSingleton.setCurrentGraphicController(loginController);
+        printer.println();
+        cliNavigatorSingleton.goToView(loginController);
     }
 
 
@@ -96,17 +99,19 @@ public class FirstSceneGraphicControllerCLI implements GraphicControllerCLI {
         SignUpGraphicControllerCLI signUpController =
                 new SignUpGraphicControllerCLI();
 
-        CLINavigatorSingleton.setCurrentGraphicController(signUpController);
+        printer.println();
+        cliNavigatorSingleton.goToView(signUpController);
     }
 
 
     /**
-     * Displays a farewell message before exiting the initial CLI menu.
+     * Requests the termination of the CLI application by stopping
+     * allowing resources to be released
+     * during shutdown.
      */
 
     private void exit(){
-        printer.println("Goodbye!");
-
+        cliApplication.stop();
     }
 
 }

@@ -1,12 +1,10 @@
 package it.uniroma2.partyflow.utilities.navigators;
 
 import it.uniroma2.partyflow.enums.AccountType;
-import it.uniroma2.partyflow.enums.Page;
-import it.uniroma2.partyflow.graphic_controllers.cli.GraphicControllerCLI;
-import it.uniroma2.partyflow.graphic_controllers.cli.graphic_controllers_in_common.FirstSceneGraphicControllerCLI;
+import it.uniroma2.partyflow.graphic_controllers.cli.interfaces.GraphicControllerCLI;
 import it.uniroma2.partyflow.graphic_controllers.cli.p_graphic_controllers.PHomePageGraphicControllerCLI;
 import it.uniroma2.partyflow.graphic_controllers.cli.pp_graphic_controllers.PpHomePageGraphicControllerCLI;
-import it.uniroma2.partyflow.utilities.console.ConsolePrinter;
+import it.uniroma2.partyflow.launchers.CLIApplication;
 
 /**
  * Singleton responsible for managing navigation between CLI pages.
@@ -14,10 +12,7 @@ import it.uniroma2.partyflow.utilities.console.ConsolePrinter;
  */
 
 public class CLINavigatorSingleton {
-    private static CLINavigatorSingleton instance;
-    private static final ConsolePrinter printer = ConsolePrinter.getInstance();
-    private static GraphicControllerCLI currentGraphicController;
-    private static boolean ednCLI = false;
+    private static CLINavigatorSingleton instance = null;
 
     private CLINavigatorSingleton(){}
 
@@ -25,24 +20,8 @@ public class CLINavigatorSingleton {
     public static CLINavigatorSingleton getInstance(){
         if(instance == null){
             instance = new CLINavigatorSingleton();
-            currentGraphicController = new FirstSceneGraphicControllerCLI();
         }
         return instance;
-    }
-
-    public static void startCLI() {
-        while(!ednCLI){
-            currentGraphicController.execute();
-            printer.println();
-        }
-    }
-
-    public static void stopCLI() {
-        ednCLI = true;
-    }
-
-    public static void setCurrentGraphicController(GraphicControllerCLI currentGraphicController) {
-        CLINavigatorSingleton.currentGraphicController = currentGraphicController;
     }
 
     /**
@@ -58,14 +37,26 @@ public class CLINavigatorSingleton {
         switch (accountType) {
             case PARTICIPANT -> {
                 PHomePageGraphicControllerCLI homePage = new PHomePageGraphicControllerCLI();
-                setCurrentGraphicController(homePage);
+                this.goToView(homePage);
             }
 
             case PARTY_PLANNER -> {
                 PpHomePageGraphicControllerCLI homePage = new PpHomePageGraphicControllerCLI();
-                setCurrentGraphicController(homePage);
+                this.goToView(homePage);
             }
 
         }
+    }
+
+    /**
+     * Navigates to the specified CLI view by updating the current
+     * graphic controller of the CLI application.
+     *
+     * @param graphicController the graphic controller associated
+     *        with the destination view
+     */
+    public void goToView(GraphicControllerCLI graphicController){
+        CLIApplication cli = CLIApplication.getInstance();
+        cli.setCurrentGraphicControllerCLI(graphicController);
     }
 }

@@ -8,7 +8,8 @@ import it.uniroma2.partyflow.errorhandlers.handlerui.HandlerCLIError;
 import it.uniroma2.partyflow.exceptions.uiexception.ApplicationException;
 import it.uniroma2.partyflow.exceptions.uiexception.InvalidFieldFormatException;
 import it.uniroma2.partyflow.exceptions.uiexception.RequiredFieldException;
-import it.uniroma2.partyflow.graphic_controllers.cli.GraphicControllerCLI;
+import it.uniroma2.partyflow.graphic_controllers.cli.interfaces.GraphicControllerCLI;
+import it.uniroma2.partyflow.launchers.CLIApplication;
 import it.uniroma2.partyflow.utilities.console.ConsolePrinter;
 import it.uniroma2.partyflow.utilities.console.ConsoleReader;
 import it.uniroma2.partyflow.utilities.navigators.CLINavigatorSingleton;
@@ -32,16 +33,16 @@ public class SignUpGraphicControllerCLI implements GraphicControllerCLI {
     private final ConsoleReader consoleReader = ConsoleReader.getInstance();
 
 
+    private static final CLINavigatorSingleton cliNavigatorSingleton =  CLINavigatorSingleton.getInstance();
+    private static final CLIApplication cliApplication =  CLIApplication.getInstance();
+
     /**
      * Displays the CLI registration menu and processes the user's input.
-     *
-     * <p>Repeatedly displays the menu until the user successfully creates
-     * an account or chooses to exit the menu.</p>
      *
      * <p>Delegates the display of error messages related to invalid
      * menu choices to HandlerCLIError.</p>
      */
-
+    @Override
     public void execute() {
             try {
                 printer.println();
@@ -52,16 +53,10 @@ public class SignUpGraphicControllerCLI implements GraphicControllerCLI {
                 String choice = this.readField(SELECTION_CHOICE);
 
                 switch (choice) {
-                    case "1" -> {
-                        boolean accountCreated = this.createAccount();
-                        if (accountCreated) {
-                            return;
-                        }
-                    }
+                    case "1" -> this.createAccount();
 
-                    case "0" -> {
-                        return;
-                    }
+                    case "0" -> this.exit();
+
                     default -> throw new ApplicationException("Invalid choice");
                 }
 
@@ -162,11 +157,9 @@ public class SignUpGraphicControllerCLI implements GraphicControllerCLI {
      * and application errors by delegating the display of error
      * messages to HandlerCLIError.</p>
      *
-     * @return true if account creation succeeds and home page execution
-     * completes normally, false if a validation or application error occurs
      */
 
-    private boolean createAccount(){
+    private void createAccount(){
         try{
             // 1) create the bean where the user data will be stored
             UserBean signUpBean = new UserBean( readField("Name"),readField("Surname"),
@@ -182,11 +175,9 @@ public class SignUpGraphicControllerCLI implements GraphicControllerCLI {
             //---------------------------------------------
 
             // 3) show the right homepage
-            CLINavigatorSingleton cliNavigatorSingleton = CLINavigatorSingleton.getInstance();
             cliNavigatorSingleton.goToHomePage(signUpBean.getAccountType());
             //---------------------------------------------
 
-            return true;
         }
 
         catch (RequiredFieldException e) {
@@ -197,7 +188,6 @@ public class SignUpGraphicControllerCLI implements GraphicControllerCLI {
 
             HandlerCLIError handlerCLIError = HandlerCLIError.getInstance();
             handlerCLIError.printRequiredFieldError(e.getField());
-            return false;
         }
 
         catch (InvalidFieldFormatException e) {
@@ -214,15 +204,23 @@ public class SignUpGraphicControllerCLI implements GraphicControllerCLI {
             printer.println();
             printer.println("Please try again.");
             printer.println();
-            return false;
         }
 
         catch (ApplicationException e){
             HandlerCLIError handlerCLIError = HandlerCLIError.getInstance();
             handlerCLIError.errorMessage(e.getMessage());
-            return  false;
         }
 
+    }
+
+    /**
+     * Requests the termination of the CLI application by stopping
+     * allowing resources to be released
+     * during shutdown.
+     */
+
+    private void exit(){
+        cliApplication.stop();
     }
 }
 

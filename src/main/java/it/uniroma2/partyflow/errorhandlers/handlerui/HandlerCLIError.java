@@ -3,6 +3,7 @@ package it.uniroma2.partyflow.errorhandlers.handlerui;
 
 import it.uniroma2.partyflow.enums.UserField;
 import it.uniroma2.partyflow.exceptions.systemexception.ApplicationTerminationException;
+import it.uniroma2.partyflow.launchers.CLIApplication;
 import it.uniroma2.partyflow.utilities.console.ConsolePrinter;
 
 
@@ -46,18 +47,20 @@ public class HandlerCLIError implements HandlerUIError {
 
 
     /**
-     * Requests termination of the CLI application by throwing
-     * an unchecked exception.
+     * Requests the termination of the CLI application.
      *
-     * <p>Allows the call stack to unwind and the application launcher
+     * <p>Stops the CLI execution and throws an unchecked exception
+     * to interrupt the current execution flow, allowing the application
      * to perform the necessary resource cleanup.</p>
      *
-     * @throws ApplicationTerminationException always, to interrupt
-     * the current execution flow
+     * @throws ApplicationTerminationException always, to terminate
+     *         the current execution flow
      */
 
     @Override
     public void terminateApplication() {
+        CLIApplication cliApplication = CLIApplication.getInstance();
+        cliApplication.stop();
         throw new ApplicationTerminationException();
     }
 

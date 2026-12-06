@@ -33,7 +33,7 @@ public class UIApplicationFactory {
             UIConfigurator uic = UIConfigurator.getInstance();
             return switch (uic.getUI()){
                 case JAVA_FX_GUI -> new GUIApplication();
-                case CLI -> new CLIApplication();
+                case CLI -> CLIApplication.getInstance();
             };
         }
 

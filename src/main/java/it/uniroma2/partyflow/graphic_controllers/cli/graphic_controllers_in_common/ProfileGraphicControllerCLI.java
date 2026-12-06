@@ -7,7 +7,8 @@ import it.uniroma2.partyflow.errorhandlers.handlerui.HandlerCLIError;
 import it.uniroma2.partyflow.exceptions.uiexception.ApplicationException;
 import it.uniroma2.partyflow.exceptions.uiexception.InvalidFieldFormatException;
 import it.uniroma2.partyflow.exceptions.uiexception.RequiredFieldException;
-import it.uniroma2.partyflow.graphic_controllers.cli.GraphicControllerCLI;
+import it.uniroma2.partyflow.graphic_controllers.cli.interfaces.GraphicControllerCLI;
+import it.uniroma2.partyflow.launchers.CLIApplication;
 import it.uniroma2.partyflow.utilities.console.ConsolePrinter;
 import it.uniroma2.partyflow.utilities.console.ConsoleReader;
 import it.uniroma2.partyflow.utilities.navigators.CLINavigatorSingleton;
@@ -27,24 +28,21 @@ public class ProfileGraphicControllerCLI implements GraphicControllerCLI {
     private final ConsolePrinter printer = ConsolePrinter.getInstance();
     private final ConsoleReader consoleReader = ConsoleReader.getInstance();
 
+    private static final CLINavigatorSingleton cliNavigatorSingleton =  CLINavigatorSingleton.getInstance();
+    private static final CLIApplication cliApplication =  CLIApplication.getInstance();
     private final ManageProfileController manageProfileController = new ManageProfileController();
 
     /**
-     * Displays the user profile and processes the user's input.
+     * Displays the authenticated user's profile and processes user input.
      *
-     * <p>Initially displays the authenticated user's personal information,
-     * then repeatedly presents the available profile-related operations.</p>
+     * <p>Provides options for editing the profile, changing the password,
+     * logging out, and displaying personal information.</p>
      *
-     * <p>Handles profile editing, password changes, and navigation
-     * back to the previous menu. Invalid menu choices are handled
-     * through HandlerCLIError.</p>
+     * <p>Includes the common navigation bar.</p>
      *
-     * <p>When the user logs out, the session is invalidated and
-     * the logout result is propagated to the calling controller.</p>
-     *
-     * @return true if the user logs out, false if the user
-     *         chooses to return to the previous menu
+     * <p>Reports invalid user choices through HandlerCLIError.</p>
      */
+
     public void execute() {
         // -------show my profile information------
         printer.println();
@@ -58,7 +56,11 @@ public class ProfileGraphicControllerCLI implements GraphicControllerCLI {
                 printer.println("2 - Change Password");
                 printer.println("3 - Log out");
                 printer.println("4 - Show Profile");
-                printer.println("0 - Back");
+
+                // ------------- navigation bar -----------------
+                NavigationBarGraphicControllerCLI navigationBarGraphicControllerCLI = new NavigationBarGraphicControllerCLI(5);
+                cliNavigatorSingleton.goToView(navigationBarGraphicControllerCLI);
+                // -------------------------------------------
 
                 printer.println("Choice: ");
                 String choice = consoleReader.readLine();
@@ -68,19 +70,10 @@ public class ProfileGraphicControllerCLI implements GraphicControllerCLI {
 
                     case "2" -> this.changePassword();
 
-                    case "3" -> {
-                        // go to FirstPageCli
-                        this.logOut();
-                    }
+                    // go to FirstPageCli
+                    case "3" -> this.logOut();
 
                     case "4" -> this.showProfile();
-
-                    /*case "0" -> {
-                        // go back
-                        return false;
-                    }
-
-                     */
 
                     default -> throw new ApplicationException("Invalid choice");
                 }
@@ -153,14 +146,12 @@ public class ProfileGraphicControllerCLI implements GraphicControllerCLI {
     /**
      * Logs out the currently authenticated user.
      *
-     * <p>Delegates session invalidation to ProfileController.
-     * The calling execute() method propagates the logout result
-     * to the previous CLI controller, allowing navigation
-     * back to the initial menu.</p>
+     * <p>Delegates session invalidation to ManageProfileController
+     * and requests the termination of the CLI application.</p>
      */
     private void logOut() {
         this.manageProfileController.logOut();
-        CLINavigatorSingleton.stopCLI();
+        cliApplication.stop();
     }
 }
 

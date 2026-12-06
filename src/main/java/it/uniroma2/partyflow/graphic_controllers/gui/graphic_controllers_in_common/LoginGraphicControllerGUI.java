@@ -135,8 +135,9 @@ public class LoginGraphicControllerGUI {
 
 
     /**
-     * Displays an alert informing the user that authentication
-     * through Google has not been implemented yet.
+     * Handles the user's request to authenticate through Google.
+     *
+     * <p>Currently, this functionality is not implemented.</p>
      */
 
     @FXML
@@ -148,8 +149,9 @@ public class LoginGraphicControllerGUI {
 
 
     /**
-     * Displays an alert informing the user that authentication
-     * through Facebook has not been implemented yet.
+     * Handles the user's request to authenticate through Facebook.
+     *
+     * <p>Currently, this functionality is not implemented.</p>
      */
 
     @FXML

@@ -7,7 +7,8 @@ import it.uniroma2.partyflow.enums.AccountType;
 import it.uniroma2.partyflow.errorhandlers.handlerui.HandlerCLIError;
 import it.uniroma2.partyflow.exceptions.uiexception.ApplicationException;
 import it.uniroma2.partyflow.exceptions.uiexception.RequiredFieldException;
-import it.uniroma2.partyflow.graphic_controllers.cli.GraphicControllerCLI;
+import it.uniroma2.partyflow.graphic_controllers.cli.interfaces.GraphicControllerCLI;
+import it.uniroma2.partyflow.launchers.CLIApplication;
 import it.uniroma2.partyflow.utilities.console.ConsolePrinter;
 import it.uniroma2.partyflow.utilities.console.ConsoleReader;
 import it.uniroma2.partyflow.utilities.navigators.CLINavigatorSingleton;
@@ -29,16 +30,16 @@ public class LoginGraphicControllerCLI implements GraphicControllerCLI {
     private final ConsolePrinter printer = ConsolePrinter.getInstance();
     private final ConsoleReader consoleReader = ConsoleReader.getInstance();
 
+    private static final CLINavigatorSingleton cliNavigatorSingleton =  CLINavigatorSingleton.getInstance();
+    private static final CLIApplication cliApplication =  CLIApplication.getInstance();
+
     /**
      * Displays the CLI login menu and processes the user's input.
-     *
-     * <p>Repeatedly displays the menu until the user successfully logs in,
-     * navigates to the registration page, or chooses to exit the menu.</p>
-     *
+     **
      * <p>Delegates the display of error messages related to invalid
      * menu choices to HandlerCLIError.</p>
      */
-
+    @Override
     public void execute() {
             try {
                 printer.println();
@@ -52,25 +53,15 @@ public class LoginGraphicControllerCLI implements GraphicControllerCLI {
                 String choice = this.readField("Choice");
 
                 switch (choice) {
-                    case "1" -> {
-                         this.submitCredentials();
-                       /* if (statusSubmitCredentials) {
-                            return;
-                        }
-                        ù
-                        */
-                    }
+                    case "1" -> this.submitCredentials();
 
-                    case "2" -> {
-                        this.signUp();
-
-                    }
+                    case "2" -> this.signUp();
 
                     case "3" -> this.continueWithGoogle();
 
                     case "4" -> this.continueWithFacebook();
 
-                    case "0" -> CLINavigatorSingleton.stopCLI();
+                    case "0" -> this.exit();
 
                     default -> throw new ApplicationException("Invalid choice");
                 }
@@ -83,8 +74,9 @@ public class LoginGraphicControllerCLI implements GraphicControllerCLI {
 
 
     /**
-     * Displays a message informing the user that authentication
-     * through Google has not been implemented yet.
+     * Handles the user's request to authenticate through Google.
+     *
+     * <p>Currently, this functionality is not implemented.</p>
      */
 
     private void continueWithGoogle() {
@@ -92,8 +84,9 @@ public class LoginGraphicControllerCLI implements GraphicControllerCLI {
     }
 
     /**
-     * Displays a message informing the user that authentication
-     * through Facebook has not been implemented yet.
+     * Handles the user's request to authenticate through Facebook.
+     *
+     * <p>Currently, this functionality is not implemented.</p>
      */
 
     private void continueWithFacebook() {
@@ -137,7 +130,8 @@ public class LoginGraphicControllerCLI implements GraphicControllerCLI {
         SignUpGraphicControllerCLI signUpController =
                 new SignUpGraphicControllerCLI();
 
-        CLINavigatorSingleton.setCurrentGraphicController(signUpController);
+        printer.println();
+        cliNavigatorSingleton.goToView(signUpController);
     }
 
     /**
@@ -152,12 +146,10 @@ public class LoginGraphicControllerCLI implements GraphicControllerCLI {
      * <p>Handles missing mandatory fields and authentication errors
      * by delegating the display of error messages to HandlerCLIError.</p>
      *
-     * @return true if authentication succeeds and home page execution
-     * completes normally, false if a required field or application error occurs
      */
 
 
-    private boolean submitCredentials() {
+    private void submitCredentials() {
 
         try {
             // 1) Create and populate the credentials Bean
@@ -176,11 +168,9 @@ public class LoginGraphicControllerCLI implements GraphicControllerCLI {
 
 
             // 3) show the right homepage
-            CLINavigatorSingleton cliNavigatorSingleton = CLINavigatorSingleton.getInstance();
             cliNavigatorSingleton.goToHomePage(accountType);
             //---------------------------------------------
 
-            return true;
         }
 
         catch (RequiredFieldException e) {
@@ -191,15 +181,23 @@ public class LoginGraphicControllerCLI implements GraphicControllerCLI {
 
             HandlerCLIError handlerCLIError = HandlerCLIError.getInstance();
             handlerCLIError.printRequiredFieldError(e.getField());
-            return false;
         }
 
         catch (ApplicationException e){
             HandlerCLIError handlerCLIError = HandlerCLIError.getInstance();
             handlerCLIError.errorMessage(e.getMessage());
-            return false;
         }
 
+    }
+
+    /**
+     * Requests the termination of the CLI application by stopping
+     * allowing resources to be released
+     * during shutdown.
+     */
+
+    private void exit(){
+        cliApplication.stop();
     }
 }
 
