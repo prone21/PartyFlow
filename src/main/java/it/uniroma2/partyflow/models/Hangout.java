@@ -158,13 +158,17 @@ public class Hangout {
             // Creates independent copies of the opinions,
             // preserving references to the associated participants.
             for (HangoutOpinion opinion : proposal.getHangoutOpinions()) {
-                copy.addHangoutOpinion(new HangoutOpinion(
+                HangoutOpinion opinionCopy = new HangoutOpinion(
                         opinion.getParticipant(),
                         opinion.getHangoutDate(),
                         opinion.getHangoutTime(),
                         opinion.getHangoutLocation(),
                         opinion.getHangoutParticipationRole()
-                ));
+                );
+
+                opinionCopy.setViewed(opinion.isViewed());
+                copy.addHangoutOpinion(opinionCopy);
+
             }
 
             // Assigns the copied proposal instead of the original reference.
