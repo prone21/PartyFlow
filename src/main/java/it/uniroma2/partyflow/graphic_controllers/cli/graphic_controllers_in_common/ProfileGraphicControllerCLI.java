@@ -151,7 +151,7 @@ public class ProfileGraphicControllerCLI implements GraphicControllerCLI {
      */
     private void logOut() {
         this.manageProfileController.logOut();
-        cliApplication.stop();
+        cliNavigatorSingleton.goToView(new FirstSceneGraphicControllerCLI());
     }
 }
 

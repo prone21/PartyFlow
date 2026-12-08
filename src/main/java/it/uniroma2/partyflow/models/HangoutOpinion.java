@@ -28,12 +28,13 @@ public class HangoutOpinion {
                           String hangoutParticipationRole) throws DomainConstraintViolationException {
 
         this.setParticipant(participant);
-        this.setHangoutDate(hangoutDate);
-        this.setHangoutTime(hangoutTime);
-        this.setHangoutLocation(hangoutLocation);
-        this.setHangoutParticipationRole(hangoutParticipationRole);
+        this.specifyDate(hangoutDate);
+        this.specifyTime(hangoutTime);
+        this.specifyLocation(hangoutLocation);
+        this.specifyParticipantRole(hangoutParticipationRole);
     }
 
+    private boolean viewed = false;
 
     // ----------------- GETTER -------------------
 
@@ -79,16 +80,16 @@ public class HangoutOpinion {
             this.participant = participant;
         }
     }
-    public void setHangoutDate(LocalDate hangoutDate) {
+    public void specifyDate(LocalDate hangoutDate) {
         this.hangoutDate = hangoutDate;
     }
-    public void setHangoutTime(LocalTime hangoutTime) {
+    public void specifyTime(LocalTime hangoutTime) {
         this.hangoutTime = hangoutTime;
     }
-    public void setHangoutLocation(String hangoutLocation) {
+    public void specifyLocation(String hangoutLocation) {
         this.hangoutLocation = hangoutLocation;
     }
-    public void setHangoutParticipationRole(String hangoutParticipationRole) {
+    public void specifyParticipantRole(String hangoutParticipationRole) {
         this.hangoutParticipationRole = hangoutParticipationRole;
     }
 
@@ -144,4 +145,14 @@ public class HangoutOpinion {
         return Objects.hash(this.participant);
     }
     // ----------------------------------------------------------------------
+
+
+
+    public boolean isViewed() {
+        return this.viewed;
+    }
+
+    public void setViewed(boolean viewed) {
+        this.viewed = viewed;
+    }
 }

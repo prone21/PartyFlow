@@ -177,8 +177,24 @@ public class Hangout {
         }
     }
 
-
     // -----------------------------------------------------------------------
+
+
+
+    // ------------------- domain operations ----------------------------
+    public Set<HangoutOpinion> getHangoutOpinions() {
+        if (this.hangoutPlanProposal == null) {
+            return Set.of();
+        }
+
+        return this.hangoutPlanProposal.getHangoutOpinions();
+    }
+
+    // ------------------------------------------------------------------
+
+
+
+
 
 
 
