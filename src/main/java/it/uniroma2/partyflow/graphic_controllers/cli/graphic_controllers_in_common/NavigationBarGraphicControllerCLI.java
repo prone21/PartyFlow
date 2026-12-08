@@ -106,7 +106,9 @@ public class NavigationBarGraphicControllerCLI implements GraphicControllerCLI {
      * to display the user's notifications interface.</p>
      */
     private void goMyNotifications() {
-        //TODO usare il meccanismo nuovo con l'interfaccia
+        MyNotificationsGraphicControllerCLI myNotificationsGraphicControllerCLI = new MyNotificationsGraphicControllerCLI();
+        printer.println();
+        cliNavigatorSingleton.goToView(myNotificationsGraphicControllerCLI);
     }
 
     /**

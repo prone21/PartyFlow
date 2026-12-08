@@ -3,6 +3,7 @@ package it.uniroma2.partyflow.models;
 import it.uniroma2.partyflow.enums.AccountType;
 import it.uniroma2.partyflow.enums.Gender;
 import java.time.LocalDate;
+import java.util.Objects;
 
 /**
  * Domain model representing a user of the PartyFlow application.
@@ -36,6 +37,8 @@ public class User {
         this.setGender(gender);
 
     }
+
+
 
     // GETTER
     public String getName(){
@@ -95,4 +98,56 @@ public class User {
     public void setGender (Gender gender){
         this.gender = gender;
     }
+
+    // ------------------------ Set properties ------------------------------
+    /**
+     * Determines whether the specified object is equal to this user.
+     *
+     * <p>Two User instances are considered equal if they have
+     * the same email address, regardless of their other attributes.</p>
+     *
+     * @param obj the object to compare with this user
+     * @return true if the objects are equal, false otherwise
+     */
+    @Override
+    public boolean equals(Object obj) {
+
+        // Checks whether both references point to the same object in memory.
+        // If so, no further comparison is required.
+        if (this == obj) {
+            return true;
+        }
+
+        // Checks whether the specified object is an instance of User
+        // or one of its subclasses.
+        // Returns false if the object is null or has an incompatible type.
+        // Otherwise, pattern matching creates a User reference named 'other',
+        // avoiding an explicit cast.
+        if (!(obj instanceof User other)) {
+            return false;
+        }
+
+        // Compares the email addresses of the two users, defining equality
+        // independently of their other attributes.
+        // Objects.equals() also safely handles null values.
+        return Objects.equals(this.getEmail(), other.getEmail());
+    }
+
+    /**
+     * Computes the hash code of this user based exclusively on its email address.
+     *
+     * <p>Ensures consistency with the equals() method by guaranteeing
+     * that users considered equal produce the same hash code.</p>
+     *
+     * @return the hash code of this user
+     */
+    @Override
+    public int hashCode() {
+
+        // Computes the hash code using the same attribute involved in equals().
+        // This ensures that equal users are assigned to the same bucket
+        // when stored in a hash-based collection, such as HashSet.
+        return Objects.hash(this.getEmail());
+    }
+    // ----------------------------------------------------------------------
 }

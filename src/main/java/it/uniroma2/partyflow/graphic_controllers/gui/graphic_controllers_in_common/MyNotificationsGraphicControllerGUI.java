@@ -43,6 +43,7 @@ public class MyNotificationsGraphicControllerGUI {
         catch (ApplicationException e){
             HandlerJavaFxGUIError handlerJavaFxGUIError = HandlerJavaFxGUIError.getInstance();
             handlerJavaFxGUIError.errorMessage(e.getMessage());
+            this.hangoutNotifications.setText("N/A");
         }
 
     }
