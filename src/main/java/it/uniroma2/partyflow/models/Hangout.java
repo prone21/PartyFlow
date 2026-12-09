@@ -44,17 +44,15 @@ public class Hangout {
      *
      * @param hangoutName the name identifying the hangout
      * @param description the description of the hangout
-     * @param state the initial state of the hangout
      * @param participants the participants associated with the hangout
      * @throws DomainConstraintViolationException if the specified
      *         set of participants is null or empty
      */
     public Hangout(String hangoutName, String description,
-                   HangoutState state,
                    Set<Participant> participants) throws DomainConstraintViolationException {
         this.setHangoutName(hangoutName);
         this.setDescription(description);
-        this.setState(state);
+        this.setState(HangoutState.CREATED);
         this.setParticipants(participants);
     }
 
@@ -173,6 +171,7 @@ public class Hangout {
 
             // Assigns the copied proposal instead of the original reference.
             this.hangoutPlanProposal = copy;
+            this.setState(HangoutState.IN_PLANNING);
         }
         catch(DomainConstraintViolationException e){
             HandlerSystemError handlerSystemError = HandlerSystemError.getInstance();
