@@ -4,7 +4,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.uniroma2.partyflow.graphic_controllers.gui.pp_graphic_controllers.HangoutPlanProposalDefinitionGraphicControllerGUI">
    <top>
       <!-- Header -->
       <AnchorPane prefHeight="100.0" prefWidth="800.0" BorderPane.alignment="CENTER">
@@ -43,9 +43,9 @@
                         </Label>
                         <ScrollPane fitToWidth="true" hbarPolicy="NEVER" layoutX="168.0" layoutY="12.0" prefHeight="80.0" prefWidth="150.0" style="-fx-background-color: #F6F7F9; -fx-background-insets: 0; -fx-border-color: rgba(21,58,95,0.30); -fx-border-width: 1; -fx-border-radius: 8; -fx-background-radius: 8;">
                            <content>
-                              <VBox prefHeight="200.0" prefWidth="100.0" style="-fx-background-color: #F6F7F9;">
+                              <VBox fx:id="datesVBox" prefHeight="200.0" prefWidth="100.0" style="-fx-background-color: #F6F7F9;">
                                  <children>
-                                    <Button mnemonicParsing="false" style="-fx-font-weight: bold; -fx-background-color: transparent; -fx-text-fill: #2978DE;" text="+ Add date" textFill="#2978DE" />
+                                    <Button mnemonicParsing="false" onMouseClicked="#addDate" style="-fx-font-weight: bold; -fx-background-color: transparent; -fx-text-fill: #2978DE;" text="+ Add date" textFill="#2978DE" />
                                  </children>
                               </VBox>
                            </content>
@@ -61,9 +61,9 @@
                         </Label>
                         <ScrollPane fitToWidth="true" hbarPolicy="NEVER" layoutX="168.0" layoutY="12.0" prefHeight="80.0" prefWidth="150.0" style="-fx-background-color: #F6F7F9; -fx-background-insets: 0; -fx-border-color: rgba(21,58,95,0.30); -fx-border-width: 1; -fx-border-radius: 8; -fx-background-radius: 8;">
                            <content>
-                              <VBox prefHeight="200.0" prefWidth="100.0" style="-fx-background-color: #F6F7F9;">
+                              <VBox fx:id="timesVBox" prefHeight="200.0" prefWidth="100.0" style="-fx-background-color: #F6F7F9;">
                                  <children>
-                                    <Button mnemonicParsing="false" style="-fx-font-weight: bold; -fx-background-color: transparent; -fx-text-fill: #2978DE;" text="+ Add time" textFill="#2978DE" />
+                                    <Button mnemonicParsing="false" onMouseClicked="#addTime" style="-fx-font-weight: bold; -fx-background-color: transparent; -fx-text-fill: #2978DE;" text="+ Add time" textFill="#2978DE" />
                                  </children>
                               </VBox>
                            </content>
@@ -79,9 +79,9 @@
                         </Label>
                         <ScrollPane fitToWidth="true" hbarPolicy="NEVER" layoutX="168.0" layoutY="12.0" prefHeight="80.0" prefWidth="150.0" style="-fx-background-color: #F6F7F9; -fx-background-insets: 0; -fx-border-color: rgba(21,58,95,0.30); -fx-border-width: 1; -fx-border-radius: 8; -fx-background-radius: 8;">
                            <content>
-                              <VBox prefHeight="200.0" prefWidth="100.0" style="-fx-background-color: #F6F7F9;">
+                              <VBox fx:id="rolesVBox" prefHeight="200.0" prefWidth="100.0" style="-fx-background-color: #F6F7F9;">
                                  <children>
-                                    <Button mnemonicParsing="false" style="-fx-font-weight: bold; -fx-background-color: transparent; -fx-text-fill: #2978DE;" text="+ Add hangout role" textFill="#2978DE" />
+                                    <Button mnemonicParsing="false" onMouseClicked="#addRole" style="-fx-font-weight: bold; -fx-background-color: transparent; -fx-text-fill: #2978DE;" text="+ Add hangout role" textFill="#2978DE" />
                                  </children>
                               </VBox>
                            </content>
@@ -97,9 +97,9 @@
                         </Label>
                         <ScrollPane fitToWidth="true" hbarPolicy="NEVER" layoutX="168.0" layoutY="12.0" prefHeight="80.0" prefWidth="150.0" style="-fx-background-color: #F6F7F9; -fx-background-insets: 0; -fx-border-color: rgba(21,58,95,0.30); -fx-border-width: 1; -fx-border-radius: 8; -fx-background-radius: 8;">
                            <content>
-                              <VBox prefHeight="200.0" prefWidth="100.0" style="-fx-background-color: #F6F7F9;">
+                              <VBox fx:id="locationsVBox" prefHeight="200.0" prefWidth="100.0" style="-fx-background-color: #F6F7F9;">
                                  <children>
-                                    <Button mnemonicParsing="false" style="-fx-font-weight: bold; -fx-background-color: transparent; -fx-text-fill: #2978DE;" text="+ Add location" textFill="#2978DE" />
+                                    <Button mnemonicParsing="false" onMouseClicked="#addLocation" style="-fx-font-weight: bold; -fx-background-color: transparent; -fx-text-fill: #2978DE;" text="+ Add location" textFill="#2978DE" />
                                  </children>
                               </VBox>
                            </content>
@@ -113,13 +113,13 @@
                               <Font size="18.0" />
                            </font>
                         </Label>
-                        <TextField layoutX="174.0" layoutY="52.0" prefHeight="27.0" prefWidth="130.0" promptText="dd/MM/yyyy HH:mm" style="-fx-border-color: rgba(21,58,95,0.30); -fx-border-radius: 10; -fx-background-radius: 10; -fx-background-color: #F6F7F9; -fx-prompt-text-fill: rgba(21,58,95,0.55); -fx-text-fill: #153A5F;" />
+                        <TextField fx:id="submissionDeadlineTextField" layoutX="174.0" layoutY="52.0" prefHeight="27.0" prefWidth="130.0" promptText="dd/MM/yyyy HH:mm" style="-fx-border-color: rgba(21,58,95,0.30); -fx-border-radius: 10; -fx-background-radius: 10; -fx-background-color: #F6F7F9; -fx-prompt-text-fill: rgba(21,58,95,0.55); -fx-text-fill: #153A5F;" />
                         <Label layoutX="20.0" layoutY="84.0" prefHeight="42.0" prefWidth="138.0" style="-fx-opacity: 0.65;" text="*Participants can’t submit after this date/time." textFill="#153A5F" wrapText="true" />
                      </children>
                   </AnchorPane>
                </children>
             </GridPane>
-            <Button layoutX="337.0" layoutY="380.0" mnemonicParsing="false" style="-fx-border-radius: 20; -fx-background-radius: 20; -fx-background-color: #2978DE; -fx-border-color: #153A5F; -fx-font-weight: bold; -fx-background-insets: 0; -fx-border-insets: 0; -fx-font-size: 24;" text="Propose" textFill="#f6f7f9">
+            <Button layoutX="337.0" layoutY="380.0" mnemonicParsing="false" onMouseClicked="#propose" style="-fx-border-radius: 20; -fx-background-radius: 20; -fx-background-color: #2978DE; -fx-border-color: #153A5F; -fx-font-weight: bold; -fx-background-insets: 0; -fx-border-insets: 0; -fx-font-size: 24;" text="Propose" textFill="#f6f7f9">
                <font>
                   <Font size="24.0" />
                </font>

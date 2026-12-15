@@ -1,14 +1,19 @@
 package it.uniroma2.partyflow.models;
 
+import it.uniroma2.partyflow.daos.dao_factories.DaoAbstractFactory;
+import it.uniroma2.partyflow.daos.dao_interfaces.HangoutDaoInterface;
 import it.uniroma2.partyflow.enums.AccountType;
 import it.uniroma2.partyflow.enums.Gender;
+import it.uniroma2.partyflow.exceptions.daoexception.EntityNotFound;
+import it.uniroma2.partyflow.exceptions.daoexception.InvalidPersistenceTypeException;
+import it.uniroma2.partyflow.exceptions.daoexception.PersistenceGenericException;
+import it.uniroma2.partyflow.exceptions.daoexception.PersistenceServiceUnavailableException;
+import it.uniroma2.partyflow.exceptions.systemexception.DomainConstraintViolationException;
 
 import java.time.LocalDate;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 
+//NOTE manca solo il javadoc
 
 public class PartyPlanner extends User {
 
@@ -17,35 +22,25 @@ public class PartyPlanner extends User {
         super(name, surname, email, pwd, date, accountType, gender);
     }
 
-    private  Map<String, Hangout> createdHangouts = new HashMap<>();
-
-
-    public Set<Hangout> getCreatedHangouts() {
-        return Set.copyOf(this.createdHangouts.values());
+    public PartyPlanner(User user) {
+        super(user.getName(), user.getSurname(), user.getEmail(), user.getPwd(),
+               user.getDateOfBirth(), user.getAccountType(), user.getGender());
     }
 
-    public void addNewHangout(Hangout newHangout){
-        this.createdHangouts.putIfAbsent(
-                newHangout.getHangoutName(), newHangout);
-    }
+    private LinkedHashMap<String, Hangout> createdHangouts;
 
 
     // ------------------- domain operations ----------------------------
-    public Set<HangoutOpinion> obtainHangoutOpinion(Hangout hangout) {
 
-        Hangout storedHangout = this.createdHangouts.get(
-                hangout.getHangoutName()
-        );
-
-        if (storedHangout == null) {
-            return Set.of();
-        }
-
-        return storedHangout.getHangoutOpinions();
-    }
-
-    public void propose(){
-        //TODO
+    // everytime you send the getCreatedHangouts message you obtain the
+    // current list of hangouts
+    // this model is obviously called by a controller so is its task to manage its exception
+    public LinkedHashMap<String, Hangout> getCreatedHangouts() throws PersistenceGenericException, PersistenceServiceUnavailableException,
+            InvalidPersistenceTypeException, EntityNotFound, DomainConstraintViolationException {
+        DaoAbstractFactory daoAbstractFactory = DaoAbstractFactory.getFactory();
+        HangoutDaoInterface hangoutDaoInterface = daoAbstractFactory.getHangoutDao();
+        this.createdHangouts = hangoutDaoInterface.listAllCreatedHangout(this.getEmail());
+        return this.createdHangouts;
     }
 
     // ------------------------------------------------------------------

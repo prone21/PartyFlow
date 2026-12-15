@@ -1,6 +1,12 @@
 package it.uniroma2.partyflow.daos.dao_interfaces;
 
 import it.uniroma2.partyflow.exceptions.daoexception.*;
+import it.uniroma2.partyflow.exceptions.systemexception.DomainConstraintViolationException;
+import it.uniroma2.partyflow.models.Hangout;
+
+import java.util.LinkedHashMap;
+
+//NOTE manca il javadoc
 
 /**
  * Defines persistence operations related to hangouts,
@@ -23,4 +29,9 @@ public interface HangoutDaoInterface {
             InvalidPersistenceTypeException,
             PersistenceGenericException, InfosNotAvailable,
             PersistenceConstraintViolationException;
+
+    LinkedHashMap<String, Hangout> listAllCreatedHangout(String partyPlannerUserEmail) throws PersistenceGenericException, DomainConstraintViolationException,
+            EntityNotFound, PersistenceServiceUnavailableException,
+            InvalidPersistenceTypeException;
+
 }
