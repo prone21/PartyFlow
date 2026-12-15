@@ -1,10 +1,13 @@
 package it.uniroma2.partyflow.daos.dao_mysql;
 
+import it.uniroma2.partyflow.daos.ConnectionFactory;
 import it.uniroma2.partyflow.enums.AccountType;
 import it.uniroma2.partyflow.exceptions.daoexception.*;
+import it.uniroma2.partyflow.models.PartyPlanner;
 import it.uniroma2.partyflow.models.User;
 import it.uniroma2.partyflow.utilities.daoHelpers.QueryMySQLManager;
 
+import java.sql.Connection;
 
 /**
  * MySQL implementation of the Data Access Object (DAO) responsible
@@ -12,6 +15,16 @@ import it.uniroma2.partyflow.utilities.daoHelpers.QueryMySQLManager;
  */
 
 public class PartyPlannerDaoMySQL {
+
+    private Connection conn = null;
+
+    private void connect() throws PersistenceServiceUnavailableException,
+            InvalidPersistenceTypeException {
+
+        this.conn = ConnectionFactory.getConnection();
+    }
+
+
 
     /**
      * Persists a user as a party planner by delegating the insertion
@@ -47,5 +60,15 @@ public class PartyPlannerDaoMySQL {
     public boolean existsPartyPlanner(String email) throws PersistenceGenericException, PersistenceServiceUnavailableException, InvalidPersistenceTypeException {
         return QueryMySQLManager.exists(email, AccountType.PARTY_PLANNER);
     }
+
+    public PartyPlanner retrivePartyPlanner(String email) throws PersistenceGenericException, EntityNotFound, PersistenceServiceUnavailableException, InvalidPersistenceTypeException {
+        UserDaoMySQL userDaoMySQL = new UserDaoMySQL();
+        User partyPlanner = userDaoMySQL.retriveUserByEmail(email);
+        return new PartyPlanner(partyPlanner.getName(), partyPlanner.getSurname(),
+                partyPlanner.getEmail(), partyPlanner.getPwd(),
+                partyPlanner.getDateOfBirth(), partyPlanner.getAccountType(),
+                partyPlanner.getGender());
+    }
+
 
 }

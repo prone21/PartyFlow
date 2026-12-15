@@ -2,6 +2,7 @@ package it.uniroma2.partyflow.daos.dao_mysql;
 
 import it.uniroma2.partyflow.enums.AccountType;
 import it.uniroma2.partyflow.exceptions.daoexception.*;
+import it.uniroma2.partyflow.models.Participant;
 import it.uniroma2.partyflow.models.User;
 import it.uniroma2.partyflow.utilities.daoHelpers.QueryMySQLManager;
 
@@ -47,6 +48,15 @@ public class ParticipantDaoMySQL {
      */
     public boolean existsParticipant(String email) throws PersistenceGenericException, PersistenceServiceUnavailableException, InvalidPersistenceTypeException {
        return QueryMySQLManager.exists(email, AccountType.PARTICIPANT);
+    }
+
+    public Participant retriveParticipant(String email) throws PersistenceGenericException, EntityNotFound, PersistenceServiceUnavailableException, InvalidPersistenceTypeException {
+        UserDaoMySQL userDaoMySQL = new UserDaoMySQL();
+        User participant = userDaoMySQL.retriveUserByEmail(email);
+        return new Participant(participant.getName(), participant.getSurname(),
+                participant.getEmail(), participant.getPwd(),
+                participant.getDateOfBirth(), participant.getAccountType(),
+                participant.getGender());
     }
 
 }
