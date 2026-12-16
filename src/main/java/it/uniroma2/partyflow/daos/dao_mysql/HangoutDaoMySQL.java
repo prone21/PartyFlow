@@ -2,6 +2,8 @@ package it.uniroma2.partyflow.daos.dao_mysql;
 
 import it.uniroma2.partyflow.daos.ConnectionFactory;
 import it.uniroma2.partyflow.daos.dao_interfaces.HangoutDaoInterface;
+import it.uniroma2.partyflow.enums.AccountType;
+import it.uniroma2.partyflow.enums.Gender;
 import it.uniroma2.partyflow.enums.HangoutState;
 import it.uniroma2.partyflow.errorhandlers.HandlerSystemError;
 import it.uniroma2.partyflow.exceptions.daoexception.*;
@@ -13,6 +15,8 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.Set;
@@ -133,7 +137,7 @@ public class HangoutDaoMySQL implements HangoutDaoInterface {
             // ----------------- obtain all the hangout of the partyPlanner that was passed to the operation -----------------
             String query = """
                             select h.name as hangoutName, h.description as hangoutDescription, h.state as hangoutState,
-                                   t.participant as participantEmail
+                                   t.participant as participantEmail, h.partyPlannerPlanning as partyPlanner
                             from hangout as h join takepart as t on t.hangout = h.name
                             where h.partyPlannerPlanning = ?
                             """;
@@ -150,6 +154,7 @@ public class HangoutDaoMySQL implements HangoutDaoInterface {
             // ----- the information of the current hangout for which populate the participants set -----
             String currentName = null;
             String currentDescription = null;
+            String currentPartyPlanner = null;
             HangoutState currentHangoutState = null;
             // ------------------------------------------------------------------------------------------
 
@@ -167,6 +172,7 @@ public class HangoutDaoMySQL implements HangoutDaoInterface {
                     Hangout hangout = new Hangout(
                             currentName,
                             currentDescription,
+                            currentPartyPlanner,
                             participants
                     );
                     hangout.setState(currentHangoutState);
@@ -181,6 +187,7 @@ public class HangoutDaoMySQL implements HangoutDaoInterface {
 
                     currentName = hangoutName;
                     currentDescription = rs.getString("hangoutDescription");
+                    currentPartyPlanner = rs.getString("partyPlanner");
                     currentHangoutState = HangoutState.valueOf(
                             rs.getString("hangoutState")
                     );
@@ -198,6 +205,7 @@ public class HangoutDaoMySQL implements HangoutDaoInterface {
                 Hangout hangout = new Hangout(
                         currentName,
                         currentDescription,
+                        currentPartyPlanner,
                         participants
                 );
 
@@ -235,6 +243,116 @@ public class HangoutDaoMySQL implements HangoutDaoInterface {
             }
         }
 
+
+    }
+
+    @Override
+    public Hangout retriveHangout(String hangoutName) throws EntityNotFound, PersistenceServiceUnavailableException,
+            InvalidPersistenceTypeException, PersistenceGenericException, DomainConstraintViolationException {
+
+        PreparedStatement stmt = null;
+        PreparedStatement stmt1 = null;
+        ResultSet rs = null;
+        ResultSet rs1 = null;
+
+        try{
+            this.connect();
+
+
+            // -------------------- retrive the hangout with the given name -------------------
+            String query = """
+                select name, description, state, partyPlannerPlanning
+                from hangout
+                where name = ?
+                """;
+
+            stmt = this.conn.prepareStatement(query);
+            stmt.setString(1,hangoutName);
+
+            rs = stmt.executeQuery();
+            Hangout hangout = null;
+
+            if(rs.next()){
+                hangout = new Hangout(rs.getString("name"), rs.getString("description"), rs.getString("partyPlannerPlanning"));
+                hangout.setState(HangoutState.valueOf(rs.getString("state")));
+            }
+            else{
+                throw new EntityNotFound();
+            }
+
+            // --------------------------------------------------------------------------------
+
+
+            // ------------ retrive the participants that take parte to the hangout -----------
+            String query1 = """
+                            select u.email, u.name, u.password, u.surname, u.dateOfBirth, u.gender
+                            from takepart as t join participant as p on t.participant = p.email
+                                join users as u on u.email = p.email
+                            where t.hangout = ?
+                            """;
+            stmt1 = this.conn.prepareStatement(query1);
+            stmt1.setString(1,hangoutName);
+            rs1 = stmt1.executeQuery();
+            Set<Participant> participants = new HashSet<>();
+            LocalDate date;
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
+            while(rs1.next()){
+                date = LocalDate.parse(rs1.getString("u.dateOfBirth"), formatter);
+
+                participants.add(
+                        new Participant(
+                                rs1.getString("u.name"),
+                                rs1.getString("u.surname"),
+                                rs1.getString("u.email"),
+                                rs1.getString("u.password"),
+                                date, AccountType.PARTICIPANT,
+                                Gender.valueOf(rs1.getString("u.gender"))
+                        )
+                );
+            }
+
+            hangout.setParticipants(participants);
+            // -----------------------------------------------------------------------
+
+
+            return hangout;
+        }
+        catch(PersistenceServiceUnavailableException | EntityNotFound | InvalidPersistenceTypeException e){
+            // log the error
+            HandlerSystemError handlerSystemError = HandlerSystemError.getInstance();
+            handlerSystemError.logError(e);
+            // throw the exception
+            throw e;
+        }
+        catch (SQLException e){
+            HandlerSystemError handlerSystemError = HandlerSystemError.getInstance();
+            handlerSystemError.logError(e);
+            throw new PersistenceGenericException();
+        }
+        finally{
+            try {
+                if (stmt != null) {
+                    stmt.close();
+                }
+
+                if (stmt1 != null) {
+                    stmt1.close();
+                }
+
+                if(rs != null){
+                    rs.close();
+                }
+
+                if(rs1 != null){
+                    rs1.close();
+                }
+            }
+            catch (SQLException e2){
+                HandlerSystemError handlerSystemError = HandlerSystemError.getInstance();
+                handlerSystemError.logError(e2);
+            }
+        }
 
     }
 

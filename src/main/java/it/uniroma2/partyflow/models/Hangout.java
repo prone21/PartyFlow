@@ -26,8 +26,10 @@ import java.util.Set;
 public class Hangout {
     private String hangoutName = "";
     private String description = "";
+    private String partyPlannerPlanning = "";
     private HangoutState state = null;
 
+    // REVIEW da rivedere più in avanti quando servierà
     // Composition (0..1): the proposal's lifecycle depends on the hangout.
     private HangoutPlanProposal hangoutPlanProposal = null;
 
@@ -48,13 +50,23 @@ public class Hangout {
      * @throws DomainConstraintViolationException if the specified
      *         set of participants is null or empty
      */
-    public Hangout(String hangoutName, String description,
+    public Hangout(String hangoutName, String description, String partyPlannerPlanning,
                    Set<Participant> participants) throws DomainConstraintViolationException {
         this.setHangoutName(hangoutName);
         this.setDescription(description);
+        this.setPartyPlannerPlanning(partyPlannerPlanning);
         this.setState(HangoutState.CREATED);
         this.setParticipants(participants);
     }
+    public Hangout(String hangoutName, String description, String partyPlannerPlanning) throws DomainConstraintViolationException {
+        this.setHangoutName(hangoutName);
+        this.setDescription(description);
+        this.setPartyPlannerPlanning(partyPlannerPlanning);
+        this.setState(HangoutState.CREATED);
+        this.setParticipants(new HashSet<>());
+    }
+
+
 
     // ---------------------------- GETTER -----------------------------------
 
@@ -64,12 +76,21 @@ public class Hangout {
     public String getDescription() {
         return this.description;
     }
+    public String getPartyPlannerPlanning() {
+        return this.partyPlannerPlanning;
+    }
     public HangoutState getState() {
         return this.state;
     }
     public Set<Participant> getParticipants() {
-        // Returns an unmodifiable copy of the set to prevent external
-        // modifications from violating the 1...* multiplicity constraint.
+        /*
+            Returns an unmodifiable copy of the set to prevent external
+            modifications from violating the 1...* multiplicity constraint.
+            The original set and the set that this method returns are composed by the same
+            object instance, same reference.
+            So, if you modify a participant using the set copied, the mod it will be visible also with the original.
+         */
+
         return Set.copyOf(this.participants);
     }
 
@@ -83,6 +104,7 @@ public class Hangout {
     public void setDescription(String description) {
         this.description = description;
     }
+    public void setPartyPlannerPlanning(String partyPlannerPlanning) {this.partyPlannerPlanning = partyPlannerPlanning;}
     public void setState(HangoutState state) {
         this.state = state;
     }
@@ -106,10 +128,19 @@ public class Hangout {
             // This allows internal modifications while preventing changes
             // to the original set from affecting the internal collection
             // and violating the 1...* multiplicity constraint.
+            // It's ok for the aggregation because is between hangout and participants
+            // and this statement doesn't create new participants.
             this.participants = new HashSet<>(participants);
         }
     }
 
+    // -----------------------------------------------------------------------
+
+
+
+    // REVIEW DA VEDERE QUANDO SERVONO SE SONO FATTE BENE
+
+    // ----------------------- domain operations -----------------------------
     /**
      * Attaches a planning proposal to this hangout by creating
      * an independent copy of its state.
@@ -179,12 +210,6 @@ public class Hangout {
             throw e;
         }
     }
-
-    // -----------------------------------------------------------------------
-
-
-
-    // ------------------- domain operations ----------------------------
     public Set<HangoutOpinion> getHangoutOpinions() {
         if (this.hangoutPlanProposal == null) {
             return Set.of();

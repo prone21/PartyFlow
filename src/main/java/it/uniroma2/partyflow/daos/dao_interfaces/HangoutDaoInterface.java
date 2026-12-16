@@ -34,4 +34,7 @@ public interface HangoutDaoInterface {
             EntityNotFound, PersistenceServiceUnavailableException,
             InvalidPersistenceTypeException;
 
+    Hangout retriveHangout(String hangoutName) throws EntityNotFound, PersistenceServiceUnavailableException,
+            InvalidPersistenceTypeException, PersistenceGenericException, DomainConstraintViolationException
+
 }

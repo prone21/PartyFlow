@@ -45,4 +45,19 @@ public class PartyPlanner extends User {
 
     // ------------------------------------------------------------------
 
+    //NOTE per il set di created hangout ci sta l'invariante del fatto che hangout ha il nome del party planner
+    /*
+    private void setCreatedHangouts(LinkedHashMap<String, Hangout> createdHangouts)
+        throws DomainConstraintViolationException {
+
+    for (Hangout hangout : createdHangouts.values()) {
+        if (!this.getEmail().equals(hangout.getPartyPlannerEmail())) {
+            throw new DomainConstraintViolationException();
+        }
+    }
+
+    this.createdHangouts = new LinkedHashMap<>(createdHangouts);
+}
+     */
+
 }

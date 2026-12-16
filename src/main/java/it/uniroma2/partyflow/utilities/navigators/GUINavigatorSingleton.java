@@ -44,6 +44,10 @@ public class GUINavigatorSingleton {
         }
     }
 
+    public Stage getStage() {
+        return this.stage;
+    }
+
 
     /**
      * Navigates to the view defined by the specified FXML file.

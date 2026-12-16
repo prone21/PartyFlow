@@ -33,29 +33,41 @@ public class ConnectionFactory {
     /**
      * Returns the shared JDBC connection.
      *
-     * <p>If the connection has not yet been established, retrieves
-     * the database connection parameters from PersistenceConfigurator
+     * <p>If the connection has not yet been established,
+     * is closed, or is no longer valid, retrieves the database
+     * connection parameters from PersistenceConfigurator
      * and establishes a new connection through DriverManager.
      * Otherwise, returns the existing connection.</p>
      *
      * @return the JDBC database connection
      * @throws InvalidPersistenceTypeException if MySQL is not the
      * configured persistence type
-     * @throws PersistenceServiceUnavailableException if the database connection
-     * cannot be established or the configuration file cannot be loaded
+     * @throws PersistenceServiceUnavailableException if a database
+     * connection error occurs or the configuration file cannot be loaded
      */
 
     public static Connection getConnection()  throws InvalidPersistenceTypeException, PersistenceServiceUnavailableException {
         try{
+            /*
+               'conn.isValid(5)': Checks whether the database connection is still valid, with a verification timeout of 5 seconds.
+                if there isn't any connection or if the connection is closed in the past, or currently it's invalid
+                then it's necessary open a new connection to the DBMS.
+             */
+
             if (conn == null || conn.isClosed() || !conn.isValid(5)) {
+                // you entry in this branch only if you have a concrete connection
+                // but if you have a connection it means that it's close or not valid, so
+                // you have to close it.
                 if (conn != null) {
                     conn.close();
                     conn = null;
                 }
 
+                // we obtain the connection parameters
                 PersistenceConfigurator pc = PersistenceConfigurator.getInstance();
                 List<String> connProp = pc.getDBMSConnectionParameter();
 
+                // here we open the connection
                 conn = DriverManager.getConnection(
                         connProp.get(0),
                         connProp.get(1),
@@ -74,7 +86,7 @@ public class ConnectionFactory {
             throw new PersistenceServiceUnavailableException();
         }
 
-        return conn;
+        return conn; // it returns a connection that is valid ad open. If you entered the if-statement it will be created by zero.
     }
 
 
