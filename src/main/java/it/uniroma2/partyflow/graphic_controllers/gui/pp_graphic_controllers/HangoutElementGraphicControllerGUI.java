@@ -73,7 +73,7 @@ public class HangoutElementGraphicControllerGUI {
                 the following statement declare that the current stage is the
                 parent of the new stage that contains the pop-up.
                 This declaration put the new stage always in front of the parent;
-                if the parent die also him
+                if the parent die also him.
              */
             stage.initOwner(guiNavigatorSingleton.getStage());
 

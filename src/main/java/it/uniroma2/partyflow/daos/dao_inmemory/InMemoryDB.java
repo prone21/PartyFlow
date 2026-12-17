@@ -46,7 +46,7 @@ public class InMemoryDB {
 
 
 
-    // ------------------- Demo data initialization ----------------------
+   /* // ------------------- Demo data initialization ----------------------
 
     static {
         InMemoryDB db = getInstance();
@@ -82,7 +82,7 @@ public class InMemoryDB {
 
         // ----------------- HANGOUTS -----------------
 
-        Hangout h1 = new Hangout(
+      /*  Hangout h1 = new Hangout(
                 "Pizza Night",
                 "Dinner with friends",
                 Set.of(p1, p2)
@@ -160,6 +160,8 @@ public class InMemoryDB {
         opinion2.setViewed(true);
         h2.setState(HangoutState.WAITING_FOR_TIE_RESOLUTION);
         // ---------------------------------------------
+
+       */
     }
 
 // ------------------------------------------------------------------
