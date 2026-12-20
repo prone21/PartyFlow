@@ -2,14 +2,14 @@ package it.uniroma2.partyflow.beans;
 
 import it.uniroma2.partyflow.enums.AccountType;
 import it.uniroma2.partyflow.enums.Gender;
-import it.uniroma2.partyflow.enums.UserField;
+import it.uniroma2.partyflow.enums.Field;
 import it.uniroma2.partyflow.exceptions.uiexception.RequiredFieldException;
 import it.uniroma2.partyflow.exceptions.uiexception.InvalidFieldFormatException;
+import it.uniroma2.partyflow.utilities.CommonDefinitions;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
-import java.time.format.ResolverStyle;
 
 /**
  * Bean responsible for storing user registration data and performing syntactic checks.
@@ -25,9 +25,9 @@ public class UserBean {
     private String name;
     private String surname;
     private String dateOfBirth;
-    private Gender gender;
     private String email;
     private String password;
+    private Gender gender;
     private AccountType accountType;
 
     public UserBean(String name, String surname, String dateOfBirth, String email, String password, Gender gender,
@@ -75,7 +75,7 @@ public class UserBean {
 
     public void setName(String name) throws RequiredFieldException {
         if(name == null || name.isBlank()){
-            throw new RequiredFieldException(UserField.NAME);
+            throw new RequiredFieldException(Field.NAME);
         }
         else {
             this.name = name;
@@ -93,7 +93,7 @@ public class UserBean {
 
     public void setSurname(String surname) throws RequiredFieldException {
         if(surname == null || surname.isBlank()){
-            throw new RequiredFieldException(UserField.SURNAME);
+            throw new RequiredFieldException(Field.SURNAME);
         }
         else{
             this.surname = surname;
@@ -117,9 +117,7 @@ public class UserBean {
          */
 
         // Defines the expected date format and enables strict validation.
-        DateTimeFormatter formatter =
-                DateTimeFormatter.ofPattern("dd/MM/uuuu") // define the date-format
-                        .withResolverStyle(ResolverStyle.STRICT); // check the existence of the date
+        DateTimeFormatter formatter = CommonDefinitions.DATE_FORMATTER;
 
         try {
             LocalDate.parse(date, formatter);
@@ -137,13 +135,13 @@ public class UserBean {
 
     public void setDateOfBirth(String dateOfBirth) throws InvalidFieldFormatException, RequiredFieldException {
         if(dateOfBirth == null || dateOfBirth.isBlank()){
-            throw new RequiredFieldException(UserField.DATE_OF_BIRTH);
+            throw new RequiredFieldException(Field.DATE_OF_BIRTH);
         }
         else if (this.isValidDate(dateOfBirth)){
             this.dateOfBirth = dateOfBirth;
         }
         else{
-            throw new InvalidFieldFormatException("Invalid date format. Please use DD/MM/YYYY.");
+            throw new InvalidFieldFormatException("Invalid date format. Please use " + CommonDefinitions.DATA_FORMAT_EXTERNAL + ".");
         }
     }
 
@@ -162,7 +160,7 @@ public class UserBean {
 
     public void setEmail(String email) throws InvalidFieldFormatException, RequiredFieldException {
         if (email == null || email.isBlank()){
-            throw new RequiredFieldException(UserField.EMAIL);
+            throw new RequiredFieldException(Field.EMAIL);
         }
         else if (this.isValidEmail(email)){
             this.email = email;
@@ -188,7 +186,7 @@ public class UserBean {
 
     public void setPassword(String password) throws InvalidFieldFormatException, RequiredFieldException {
         if (password == null || password.isBlank()){
-            throw new RequiredFieldException(UserField.PASSWORD);
+            throw new RequiredFieldException(Field.PASSWORD);
         }
         else if (this.isValidPwd(password)){
             this.password = password;
@@ -208,7 +206,7 @@ public class UserBean {
 
     public void setGender(Gender gender) throws RequiredFieldException {
         if (gender == null){
-            throw new RequiredFieldException(UserField.GENDER);
+            throw new RequiredFieldException(Field.GENDER);
         }
         else{
             this.gender = gender;
@@ -226,7 +224,7 @@ public class UserBean {
 
     public void setAccountType(AccountType accountType) throws RequiredFieldException {
        if(accountType == null){
-           throw new RequiredFieldException(UserField.ACCOUNT_TYPE);
+           throw new RequiredFieldException(Field.ACCOUNT_TYPE);
        }
        else {
            this.accountType = accountType;

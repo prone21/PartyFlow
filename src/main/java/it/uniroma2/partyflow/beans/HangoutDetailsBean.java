@@ -1,9 +1,11 @@
 package it.uniroma2.partyflow.beans;
 
 import it.uniroma2.partyflow.enums.HangoutState;
+import it.uniroma2.partyflow.exceptions.systemexception.DomainConstraintViolationException;
 
 
 import java.util.Set;
+import java.util.TreeSet;
 
 //NOTE manga il javadoc
 
@@ -13,17 +15,9 @@ public class HangoutDetailsBean {
     private String hangoutDescription = "";
     private HangoutState hangoutState = null;
     private String partyPlannerEmail = "";
-    private Set<String> participants;
+    private final Set<String> participants = new TreeSet<>();
 
 
-    public HangoutDetailsBean(String hangoutName, String hangoutDescription, String partyPlannerEmail, HangoutState state,
-                              Set<String> participants) {
-        this.setHangoutName(hangoutName);
-        this.setHangoutDescription(hangoutDescription);
-        this.setPartyPlannerEmail(partyPlannerEmail);
-        this.setState(state);
-        this.setParticipants(participants);
-    }
     public HangoutDetailsBean(String hangoutName, String hangoutDescription, String partyPlannerEmail, HangoutState state){
         this.setHangoutName(hangoutName);
         this.setHangoutDescription(hangoutDescription);
@@ -42,8 +36,13 @@ public class HangoutDetailsBean {
     }
     public void setPartyPlannerEmail(String partyPlannerEmail) {this.partyPlannerEmail = partyPlannerEmail;}
     public void setState(HangoutState hangoutState) {this.hangoutState = hangoutState;}
-    public void setParticipants(Set<String> participants) {
-        this.participants = participants;
+    public void setParticipants(Set<String> participants) throws DomainConstraintViolationException {
+        if(participants == null || participants.isEmpty()){
+            throw new DomainConstraintViolationException(
+                    "Hangout details must include at least one participant.");
+        }
+        this.participants.clear();
+        this.participants.addAll(participants);
     }
     // ---------------------------------
 

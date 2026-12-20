@@ -1,6 +1,6 @@
 package it.uniroma2.partyflow.beans;
 
-import it.uniroma2.partyflow.enums.UserField;
+import it.uniroma2.partyflow.enums.Field;
 import it.uniroma2.partyflow.exceptions.uiexception.RequiredFieldException;
 
 /**
@@ -28,7 +28,7 @@ public class LoginCredentialsBean {
 
     public void setEmail(String email) throws RequiredFieldException {
         if (email == null || email.isBlank()){
-            throw new RequiredFieldException(UserField.EMAIL);
+            throw new RequiredFieldException(Field.EMAIL);
         }
         else{
             this.email = email;
@@ -44,7 +44,7 @@ public class LoginCredentialsBean {
 
     public void setPassword(String password) throws RequiredFieldException {
         if (password == null || password.isBlank()){
-            throw new RequiredFieldException(UserField.PASSWORD);
+            throw new RequiredFieldException(Field.PASSWORD);
         }
         else{
             this.password = password;
