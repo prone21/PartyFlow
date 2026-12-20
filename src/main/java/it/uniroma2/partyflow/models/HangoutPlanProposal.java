@@ -1,14 +1,12 @@
 package it.uniroma2.partyflow.models;
 
 import it.uniroma2.partyflow.exceptions.systemexception.DomainConstraintViolationException;
+import it.uniroma2.partyflow.utilities.CommonDefinitions;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 
 /**
  * Domain model representing a hangout planning proposal.
@@ -28,133 +26,84 @@ import java.util.Set;
  * are not duplicated.</p>
  */
 
+//NOTE a meno di mattate e review è tutto ok
+
 public class HangoutPlanProposal {
 
     private String hangoutName;
     private LocalDateTime submissionDeadline;
-
-
-    private final Set<LocalDate> dates = new HashSet<>();
-    private final Set<LocalTime> times = new HashSet<>();
-    private final Set<String> locations = new HashSet<>();
-
-    private final Set<HangoutOpinion> opinions = new HashSet<>();
-    private Set<Task> tasks; //it represents a composition
-
-
-    public HangoutPlanProposal(String hangoutName, LocalDateTime submissionDeadline, Set<Task> tasks) throws DomainConstraintViolationException {
-        this.setHangoutName(hangoutName);
-        this.defineSubmissionDeadline(submissionDeadline);
-
-        this.setTasks(tasks);
-
-    }
+    // date and times are just ordered and unique
+    private final Set<LocalDate> dates = new TreeSet<>();
+    private final Set<LocalTime> times = new TreeSet<>();
+    private final Set<String> locations = new TreeSet<>(CommonDefinitions.LOCATION_COMPARATOR);
+    private final Set<Task> tasks = new TreeSet<>(CommonDefinitions.TASK_COMPARATOR);  //it represents a composition
 
     // ------------------------ getter -----------------------------
-
-
     public String getHangoutName() {
         return this.hangoutName;
     }
     public LocalDateTime getSubmissionDeadline() {
         return this.submissionDeadline;
     }
-
-    public Set<LocalDate> getDates() {return Set.copyOf(this.dates);}
-    public Set<LocalTime> getTimes() {return Set.copyOf(this.times);}
-    public Set<String> getLocations() {
-        return Set.copyOf(this.locations);
-    }
-    public Set<HangoutOpinion> getHangoutOpinions() {return Set.copyOf(this.opinions);}
-
-
-    /**
-     * Returns an unmodifiable set containing independent copies
-     * of the tasks associated with this planning proposal.
-     *
-     * <p>Preserves the composition relationship by preventing
-     * the original Task references from being exposed externally.</p>
-     *
-     * <p>Although the returned set is unmodifiable, its Task
-     * instances remain mutable. Modifications to these copies
-     * do not affect the original tasks, and subsequent modifications
-     * to the original tasks are not reflected in the returned copies.</p>
-     *
-     * <p>To retrieve the updated state of the tasks, the caller
-     * must invoke this method again.</p>
-     *
-     * @return an unmodifiable set containing independent copies
-     *         of the current tasks
-     */
-    public Set<Task> getTasks() {
-        Set<Task> copyTasks = new HashSet<>();
-        for (Task t : this.tasks) {
-            copyTasks.add(Task.createCopy(t));
-        }
-        return Set.copyOf(copyTasks);
-    }
-
-
+    public Set<LocalDate> getDates() {return Collections.unmodifiableSet(this.dates);}
+    public Set<LocalTime> getTimes() {return Collections.unmodifiableSet(this.times);}
+    public Set<String> getLocations() {return Collections.unmodifiableSet(this.locations);}
     // -------------------------------------------------------------
 
 
 
     // ------------------------ setter -----------------------------
-    public void setHangoutName(String hangoutName) {
-        this.hangoutName = hangoutName;
-    }
-    public void defineSubmissionDeadline(LocalDateTime deadline) {
-        this.submissionDeadline = deadline;
-    }
+    public void setHangoutName(String hangoutName) {this.hangoutName = hangoutName;}
 
-
-    public void addDate(LocalDate date) {
-        this.dates.add(date);
-    }
-    public void addTime(LocalTime time) {
-        this.times.add(time);
-    }
-    public void addLocation(String location) {
-        this.locations.add(location);
-    }
-    public void addHangoutOpinion(HangoutOpinion opinion) {
-        this.opinions.add(opinion);
-    }
-    public void addTask(Task task) {
-        this.tasks.add(task);
-    }
-
-
-    /**
-     * Assigns the tasks associated with the planning proposal.
-     *
-     * <p>Creates a mutable defensive copy of the provided set,
-     * preventing external modifications to the original collection
-     * from affecting the internal collection while allowing new
-     * tasks to be added through addTask().</p>
-     *
-     * <p>Validates the lower bound of the composition multiplicity
-     * (1...*), requiring at least one task.</p>
-     *
-     * @param tasks the tasks associated with the planning proposal
-     * @throws DomainConstraintViolationException if the provided
-     *         set is null or empty
-     */
     public void setTasks(Set<Task> tasks) throws DomainConstraintViolationException {
         if(tasks == null || tasks.isEmpty()) {
-            throw new DomainConstraintViolationException("A hangout plan proposal " +
-                    "must have at least one task.");
+            throw new DomainConstraintViolationException(
+                    "An hangout plan proposal must have at least one task.");
         }
-        else{
-            this.tasks = new HashSet<>(tasks); // it creates a copy, but it's mutable.
+
+        Set<Task> copyTasks = new TreeSet<>(CommonDefinitions.TASK_COMPARATOR);
+        for (Task t : tasks) {
+            copyTasks.add(new Task(t.getParticipantRole(), t.getRequiredParticipants()));
         }
+
+        this.tasks.clear();
+        this.tasks.addAll(copyTasks);
     }
-
-
     // -------------------------------------------------------------
 
 
 
+    // -------------------------- domain operations --------------------------
+    public void addDate(LocalDate date) {
+        this.dates.add(date);
+    }
+
+    public void addTime(LocalTime time) {
+        this.times.add(time);
+    }
+
+    public void addLocation(String location) {
+        this.locations.add(location);
+    }
+
+    public void addTask(String role, int numOfParticipants) {
+        this.tasks.add(new Task(role, numOfParticipants));
+    }
+
+    public void defineSubmissionDeadline(LocalDateTime deadline) {this.submissionDeadline = deadline;}
+
+    //REVIEW per ora sta bene, però sarebbe da capire bene le implicazioni
+    public Set<Task> getTasks() {
+        Set<Task> copyTasks = new TreeSet<>(CommonDefinitions.TASK_COMPARATOR);
+        for (Task t : this.tasks) {
+            copyTasks.add(new Task(t.getParticipantRole(), t.getRequiredParticipants()));
+        }
+        return copyTasks;
+
+
+    }
+
+    //REVIEW va bene, però è capire come e quando usare
     public boolean hasSubmissionDeadlineExpired() {
         // LocalDateTime.now(): retrieves the current local date and time.
         //
@@ -166,7 +115,7 @@ public class HangoutPlanProposal {
         // when the current date and time are equal to or after the deadline.
         return !LocalDateTime.now().isBefore(this.submissionDeadline);
     }
-
+    // ------------------------------------------------------------------
 
 
 
