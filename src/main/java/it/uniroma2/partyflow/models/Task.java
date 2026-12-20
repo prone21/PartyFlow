@@ -13,39 +13,26 @@ public class Task {
     }
 
     // ------------ GETTER ----------------
-
     public String getParticipantRole() {
         return this.participantRole;
     }
     public int getRequiredParticipants() {
         return this.requiredParticipants;
     }
-
     // ------------------------------------
 
 
     // ------------- SETTER ---------------
-
     public void defineParticipantRole(String participantRole) {
         this.participantRole = participantRole;
     }
     public void defineRequiredParticipants(int numberOfParticipants) {
         this.requiredParticipants = numberOfParticipants;
     }
-
     // ------------------------------------
 
-    /**
-     * Creates an independent copy of the specified task,
-     * preserving its current state.
-     *
-     * @param t the task to copy
-     * @return a new Task instance with the same attribute values
-     */
-    public static Task createCopy(Task t) {
-        return new Task(t.getParticipantRole(), t.getRequiredParticipants());
-    }
 
+    //REVIEW probabilmente so da togliere
 
     // ------------------------ Set properties ------------------------------
     /**

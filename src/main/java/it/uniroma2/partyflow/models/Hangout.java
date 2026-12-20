@@ -3,25 +3,11 @@ package it.uniroma2.partyflow.models;
 import it.uniroma2.partyflow.enums.HangoutState;
 import it.uniroma2.partyflow.errorhandlers.HandlerSystemError;
 import it.uniroma2.partyflow.exceptions.systemexception.DomainConstraintViolationException;
-
+import it.uniroma2.partyflow.utilities.CommonDefinitions;
 import java.time.LocalDate;
 import java.time.LocalTime;
-import java.util.HashSet;
-import java.util.Objects;
-import java.util.Set;
+import java.util.*;
 
-
-/**
- * Domain model representing a hangout in the PartyFlow application.
- *
- * <p>Stores the hangout's name, description, current state,
- * associated participants, and planning proposal.</p>
- *
- * <p>According to the VOPC, this entity is involved in the
- * following relationships:</p>
- *
- * <p>Hangouts are uniquely identified by their names.</p>
- */
 
 public class Hangout {
     private String hangoutName = "";
@@ -29,27 +15,14 @@ public class Hangout {
     private String partyPlannerPlanning = "";
     private HangoutState state = null;
 
-    // REVIEW da rivedere più in avanti quando servierà
     // Composition (0..1): the proposal's lifecycle depends on the hangout.
     private HangoutPlanProposal hangoutPlanProposal = null;
 
     // Aggregation (1...*): participants can exist independently of the hangout.
-    // The set prevents duplicate participants based on their email addresses.
-    private Set<Participant> participants;
+    // garantisce ordine ed unicità secondo la stessa chiave: l'email
+    private final Set<Participant> participants =
+            new TreeSet<>(CommonDefinitions.USER_COMPARATOR);
 
-    /**
-     * Initializes a hangout with the specified information,
-     * initial state, and participants.
-     *
-     * <p>A planning proposal is not required during initialization,
-     * according to the composition multiplicity (0..1).</p>
-     *
-     * @param hangoutName the name identifying the hangout
-     * @param description the description of the hangout
-     * @param participants the participants associated with the hangout
-     * @throws DomainConstraintViolationException if the specified
-     *         set of participants is null or empty
-     */
     public Hangout(String hangoutName, String description, String partyPlannerPlanning,
                    Set<Participant> participants) throws DomainConstraintViolationException {
         this.setHangoutName(hangoutName);
@@ -63,12 +36,13 @@ public class Hangout {
         this.setDescription(description);
         this.setPartyPlannerPlanning(partyPlannerPlanning);
         this.setState(HangoutState.CREATED);
-        this.setParticipants(new HashSet<>());
     }
 
 
 
     // ---------------------------- GETTER -----------------------------------
+
+    //REVIEW manca l'eventuale get della proposta
 
     public String getHangoutName() {
         return this.hangoutName;
@@ -81,17 +55,6 @@ public class Hangout {
     }
     public HangoutState getState() {
         return this.state;
-    }
-    public Set<Participant> getParticipants() {
-        /*
-            Returns an unmodifiable copy of the set to prevent external
-            modifications from violating the 1...* multiplicity constraint.
-            The original set and the set that this method returns are composed by the same
-            object instance, same reference.
-            So, if you modify a participant using the set copied, the mod it will be visible also with the original.
-         */
-
-        return Set.copyOf(this.participants);
     }
 
     // -----------------------------------------------------------------------
@@ -109,80 +72,56 @@ public class Hangout {
         this.state = state;
     }
 
-    /**
-     * Assigns the participants to this hangout.
-     *
-     * <p>Validates the lower bound of the aggregation multiplicity
-     * (1...*), requiring at least one participant.</p>
-     *
-     * @param participants the participants to associate with the hangout
-     * @throws DomainConstraintViolationException if the specified
-     *         set is null or empty
-     */
-    public void setParticipants(Set<Participant> participants) throws DomainConstraintViolationException {
-        if(participants == null || participants.isEmpty()) {
-            throw new DomainConstraintViolationException("A hangout must have at least one participant.");
+
+    private void setParticipants(Set<Participant> participants)
+            throws DomainConstraintViolationException {
+
+        if (participants == null || participants.isEmpty()) {
+            throw new DomainConstraintViolationException(
+                    "An hangout must have at least one participant.");
         }
-        else{
-            // Creates a mutable defensive copy of the provided set.
-            // This allows internal modifications while preventing changes
-            // to the original set from affecting the internal collection
-            // and violating the 1...* multiplicity constraint.
-            // It's ok for the aggregation because is between hangout and participants
-            // and this statement doesn't create new participants.
-            this.participants = new HashSet<>(participants);
-        }
+
+        this.participants.clear();
+        // L'ordinamento e l'unicità per email vengono applicati dal TreeSet interno durante addAll().
+        this.participants.addAll(participants);
     }
 
     // -----------------------------------------------------------------------
 
 
+    // -------------------------- domain operations --------------------------
 
-    // REVIEW DA VEDERE QUANDO SERVONO SE SONO FATTE BENE
+    public Set<Participant> getParticipants() {
+        return Collections.unmodifiableSet(this.participants);
+    }
 
-    // ----------------------- domain operations -----------------------------
-    /**
-     * Attaches a planning proposal to this hangout by creating
-     * an independent copy of its state.
-     *
-     * <p>Preserves the composition relationship by ensuring that
-     * the internal proposal does not share its reference with
-     * external objects.</p>
-     *
-     * <p>Immutable values are safely shared, while tasks and
-     * hangout opinions are copied into independent instances.
-     * References to participants are preserved.</p>
-     *
-     * <p>Subsequent modifications to the original proposal are
-     * not reflected in the attached proposal, and vice versa.</p>
-     *
-     * @param proposal the planning proposal whose state is copied
-     * @throws DomainConstraintViolationException if a domain constraint
-     *         is violated during the creation of the copy
-     */
     public void attachHangoutPlanProposal(HangoutPlanProposal proposal) throws DomainConstraintViolationException {
         try{
             // Creates a new proposal instance to preserve exclusive ownership.
-            HangoutPlanProposal copy = new HangoutPlanProposal(
-                    proposal.getHangoutName(),
-                    proposal.getSubmissionDeadline(),
-                    proposal.getTasks()
-            );
+            HangoutPlanProposal proposalCopy = new HangoutPlanProposal();
+
+            proposalCopy.setHangoutName(proposal.getHangoutName());
+            proposalCopy.defineSubmissionDeadline(proposal.getSubmissionDeadline());
 
             // LocalDate is immutable, so its references can be safely shared.
             for (LocalDate date : proposal.getDates()) {
-                copy.addDate(date);
+                proposalCopy.addDate(date);
             }
 
             // LocalTime is immutable.
             for (LocalTime time : proposal.getTimes()) {
-                copy.addTime(time);
+                proposalCopy.addTime(time);
             }
 
             // String is immutable.
             for (String location : proposal.getLocations()) {
-                copy.addLocation(location);
+                proposalCopy.addLocation(location);
             }
+
+            proposalCopy.setTasks(proposal.getTasks());
+
+            /*
+            REVIEW da rivedere quando abbiamo a che fare con le opinioni
 
             // Creates independent copies of the opinions,
             // preserving references to the associated participants.
@@ -200,8 +139,10 @@ public class Hangout {
 
             }
 
+             */
+
             // Assigns the copied proposal instead of the original reference.
-            this.hangoutPlanProposal = copy;
+            this.hangoutPlanProposal = proposalCopy;
             this.setState(HangoutState.IN_PLANNING);
         }
         catch(DomainConstraintViolationException e){
@@ -210,7 +151,9 @@ public class Hangout {
             throw e;
         }
     }
-    public Set<HangoutOpinion> getHangoutOpinions() {
+
+   /*
+           public Set<HangoutOpinion> getHangoutOpinions() {
         if (this.hangoutPlanProposal == null) {
             return Set.of();
         }
@@ -218,24 +161,14 @@ public class Hangout {
         return this.hangoutPlanProposal.getHangoutOpinions();
     }
 
+    */
+
     // ------------------------------------------------------------------
 
 
 
-
-
-
-
+    // REVIEW possibili metodi da eliminare, devi vedere se nel progetto vengono utilizzati
     // ------------------------ Set properties ------------------------------
-    /**
-     * Determines whether the specified object is equal to this hangout.
-     *
-     * <p>Two Hangout instances are considered equal if they have
-     * the same hangout name, regardless of their other attributes.</p>
-     *
-     * @param obj the object to compare with this hangout
-     * @return true if the objects are equal, false otherwise
-     */
     @Override
     public boolean equals(Object obj) {
 
@@ -259,14 +192,6 @@ public class Hangout {
         return Objects.equals(this.hangoutName, other.hangoutName);
     }
 
-    /**
-     * Computes the hash code of this hangout based exclusively on its name.
-     *
-     * <p>Ensures consistency with the equals() method by guaranteeing
-     * that hangouts considered equal produce the same hash code.</p>
-     *
-     * @return the hash code of this hangout
-     */
     @Override
     public int hashCode() {
 

@@ -6,6 +6,8 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.Objects;
 
+// REVIEW credo proprio che necessiti una review.
+
 /**
  * Domain model representing the opinion expressed by a participant
  * regarding a hangout planning proposal.

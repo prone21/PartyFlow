@@ -14,9 +14,4 @@ public class Participant extends User{
         super(name, surname, email, pwd, date, accountType, gender);
     }
 
-    // The set prevents the insertion of hangouts with the same name.
-    private final Set<Hangout> joinedHangouts = new HashSet<>();
-
-    // TODO da definire come identificare un plans, quando sono uguali o diversi, ecc...
-    private final Set<HangoutPlan> hangoutPlans = new HashSet<>();
 }
