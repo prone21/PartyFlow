@@ -1,23 +1,36 @@
 package it.uniroma2.partyflow.graphic_controllers.gui.pp_graphic_controllers;
 
+import it.uniroma2.partyflow.app_controllers.PartyPlannerHangoutPlanning;
+import it.uniroma2.partyflow.app_controllers.PlanHangoutController;
 import it.uniroma2.partyflow.beans.HangoutPlanProposalBean;
+import it.uniroma2.partyflow.enums.Field;
 import it.uniroma2.partyflow.errorhandlers.HandlerSystemError;
+import it.uniroma2.partyflow.errorhandlers.handlerui.HandlerCLIError;
+import it.uniroma2.partyflow.errorhandlers.handlerui.HandlerJavaFxGUIError;
 import it.uniroma2.partyflow.exceptions.systemexception.InternalException;
+import it.uniroma2.partyflow.exceptions.uiexception.ApplicationException;
+import it.uniroma2.partyflow.exceptions.uiexception.InvalidFieldFormatException;
+import it.uniroma2.partyflow.exceptions.uiexception.RequiredFieldException;
+import it.uniroma2.partyflow.utilities.CommonDefinitions;
 import it.uniroma2.partyflow.utilities.navigators.GUINavigatorSingleton;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
 
-import java.time.LocalDate;
-import java.time.LocalTime;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
-import java.util.Optional;
+
+import static it.uniroma2.partyflow.enums.Field.EMAIL;
+import static it.uniroma2.partyflow.enums.Field.PASSWORD;
 
 public class HangoutPlanProposalDefinitionGraphicControllerGUI {
+    private static final String PROPOSAL_ERRSTR = "Failed the proposal definition: ";
 
+    // review vedi il navigator se mettere come static
+
+    // -------------------- GUI widget ---------------------
     @FXML
     private VBox datesVBox;
 
@@ -32,6 +45,8 @@ public class HangoutPlanProposalDefinitionGraphicControllerGUI {
 
     @FXML
     private TextField submissionDeadlineTextField;
+    // -----------------------------------------------------
+
 
     private final List<String> dates = new ArrayList<>();
     private final List<String> times = new ArrayList<>();
@@ -39,9 +54,8 @@ public class HangoutPlanProposalDefinitionGraphicControllerGUI {
     private final List<String> participantRoles = new ArrayList<>();
     private final List<Integer> requiredParticipants = new ArrayList<>();
 
-    private HangoutPlanProposalBean proposalBean;
 
-    private final String PROPOSAL_ERRSTR = "Failed the proposal definition";
+    private final HangoutPlanProposalBean hangoutPlanProposalBean = new HangoutPlanProposalBean();
 
     // -------------------------- add a new date/time/location --------------------------
 
@@ -52,60 +66,121 @@ public class HangoutPlanProposalDefinitionGraphicControllerGUI {
         label.setStyle("-fx-text-fill: #153A5F;");
         label.setWrapText(true);
 
-        vBox.getChildren().add(
-                vBox.getChildren().size() - 1,
-                label
-        );
+        vBox.getChildren().add(label);
     }
+
+
+    private void handleOptionConfirmation(TextInputDialog dialog,
+                                          ActionEvent event,
+                                          VBox vBox,
+                                          List<String> options,
+                                          Comparator<String> comparator,
+                                          Field optionField) {
+
+        try {
+            // value.trim() deletes all the spaces in 'value' if present at the start and the end of the string.
+            String value = dialog.getEditor().getText().trim();
+
+            // Create a temporary copy of the original list. In that way you don't modify the original one.
+            List<String> updatedOptions = new ArrayList<>(options);
+            updatedOptions.add(value);
+
+            // Validate and store the updated options in the bean.
+            switch (optionField) {
+                case DATE -> this.hangoutPlanProposalBean.setDates(updatedOptions);
+                case TIME -> this.hangoutPlanProposalBean.setTimes(updatedOptions);
+                case LOCATION -> this.hangoutPlanProposalBean.setLocations(updatedOptions);
+            }
+
+            // Update the original list only if validation succeeds.
+            options.add(value);
+            options.sort(comparator);
+            // -----------------------------------------------------
+
+
+            /*
+                Remove the existing labels without removing the Add button.
+                removeIf deletes widget if the specified condition is true.
+                In our case he removes a widget if it's a label, because of "Add option" is a button,
+                it will not be removed.
+             */
+            vBox.getChildren().removeIf(node -> node instanceof Label);
+
+            // Repopulate the VBox according to the sorted list.
+            for (String option : options) {
+                addLabel(vBox, option);
+            }
+
+        } catch (RequiredFieldException _) {
+            /*
+             * Handles missing required fields in the pop-up used to insert new option.
+             * Delegates the highlighting of the TextField to the JavaFxGUI error handler.
+             */
+
+            /*
+                By default, after the selection of a button the dialog will be
+                closed. With 'event.consume()' the dialog stayed open.
+             */
+            event.consume();
+
+            HandlerJavaFxGUIError handlerJavaError =
+                    HandlerJavaFxGUIError.getInstance();
+
+            handlerJavaError.highlightMissingFormElement(dialog.getEditor());
+
+        } catch (InvalidFieldFormatException e) {
+            /*
+             * Handles invalid field formats in the pop-up used to insert new option.
+             * Delegates the display of the exception message
+             * to the JavaFX GUI error handler.
+             */
+
+            event.consume();
+
+            HandlerJavaFxGUIError handlerJavaError =
+                    HandlerJavaFxGUIError.getInstance();
+
+            handlerJavaError.errorMessage(e.getMessage());
+        }
+    }
+
 
 
     private void addOption(VBox vBox, List<String> options,
                            String title, String prompt,
-                           Comparator<String> comparator) {
+                           Comparator<String> comparator, Field optionField) {
 
         // REVIEW unico problema potrebbe essere lo stile della finestra perchè in questo momento mi è sconosciuto.
 
-        GUINavigatorSingleton guiNavigatorSingleton = null;
-        try {
-            guiNavigatorSingleton = GUINavigatorSingleton.getInstance();
-        } catch (InternalException e) {
-            HandlerSystemError handlerSystemError = HandlerSystemError.getInstance();
-            handlerSystemError.logError(PROPOSAL_ERRSTR + e.getMessage(),e);
 
-            handlerSystemError.handleFatalError(e);
-        }
-
-        // TextInputDialog it's a javafx class that represent a pop-up where the user can put a string, an input.
-        TextInputDialog dialog = new TextInputDialog();
-        dialog.initOwner(guiNavigatorSingleton.getStage());
-
-        dialog.setTitle("Add " + title);
-        dialog.setHeaderText(null);
-        dialog.setContentText(prompt);
-
-        // if the user click 'confirm' (that is a button defined by javafx) the code it will be executed.
-        // if the user click 'confirm' and put a string that isn't empty either it's made of only character like
-        // tabs or spaces, then the if-statement will be executed.
-
-        dialog.showAndWait().ifPresent(value -> {
-            if (!value.isBlank()) {
-
-                // Add the new option to the list. value.trim() deletes all the spaces in 'value' if present at
-                // the start and the end of the string.
-                options.add(value.trim());
-
-                // Sort the list according to the given comparator.
-                options.sort(comparator);
-
-                // Remove all the graphical elements from the VBox.
-                vBox.getChildren().clear();
-
-                // Repopulate the VBox according to the sorted list.
-                for (String option : options) {
-                    addLabel(vBox, option);
-                }
+            GUINavigatorSingleton guiNavigatorSingleton = null;
+            try {
+                guiNavigatorSingleton = GUINavigatorSingleton.getInstance();
             }
-        });
+            catch (InternalException e) {
+                HandlerSystemError handlerSystemError = HandlerSystemError.getInstance();
+                handlerSystemError.logError(PROPOSAL_ERRSTR + e.getMessage(),e);
+
+                handlerSystemError.handleFatalError(e);
+            }
+
+
+            // TextInputDialog it's a javafx class that represent a pop-up where the user can put a string, an input.
+            TextInputDialog dialog = new TextInputDialog();
+            dialog.initOwner(guiNavigatorSingleton.getStage());
+
+            dialog.setTitle("Add " + title);
+            dialog.setHeaderText(null);
+            dialog.setContentText(prompt);
+
+            // Intercepts the OK button action before the dialog is closed.
+            dialog.getDialogPane().lookupButton(ButtonType.OK)
+                    .addEventFilter(ActionEvent.ACTION, event ->
+                            handleOptionConfirmation(dialog, event, vBox,
+                                    options, comparator, optionField));
+
+            dialog.showAndWait();
+
     }
 
     /*
@@ -124,47 +199,108 @@ public class HangoutPlanProposalDefinitionGraphicControllerGUI {
      */
 
     @FXML
-    private void addDate() {
-        Comparator<String> DATE_COMPARATOR =
-                Comparator.comparing(date -> LocalDate.parse(date,
-                        DateTimeFormatter.ofPattern("dd/MM/yyyy")));
-
-        addOption(datesVBox, dates, "Date", "dd/MM/yyyy", DATE_COMPARATOR);
+    public void addDate() {
+        addOption(this.datesVBox, this.dates, "Date", CommonDefinitions.DATA_FORMAT_EXTERNAL,
+                CommonDefinitions.DATE_COMPARATOR, Field.DATE);
     }
 
     @FXML
-    private void addTime() {
-        Comparator<String> TIME_COMPARATOR =
-                Comparator.comparing(time -> LocalTime.parse(time,
-                        DateTimeFormatter.ofPattern("HH:mm")));
-
-        addOption(timesVBox, times, "Time", "HH:mm", TIME_COMPARATOR);
+    public void addTime() {
+        addOption(this.timesVBox, this.times, "Time", CommonDefinitions.TIME_FORMAT_EXTERNAL,
+                CommonDefinitions.TIME_COMPARATOR,  Field.TIME);
     }
 
 
     // String.CASE_INSENSITIVE_ORDER is a comparator that compares
     // strings in lexicographical order, ignoring case.
     @FXML
-    private void addLocation() {
-        Comparator<String> LOCATION_COMPARATOR =
-                String.CASE_INSENSITIVE_ORDER;
-
-        addOption(locationsVBox, locations, "Location", "Location name", LOCATION_COMPARATOR);
+    public void addLocation() {
+        addOption(this.locationsVBox, this.locations, "Location", "Name | Address",
+                CommonDefinitions.ALPHABETIC_COMPARATOR, Field.LOCATION);
     }
 
     // ----------------------------------------------------------------------------------
 
 
     // -------------------------- add a new role ----------------------------------------
-    @FXML
-    private void addRole() {
 
+
+    private void handleRoleConfirmation(TextField roleTextField,
+                                        Spinner<Integer> participantsSpinner,
+                                        ActionEvent event) {
+
+        try {
+            String role = roleTextField.getText().trim();
+            int participants = participantsSpinner.getValue();
+
+            // Create temporary copies of the original lists.
+            List<String> updatedRoles =
+                    new ArrayList<>(this.participantRoles);
+
+            List<Integer> updatedParticipants =
+                    new ArrayList<>(this.requiredParticipants);
+
+            updatedRoles.add(role);
+            updatedParticipants.add(participants);
+
+            // Validate and store both lists in the bean.
+            this.hangoutPlanProposalBean.setRoles(
+                    updatedRoles, updatedParticipants);
+
+            // Update the original lists only if validation succeeds.
+            this.participantRoles.add(role);
+            this.requiredParticipants.add(participants);
+
+            addLabel(this.rolesVBox, role + " (" + participants + ")");
+
+        } catch (RequiredFieldException _) {
+            event.consume();
+
+            HandlerJavaFxGUIError handlerJavaError =
+                    HandlerJavaFxGUIError.getInstance();
+
+            handlerJavaError.highlightMissingFormElement(roleTextField);
+        }
+
+        catch (InvalidFieldFormatException e) {
+
+        event.consume();
+
+        HandlerJavaFxGUIError handlerJavaError =
+                HandlerJavaFxGUIError.getInstance();
+
+        handlerJavaError.errorMessage(e.getMessage());
+        }
+    }
+
+
+
+    @FXML
+    public void addRole() {
+        // REVIEW unico problema potrebbe essere lo stile della finestra perchè in questo momento mi è sconosciuto.
+
+        GUINavigatorSingleton guiNavigatorSingleton = null;
+        try {
+            guiNavigatorSingleton = GUINavigatorSingleton.getInstance();
+        } catch (InternalException e) {
+            HandlerSystemError handlerSystemError = HandlerSystemError.getInstance();
+            handlerSystemError.logError(PROPOSAL_ERRSTR + e.getMessage(),e);
+
+            handlerSystemError.handleFatalError(e);
+        }
+
+        // Dialog is a generic pop-up, it's the father of TextInputDialog.
+        // The element surround by angular brackets it's the type that 'showAndWait' method returns,
+        // so in this case it will return a button.
         Dialog<ButtonType> dialog = new Dialog<>();
         dialog.setTitle("Add hangout role");
+        dialog.initOwner(guiNavigatorSingleton.getStage());
 
+        // ---------- Customization of the pop-up -------------
         TextField roleTextField = new TextField();
         roleTextField.setPromptText("Role name");
 
+        // Spinner is a widget that allows the user to select a number using up and down arrows.
         Spinner<Integer> participantsSpinner =
                 new Spinner<>(1, Integer.MAX_VALUE, 1);
 
@@ -175,26 +311,25 @@ public class HangoutPlanProposalDefinitionGraphicControllerGUI {
                 participantsSpinner
         );
 
+        // Before we define the content of the pop-up, but the VBox isn't showed.
+        // using '.setContent.' we show it.
         dialog.getDialogPane().setContent(content);
+
+        // .getButtonTypes() returns all the current buttons that are in the pop-up.
+        // .addAll adding all the button that you specify.
         dialog.getDialogPane().getButtonTypes().addAll(
                 ButtonType.OK,
                 ButtonType.CANCEL
         );
+        // ----------------------------------------------------
 
-        Optional<ButtonType> result = dialog.showAndWait();
+        dialog.getDialogPane().lookupButton(ButtonType.OK)
+                .addEventFilter(ActionEvent.ACTION, event ->
+                        handleRoleConfirmation(roleTextField,
+                                participantsSpinner, event));
 
-        if (result.isPresent()
-                && result.get() == ButtonType.OK
-                && !roleTextField.getText().isBlank()) {
+        dialog.showAndWait();
 
-            String role = roleTextField.getText().trim();
-            int participants = participantsSpinner.getValue();
-
-            participantRoles.add(role);
-            requiredParticipants.add(participants);
-
-            addLabel(rolesVBox, role + " (" + participants + ")");
-        }
     }
 
     // ----------------------------------------------------------------------------------
@@ -202,30 +337,54 @@ public class HangoutPlanProposalDefinitionGraphicControllerGUI {
 
     // ------------------------------ 'send' the proposal -------------------------------
     @FXML
-    private void propose() {
+    private void planHangout() {
+        try{
+            /*
+            We have to fill the HangoutPlanProposalBean object. Dates, Times, Locations and Roles
+            are managed in the adding methods because we need the syntax check of the bean and manage
+            the evenutal violation when the pop-up is open.
+            So the only one information that we have to manage in 'propose' is the submissionedeadline.
+         */
+            this.hangoutPlanProposalBean.setSubmissionDeadline(
+                    submissionDeadlineTextField.getText().trim()
+            );
 
-        proposalBean = new HangoutPlanProposalBean();
+            // propose the plan for the hangout
+            PartyPlannerHangoutPlanning planHangoutController = new PlanHangoutController();
+            planHangoutController.proposeHangoutPlan(this.hangoutPlanProposalBean) ;
+        }
+        catch (ApplicationException e){
+            HandlerCLIError handlerCLIError = HandlerCLIError.getInstance();
+            handlerCLIError.errorMessage(e.getMessage());
+        }
+        catch (RequiredFieldException _){
+            HandlerJavaFxGUIError handlerJavaError =
+                    HandlerJavaFxGUIError.getInstance();
 
-        proposalBean.setDates(dates.toArray(new String[0]));
-        proposalBean.setTimes(times.toArray(new String[0]));
-        proposalBean.setLocations(locations.toArray(new String[0]));
+            handlerJavaError.highlightMissingFormElement(this.submissionDeadlineTextField);
+        }
+        catch (InvalidFieldFormatException e) {
+            HandlerJavaFxGUIError handlerJavaError =
+                    HandlerJavaFxGUIError.getInstance();
 
-        proposalBean.setParticipantRoles(
-                participantRoles.toArray(new String[0])
-        );
+            handlerJavaError.errorMessage(e.getMessage());
+        }
+        finally {
+            // REVIEW probabilmente va bene. in ogni caso devi metterla nel finally mi sa
+            GUINavigatorSingleton guiNavigatorSingleton;
+            try {
+                guiNavigatorSingleton = GUINavigatorSingleton.getInstance();
+                guiNavigatorSingleton.goToView("/it/uniroma2/partyflow/view/Party_Planner/partyPlannerHomePage.fxml");
+            }
+            catch (InternalException e) {
+                HandlerSystemError handlerSystemError = HandlerSystemError.getInstance();
+                handlerSystemError.logError("Failed to navigate to the home page: " + e.getMessage(), e);
 
-        proposalBean.setRequiredParticipants(
-                requiredParticipants.stream()
-                        .mapToInt(Integer::intValue)
-                        .toArray()
-        );
+                handlerSystemError.handleFatalError(e);
+            }
+        }
 
-        proposalBean.setSubmissionDeadline(
-                submissionDeadlineTextField.getText().trim()
-        );
 
-        // Invocazione del controller applicativo
-        // passando il proposalBean appena creato.
     }
 
     // ----------------------------------------------------------------------------------

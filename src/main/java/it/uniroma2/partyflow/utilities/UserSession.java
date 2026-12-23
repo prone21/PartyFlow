@@ -29,6 +29,8 @@ public class UserSession {
     private final String userEmail;
     private final AccountType userAccountType;
 
+    private String currentHangoutPlanning = "";
+
     //REVIEW da capire quanto ha senso sta roba del tipo di notifica
     private PPNotificationType currentPPNotificationType = null;
     private PNotificationType currentPNotificationType = null;
@@ -37,6 +39,15 @@ public class UserSession {
         this.userEmail = userEmail;
         this.userAccountType = userAccountType;
     }
+
+
+    public String getCurrentHangoutPlanning() {
+        return currentHangoutPlanning;
+    }
+    public void setCurrentHangoutPlanning(String currentHangoutPlanning) {
+        this.currentHangoutPlanning = currentHangoutPlanning;
+    }
+
 
     /**
      * Initializes the user session with the specified authentication information.

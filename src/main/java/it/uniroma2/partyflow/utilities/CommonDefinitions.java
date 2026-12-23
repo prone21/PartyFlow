@@ -1,7 +1,6 @@
 package it.uniroma2.partyflow.utilities;
 
 import it.uniroma2.partyflow.beans.HangoutOverviewBean;
-import it.uniroma2.partyflow.models.Hangout;
 import it.uniroma2.partyflow.models.Task;
 import it.uniroma2.partyflow.models.User;
 
@@ -56,7 +55,7 @@ public final class CommonDefinitions {
     public static final Comparator<Task> TASK_COMPARATOR =
             Comparator.comparing(task -> task.getParticipantRole());
 
-    public static final Comparator<String> LOCATION_COMPARATOR =
+    public static final Comparator<String> ALPHABETIC_COMPARATOR =
             String.CASE_INSENSITIVE_ORDER;
 
     public static final Comparator<HangoutOverviewBean> HANGOUT_COMPARATOR =

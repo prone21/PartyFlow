@@ -1,11 +1,15 @@
 package it.uniroma2.partyflow.graphic_controllers.gui.pp_graphic_controllers;
 
+import it.uniroma2.partyflow.app_controllers.PartyPlannerHangoutPlanning;
 import it.uniroma2.partyflow.app_controllers.PlanHangoutController;
 import it.uniroma2.partyflow.beans.HangoutDetailsBean;
+import it.uniroma2.partyflow.daos.dao_interfaces.UserDaoInterface;
 import it.uniroma2.partyflow.errorhandlers.HandlerSystemError;
 import it.uniroma2.partyflow.errorhandlers.handlerui.HandlerJavaFxGUIError;
 import it.uniroma2.partyflow.exceptions.systemexception.InternalException;
 import it.uniroma2.partyflow.exceptions.uiexception.ApplicationException;
+import it.uniroma2.partyflow.utilities.CommonDefinitions;
+import it.uniroma2.partyflow.utilities.UserSession;
 import it.uniroma2.partyflow.utilities.navigators.GUINavigatorSingleton;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -16,6 +20,8 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
 //NOTE manca il javadoc
 public class HangoutElementGraphicControllerGUI {
@@ -27,6 +33,11 @@ public class HangoutElementGraphicControllerGUI {
     @FXML
     public void planHangout(){
         try {
+            // you want plan the selected hangout so this info will be saved like session information
+            UserSession userSession = UserSession.getInstance();
+            userSession.setCurrentHangoutPlanning(this.hangoutNameLabel.getText());
+            // --------------------------------------------------------------------------------------
+
             GUINavigatorSingleton nav = GUINavigatorSingleton.getInstance();
             nav.goToView("/it/uniroma2/partyflow/view/Party_Planner/hangoutPlanProposalDefinition.fxml");
         }
@@ -47,7 +58,7 @@ public class HangoutElementGraphicControllerGUI {
 
         try {
             GUINavigatorSingleton guiNavigatorSingleton = GUINavigatorSingleton.getInstance();
-            PlanHangoutController planHangoutController = new PlanHangoutController();
+            PartyPlannerHangoutPlanning planHangoutController = new PlanHangoutController();
             // retrieve the details of the selected hangout
             HangoutDetailsBean hangoutDetailsBean =
                     planHangoutController.retrieveHangoutDetails(
@@ -125,15 +136,14 @@ public class HangoutElementGraphicControllerGUI {
         // pop-up. the key is the fx:id of the object.
 
 
-        // ------------------------- obtain the labels from the FXML file -------------------------
+        // ------------------------- obtain the widgets from the FXML file -------------------------
         Label nameLabel = (Label) loader.getNamespace().get("hangoutNameLabel");
         Label descriptionLabel = (Label) loader.getNamespace().get("hangoutDescriptionLabel");
         Label stateLabel = (Label) loader.getNamespace().get("hangoutStateLabel");
         Label partyPlannerLabel = (Label) loader.getNamespace().get("partyPlannerEmailLabel");
         Label participantsTitleLabel = (Label) loader.getNamespace().get("participantsTitleLabel");
-        // ----------------------------------------------------------------------------------------
-
         VBox participantsVBox = (VBox) loader.getNamespace().get("participantsVBox");
+        // ----------------------------------------------------------------------------------------
 
 
         // ---------------- display the general information about the hangout -------------------
@@ -149,8 +159,12 @@ public class HangoutElementGraphicControllerGUI {
         // before populate a vox clear it.
         participantsVBox.getChildren().clear();
 
-        // display the participants of the hangout
-        for (String participantEmail : hangoutDetailsBean.getParticipants()) {
+        // display the participants of the hangout in alphabetic order
+        List<String> sortedParticipants = new ArrayList<>(hangoutDetailsBean.getParticipants());
+        sortedParticipants.sort(CommonDefinitions.ALPHABETIC_COMPARATOR);
+        // -----------------------------------------------------------
+
+        for (String participantEmail : sortedParticipants) {
 
             Label participantLabel = new Label(participantEmail);
 

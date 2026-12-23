@@ -10,9 +10,12 @@ import it.uniroma2.partyflow.exceptions.uiexception.InvalidFieldFormatException;
 import it.uniroma2.partyflow.exceptions.uiexception.RequiredFieldException;
 import it.uniroma2.partyflow.graphic_controllers.cli.interfaces.GraphicControllerCLI;
 import it.uniroma2.partyflow.launchers.CLIApplication;
+import it.uniroma2.partyflow.utilities.CommonDefinitions;
 import it.uniroma2.partyflow.utilities.console.ConsolePrinter;
 import it.uniroma2.partyflow.utilities.console.ConsoleReader;
 import it.uniroma2.partyflow.utilities.navigators.CLINavigatorSingleton;
+
+import java.util.Locale;
 
 /**
  * Graphic controller responsible for managing the CLI registration interface.
@@ -163,7 +166,7 @@ public class SignUpGraphicControllerCLI implements GraphicControllerCLI {
         try{
             // 1) create the bean where the user data will be stored
             UserBean signUpBean = new UserBean( readField("Name"),readField("Surname"),
-                    readField("Date of birth (DD/MM/YYYY)"), readField("Email"),
+                    readField("Date of birth (" + CommonDefinitions.DATA_FORMAT_EXTERNAL.toUpperCase(Locale.ROOT) + ")"), readField("Email"),
                     readPasswordField(), this.obtainSelectedGender(), this.obtainSelectedAccountType() );
             //---------------------------------------------
 

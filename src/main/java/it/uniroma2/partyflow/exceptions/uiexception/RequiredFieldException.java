@@ -1,6 +1,6 @@
 package it.uniroma2.partyflow.exceptions.uiexception;
 
-import it.uniroma2.partyflow.enums.UserField;
+import it.uniroma2.partyflow.enums.Field;
 
 /**
  * Thrown when a required field is missing or contains an empty value,
@@ -8,13 +8,13 @@ import it.uniroma2.partyflow.enums.UserField;
  */
 
 public class RequiredFieldException extends Exception{
-    private final UserField field;
-    public RequiredFieldException(UserField field){
+    private final Field field;
+    public RequiredFieldException(Field field){
         super();
         this.field = field;
     }
 
-    public UserField getField(){
+    public Field getField(){
         return this.field;
     }
 }

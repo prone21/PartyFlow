@@ -327,7 +327,7 @@ public class UserDaoMySQL implements UserDaoInterface {
     }
 
 
-    public Participant retriveParticipant(String email) throws PersistenceGenericException, EntityNotFound,
+    Participant retriveParticipant(String email) throws PersistenceGenericException, EntityNotFound,
             PersistenceServiceUnavailableException, InvalidPersistenceTypeException {
 
         User participant = this.retriveUserByEmail(email);
