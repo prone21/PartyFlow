@@ -74,7 +74,7 @@ public class MyHangoutsGraphicControllerGUI {
                  */
                 Label hangoutNameLabel =
                         (Label) loader.getNamespace().get("hangoutNameLabel");
-                Label hangoutNameDescriptionLabel = (Label) loader.getNamespace().get("hangoutNameDescriptionLabel");
+                Label hangoutNameDescriptionLabel = (Label) loader.getNamespace().get("hangoutDescriptionLabel");
 
 
                 // modify the labels of the previous element

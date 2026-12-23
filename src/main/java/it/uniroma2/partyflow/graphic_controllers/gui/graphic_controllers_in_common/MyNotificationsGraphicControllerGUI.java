@@ -11,6 +11,9 @@ import it.uniroma2.partyflow.utilities.navigators.GUINavigatorSingleton;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 
+public class MyNotificationsGraphicControllerGUI{
+
+}
 
 /**
  * Graphical controller responsible for managing user interactions
@@ -21,7 +24,7 @@ import javafx.scene.control.Label;
  * authenticated user's account type.</p>
  */
 
-
+/*
 public class MyNotificationsGraphicControllerGUI {
 
     @FXML
@@ -29,7 +32,7 @@ public class MyNotificationsGraphicControllerGUI {
 
     /**
      * Put the right quantity of notifications not read yet.
-     */
+
     @FXML
     public void initialize() {
         try{
@@ -54,7 +57,7 @@ public class MyNotificationsGraphicControllerGUI {
      *
      * <p>If a navigation error occurs, the exception is logged
      * and handled as a fatal system error.</p>
-     */
+
     @FXML
     public void viewHangoutNotifications(){
         try{
@@ -81,7 +84,7 @@ public class MyNotificationsGraphicControllerGUI {
 
     /**
      * Handles the user's request to view public event notifications.
-     */
+
     @FXML
     public void viewPublicEventNotifications(){
         HandlerJavaFxGUIError handlerJavaFxGUIError = HandlerJavaFxGUIError.getInstance();
@@ -89,3 +92,5 @@ public class MyNotificationsGraphicControllerGUI {
     }
 
 }
+
+ */

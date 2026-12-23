@@ -27,6 +27,10 @@ import java.util.Set;
  * all data is lost. This is intentional for demo purposes.</p>
  */
 
+public class InMemoryDB {
+}
+
+/*
 
 public class InMemoryDB {
 
@@ -161,8 +165,7 @@ public class InMemoryDB {
         h2.setState(HangoutState.WAITING_FOR_TIE_RESOLUTION);
         // ---------------------------------------------
 
-       */
-    }
+
 
 // ------------------------------------------------------------------
 
@@ -194,7 +197,7 @@ public class InMemoryDB {
      *
      * @param user the user to store
      * @throws DuplicateEntityException if a user with the same email already exists
-     */
+
     public void writeUser(User user) throws DuplicateEntityException {
         if(this.readUser(user.getEmail()) == null){
             this.users.add(user);
@@ -217,7 +220,7 @@ public class InMemoryDB {
      *
      * @param email the email address identifying the user
      * @return a copy of the matching User, or null if no user is found
-     */
+
     public User readUser(String email) {
         for (User u : this.users){
             if (u.getEmail().equals(email)){
@@ -238,4 +241,8 @@ public class InMemoryDB {
     // ----------------------------------------------
 
 
+
+
 }
+
+ */

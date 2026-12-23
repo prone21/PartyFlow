@@ -4,6 +4,7 @@ import com.opencsv.CSVReaderHeaderAware;
 import com.opencsv.exceptions.CsvValidationException;
 import it.uniroma2.partyflow.daos.dao_interfaces.HangoutDaoInterface;
 import it.uniroma2.partyflow.exceptions.daoexception.*;
+import it.uniroma2.partyflow.models.Hangout;
 import it.uniroma2.partyflow.utilities.daoHelpers.CSVDaoHelper;
 
 import java.io.FileReader;
@@ -77,6 +78,16 @@ public class HangoutDaoCSV implements HangoutDaoInterface {
         }
 
 
+    }
+
+    @Override
+    public Map<String, Hangout> listAllCreatedHangout(String partyPlannerUserEmail){
+        return null;
+    }
+
+    @Override
+    public Hangout retriveHangout(String hangoutName){
+        return null;
     }
 
     /**

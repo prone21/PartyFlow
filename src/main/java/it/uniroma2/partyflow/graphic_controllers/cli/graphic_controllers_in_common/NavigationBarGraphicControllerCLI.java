@@ -59,10 +59,13 @@ public class NavigationBarGraphicControllerCLI implements GraphicControllerCLI {
             return true;
         }
 
+        /*
         if (choice.equals(String.valueOf(startIndex + 1))) {
             this.goMyNotifications();
             return true;
         }
+
+         */
 
         if (choice.equals(String.valueOf(startIndex + 2))) {
             this.goMyProfile();
@@ -99,17 +102,21 @@ public class NavigationBarGraphicControllerCLI implements GraphicControllerCLI {
         }
     }
 
+    /*
     /**
      * Navigates to the My Notifications CLI page.
      *
      * <p>Instantiates and executes MyNotificationsGraphicControllerCLI
      * to display the user's notifications interface.</p>
-     */
+
     private void goMyNotifications() {
         MyNotificationsGraphicControllerCLI myNotificationsGraphicControllerCLI = new MyNotificationsGraphicControllerCLI();
         printer.println();
         cliNavigatorSingleton.goToView(myNotificationsGraphicControllerCLI);
     }
+
+     */
+
 
     /**
      * Navigates to the My Profile CLI page.

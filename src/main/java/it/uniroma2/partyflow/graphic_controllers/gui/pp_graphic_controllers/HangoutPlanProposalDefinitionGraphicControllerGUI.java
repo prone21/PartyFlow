@@ -354,6 +354,7 @@ public class HangoutPlanProposalDefinitionGraphicControllerGUI {
             planHangoutController.proposeHangoutPlan(this.hangoutPlanProposalBean) ;
         }
         catch (ApplicationException e){
+            //REVIEW PROBLEMI NON è GUI
             HandlerCLIError handlerCLIError = HandlerCLIError.getInstance();
             handlerCLIError.errorMessage(e.getMessage());
         }

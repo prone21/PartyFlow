@@ -8,6 +8,9 @@ import it.uniroma2.partyflow.utilities.console.ConsolePrinter;
 import it.uniroma2.partyflow.utilities.console.ConsoleReader;
 import it.uniroma2.partyflow.utilities.navigators.CLINavigatorSingleton;
 
+public class MyNotificationsGraphicControllerCLI{}
+
+/*
 public class MyNotificationsGraphicControllerCLI implements GraphicControllerCLI {
     private final ConsolePrinter printer = ConsolePrinter.getInstance();
     private final ConsoleReader consoleReader = ConsoleReader.getInstance();
@@ -19,7 +22,7 @@ public class MyNotificationsGraphicControllerCLI implements GraphicControllerCLI
      * <p>Delegates common navigation options to the navigation
      * bar graphic controller and reports invalid choices
      * through HandlerCLIError.</p>
-     */
+
     @Override
     public void execute() {
         try {
@@ -85,8 +88,11 @@ public class MyNotificationsGraphicControllerCLI implements GraphicControllerCLI
 
     /**
      * Handles the user's request to view public event notifications.
-     */
+
     private void viewPublicEventNotifications() {
         printer.println("'Public Event Notifications' feature is not implemented yet.");
     }
 }
+
+
+ */

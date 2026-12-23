@@ -17,6 +17,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.TreeMap;
 
+public class HangoutOpinionDaoMySQL {
+}
+
 /**
  * MySQL implementation of the HangoutOpinion DAO interface.
  *
@@ -26,7 +29,7 @@ import java.util.TreeMap;
  */
 
 //REVIEW grande review totale
-
+/*
 public class HangoutOpinionDaoMySQL implements HangoutOpinionDaoInterface {
 
     private Connection conn = null;
@@ -54,7 +57,7 @@ public class HangoutOpinionDaoMySQL implements HangoutOpinionDaoInterface {
      * @throws InvalidPersistenceTypeException if MySQL is not the configured persistence type
      * @throws InfosNotAvailable if the aggregate query returns no result row
      * @throws PersistenceGenericException if an unexpected SQL error occurs
-     */
+
     @Override
     public int numOfDanglingHangoutOpinion(String partyPlannerEmail) throws PersistenceServiceUnavailableException, InvalidPersistenceTypeException, InfosNotAvailable, PersistenceGenericException {
         PreparedStatement stmt = null;
@@ -116,6 +119,7 @@ public class HangoutOpinionDaoMySQL implements HangoutOpinionDaoInterface {
             }
         }
     }
+
 
     //REVIEW da rivedere
     @Override
@@ -181,4 +185,6 @@ public class HangoutOpinionDaoMySQL implements HangoutOpinionDaoInterface {
         }
     }
 
-}
+ */
+
+

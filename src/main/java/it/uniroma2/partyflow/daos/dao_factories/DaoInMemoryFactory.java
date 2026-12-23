@@ -16,7 +16,11 @@ import it.uniroma2.partyflow.errorhandlers.HandlerSystemError;
  * factory instance.</p>
  */
 
+public class DaoInMemoryFactory{
 
+}
+
+/*
 public class DaoInMemoryFactory extends DaoAbstractFactory {
     private static DaoInMemoryFactory instance;
 
@@ -33,15 +37,20 @@ public class DaoInMemoryFactory extends DaoAbstractFactory {
         return instance;
     }
 
-    @Override
+  /*  @Override
     public UserDaoInterface getUserDao(){
         return new UserDaoInMemory();
     }
 
+   */
+
+    /*
     @Override
     public HangoutOpinionDaoInterface getHangoutOpinionDao(){
         return null;
     }
+
+
 
     @Override
     public HangoutDaoInterface getHangoutDao(){
@@ -54,3 +63,5 @@ public class DaoInMemoryFactory extends DaoAbstractFactory {
     }
 
 }
+
+     */

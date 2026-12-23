@@ -21,6 +21,10 @@ import java.util.Set;
  * in the corresponding CSV file.
  */
 
+public class HangoutPlanProposalDaoCSV{
+
+}
+/*
 public class HangoutPlanProposalDaoCSV implements HangoutPlanProposalDaoInterface {
     private static String filePath = null;
     private static final String FILE_NAME = "hangoutplanproposal.csv";
@@ -48,7 +52,7 @@ public class HangoutPlanProposalDaoCSV implements HangoutPlanProposalDaoInterfac
      *         a planning proposal, or an empty set if none exist
      * @throws PersistenceServiceUnavailableException if an I/O error occurs
      * @throws PersistenceConstraintViolationException if a CSV record fails validation
-     */
+
     public Set<String> retrieveHangoutNamesWithProposals (Set<String> hangoutNames) throws PersistenceServiceUnavailableException, PersistenceConstraintViolationException {
         // Use a Set to ensure uniqueness and efficiently check membership.
         Set<String> proposalNames = new HashSet<>();
@@ -81,3 +85,5 @@ public class HangoutPlanProposalDaoCSV implements HangoutPlanProposalDaoInterfac
 
     }
 }
+
+ */

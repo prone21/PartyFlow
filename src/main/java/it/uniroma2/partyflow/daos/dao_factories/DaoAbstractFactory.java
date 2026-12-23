@@ -33,7 +33,7 @@ public abstract class DaoAbstractFactory {
             return switch (persconf.getPersistenceType()) {
                 case PersistenceType.MY_SQL -> DaoMySQLFactory.getInstance();
                 case PersistenceType.CSV -> DaoCSVFactory.getInstance();
-                case PersistenceType.IN_MEMORY -> DaoInMemoryFactory.getInstance();
+                case PersistenceType.IN_MEMORY -> null;
             };
         }
 
@@ -47,7 +47,7 @@ public abstract class DaoAbstractFactory {
 
     public abstract UserDaoInterface getUserDao() throws PersistenceServiceUnavailableException, InvalidPersistenceTypeException;
 
-    public abstract HangoutOpinionDaoInterface getHangoutOpinionDao() throws PersistenceServiceUnavailableException, InvalidPersistenceTypeException;
+   // public abstract HangoutOpinionDaoInterface getHangoutOpinionDao() throws PersistenceServiceUnavailableException, InvalidPersistenceTypeException;
     public abstract HangoutDaoInterface getHangoutDao() throws PersistenceServiceUnavailableException, InvalidPersistenceTypeException;
 
     public abstract HangoutPlanProposalDaoInterface getHangoutPlanProposalDao();

@@ -19,7 +19,11 @@ import it.uniroma2.partyflow.utilities.PasswordProtector;
  * data store provided by InMemoryDB.</p>
  */
 
+public class UserDaoInMemory{
 
+}
+
+/*
 public class UserDaoInMemory implements UserDaoInterface {
 
     private final InMemoryDB memory = InMemoryDB.getInstance();
@@ -36,7 +40,7 @@ public class UserDaoInMemory implements UserDaoInterface {
      *
      * @param user the user to persist
      * @throws DuplicateEntityException if a user with the same email already exists
-     */
+
     @Override
     public void signUp(User user) throws DuplicateEntityException {
 
@@ -67,7 +71,7 @@ public class UserDaoInMemory implements UserDaoInterface {
      * @param cred the login credentials provided by the user
      * @return the account type of the authenticated user
      * @throws EntityNotFound if the user does not exist or the password is incorrect
-     */
+
     @Override
     public AccountType login(LoginCredential cred) throws EntityNotFound {
         try {
@@ -103,7 +107,7 @@ public class UserDaoInMemory implements UserDaoInterface {
      * @param email the email address identifying the user
      * @return a copy of the User corresponding to the specified email
      * @throws EntityNotFound if no matching user is found
-     */
+
     @Override
     public User retriveUserByEmail(String email) throws EntityNotFound {
         try {
@@ -124,3 +128,5 @@ public class UserDaoInMemory implements UserDaoInterface {
     }
 
 }
+
+ */

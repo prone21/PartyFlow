@@ -82,6 +82,8 @@ public class HandlerCLIError implements HandlerUIError {
             case PASSWORD -> "Password";
             case GENDER -> "Gender";
             case ACCOUNT_TYPE -> "Account type";
+            //REVIEW PROBLEMA
+            default -> null;
         };
 
         printer.println("Error: " + fieldName + " is required.");

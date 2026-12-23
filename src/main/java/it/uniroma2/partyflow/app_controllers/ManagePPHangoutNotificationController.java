@@ -23,6 +23,11 @@ import java.util.TreeMap;
  * notifications addressed to the party planner.
  */
 
+public class ManagePPHangoutNotificationController{
+
+}
+
+/*
 public class ManagePPHangoutNotificationController {
     //REVIEW da vedere
     private static final String HANGOUT_OPINION_ERRSTR = "Hangout opinion visualization failed: ";
@@ -46,7 +51,7 @@ public class ManagePPHangoutNotificationController {
      * @throws ApplicationException if the user is not authorized,
      *         a persistence operation fails, or the requested
      *         information cannot be retrieved
-     */
+
     public String numOfDanglingHangoutNotifications() throws ApplicationException {
 
         try{
@@ -188,3 +193,5 @@ public class ManagePPHangoutNotificationController {
         }
     }
 }
+
+ */

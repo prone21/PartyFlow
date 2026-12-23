@@ -42,10 +42,12 @@ public class DaoCSVFactory extends DaoAbstractFactory {
         return new UserDaoCSV();
     }
 
-    @Override
+   /* @Override
     public HangoutOpinionDaoInterface getHangoutOpinionDao() throws PersistenceServiceUnavailableException, InvalidPersistenceTypeException {
         return new HangoutOpinionDaoCSV();
     }
+
+    */
 
     @Override
     public HangoutDaoInterface getHangoutDao() throws PersistenceServiceUnavailableException, InvalidPersistenceTypeException {

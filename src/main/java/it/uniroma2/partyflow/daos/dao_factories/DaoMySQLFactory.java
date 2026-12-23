@@ -40,11 +40,13 @@ public class DaoMySQLFactory extends DaoAbstractFactory {
         return new UserDaoMySQL();
     }
 
-    @Override
+    /*@Override
     public HangoutOpinionDaoInterface getHangoutOpinionDao(){
         return new HangoutOpinionDaoMySQL();
     }
 
+
+     */
     @Override
     public HangoutPlanProposalDaoInterface getHangoutPlanProposalDao(){return new HangoutPlanProposalDaoMySQL();}
 
