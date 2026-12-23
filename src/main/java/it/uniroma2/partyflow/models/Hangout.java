@@ -20,8 +20,7 @@ public class Hangout {
 
     // Aggregation (1...*): participants can exist independently of the hangout.
     // garantisce ordine ed unicità secondo la stessa chiave: l'email
-    private final Set<Participant> participants =
-            new TreeSet<>(CommonDefinitions.USER_COMPARATOR);
+    private final Set<Participant> participants = new HashSet<>();
 
     public Hangout(String hangoutName, String description, String partyPlannerPlanning,
                    Set<Participant> participants) throws DomainConstraintViolationException {
@@ -73,7 +72,7 @@ public class Hangout {
     }
 
 
-    private void setParticipants(Set<Participant> participants)
+    public void setParticipants(Set<Participant> participants)
             throws DomainConstraintViolationException {
 
         if (participants == null || participants.isEmpty()) {
@@ -167,7 +166,6 @@ public class Hangout {
 
 
 
-    // REVIEW possibili metodi da eliminare, devi vedere se nel progetto vengono utilizzati
     // ------------------------ Set properties ------------------------------
     @Override
     public boolean equals(Object obj) {

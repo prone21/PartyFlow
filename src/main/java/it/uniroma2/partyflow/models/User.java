@@ -100,7 +100,7 @@ public class User {
     }
 
 
-    // REVIEW probabilmente sono da togliere
+
     // ------------------------ Set properties ------------------------------
     /**
      * Determines whether the specified object is equal to this user.

@@ -33,10 +33,10 @@ public class HangoutPlanProposal {
     private String hangoutName;
     private LocalDateTime submissionDeadline;
     // date and times are just ordered and unique
-    private final Set<LocalDate> dates = new TreeSet<>();
-    private final Set<LocalTime> times = new TreeSet<>();
-    private final Set<String> locations = new TreeSet<>(CommonDefinitions.LOCATION_COMPARATOR);
-    private final Set<Task> tasks = new TreeSet<>(CommonDefinitions.TASK_COMPARATOR);  //it represents a composition
+    private final Set<LocalDate> dates = new HashSet<>();
+    private final Set<LocalTime> times = new HashSet<>();
+    private final Set<String> locations = new HashSet<>();
+    private final Set<Task> tasks = new HashSet<>();  //it represents a composition
 
     // ------------------------ getter -----------------------------
     public String getHangoutName() {
@@ -116,6 +116,8 @@ public class HangoutPlanProposal {
         return !LocalDateTime.now().isBefore(this.submissionDeadline);
     }
     // ------------------------------------------------------------------
+
+    //REVIEW bisogna definire quando due sono uguali se usiamo dei HashSet
 
 
 

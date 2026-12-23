@@ -27,7 +27,7 @@ public class PartyPlanner extends User {
                user.getDateOfBirth(), user.getAccountType(), user.getGender());
     }
 
-    private LinkedHashMap<String, Hangout> createdHangouts;
+    private final Set<Hangout> createdHangouts = new HashSet<>();
 
 
     // ------------------- domain operations ----------------------------
@@ -35,11 +35,11 @@ public class PartyPlanner extends User {
     // everytime you send the getCreatedHangouts message you obtain the
     // current list of hangouts
     // this model is obviously called by a controller so is its task to manage its exception
-    public LinkedHashMap<String, Hangout> getCreatedHangouts() throws PersistenceGenericException, PersistenceServiceUnavailableException,
+    public Set<Hangout> getCreatedHangouts() throws PersistenceGenericException, PersistenceServiceUnavailableException,
             InvalidPersistenceTypeException, EntityNotFound, DomainConstraintViolationException {
         DaoAbstractFactory daoAbstractFactory = DaoAbstractFactory.getFactory();
         HangoutDaoInterface hangoutDaoInterface = daoAbstractFactory.getHangoutDao();
-        this.createdHangouts = hangoutDaoInterface.listAllCreatedHangout(this.getEmail());
+        this.createdHangouts.addAll(hangoutDaoInterface.listAllCreatedHangout(this.getEmail()).values());
         return this.createdHangouts;
     }
 

@@ -32,7 +32,6 @@ public class Task {
     // ------------------------------------
 
 
-    //REVIEW probabilmente so da togliere
 
     // ------------------------ Set properties ------------------------------
     /**

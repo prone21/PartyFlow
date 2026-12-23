@@ -10,6 +10,7 @@ import it.uniroma2.partyflow.exceptions.uiexception.ApplicationException;
 import it.uniroma2.partyflow.exceptions.uiexception.InvalidFieldFormatException;
 import it.uniroma2.partyflow.exceptions.uiexception.RequiredFieldException;
 import it.uniroma2.partyflow.models.User;
+import it.uniroma2.partyflow.utilities.CommonDefinitions;
 import it.uniroma2.partyflow.utilities.UserSession;
 
 import java.time.format.DateTimeFormatter;
@@ -67,7 +68,7 @@ public class ManageProfileController {
             UserDaoInterface userDao = daoAbstractFactory.getUserDao();
             User user = userDao.retriveUserByEmail(email);
 
-            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/uuuu");
+            DateTimeFormatter formatter = CommonDefinitions.DATE_FORMATTER;
             String date = user.getDateOfBirth().format(formatter);
 
             return UserBean.createUserBeanWithoutPassword(user.getName(), user.getSurname(), date,

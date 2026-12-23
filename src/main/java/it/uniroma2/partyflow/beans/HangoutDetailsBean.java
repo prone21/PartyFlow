@@ -4,6 +4,7 @@ import it.uniroma2.partyflow.enums.HangoutState;
 import it.uniroma2.partyflow.exceptions.systemexception.DomainConstraintViolationException;
 
 
+import java.util.HashSet;
 import java.util.Set;
 import java.util.TreeSet;
 
@@ -15,7 +16,7 @@ public class HangoutDetailsBean {
     private String hangoutDescription = "";
     private HangoutState hangoutState = null;
     private String partyPlannerEmail = "";
-    private final Set<String> participants = new TreeSet<>();
+    private final Set<String> participants = new HashSet<>();
 
 
     public HangoutDetailsBean(String hangoutName, String hangoutDescription, String partyPlannerEmail, HangoutState state){

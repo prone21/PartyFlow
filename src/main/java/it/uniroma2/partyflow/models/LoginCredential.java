@@ -34,4 +34,6 @@ public class LoginCredential {
     public void setPassword (String pwd)  {
         this.password = pwd;
     }
+
+    //REVIEW bisogna definire quando due sono uguali se abbiamo ovviamente degli HashSet o dei Set
 }

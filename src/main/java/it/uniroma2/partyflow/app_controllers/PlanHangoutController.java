@@ -2,8 +2,10 @@ package it.uniroma2.partyflow.app_controllers;
 
 import it.uniroma2.partyflow.beans.HangoutDetailsBean;
 import it.uniroma2.partyflow.beans.HangoutOverviewBean;
+import it.uniroma2.partyflow.beans.HangoutPlanProposalBean;
 import it.uniroma2.partyflow.daos.dao_factories.DaoAbstractFactory;
 import it.uniroma2.partyflow.daos.dao_interfaces.HangoutDaoInterface;
+import it.uniroma2.partyflow.daos.dao_interfaces.HangoutPlanProposalDaoInterface;
 import it.uniroma2.partyflow.daos.dao_interfaces.UserDaoInterface;
 import it.uniroma2.partyflow.errorhandlers.HandlerSystemError;
 import it.uniroma2.partyflow.exceptions.daoexception.*;
@@ -11,65 +13,54 @@ import it.uniroma2.partyflow.exceptions.systemexception.DomainConstraintViolatio
 import it.uniroma2.partyflow.exceptions.systemexception.InternalException;
 import it.uniroma2.partyflow.exceptions.uiexception.ApplicationException;
 import it.uniroma2.partyflow.graphic_controllers.gui.pp_graphic_controllers.MyHangoutsGraphicControllerGUI;
-import it.uniroma2.partyflow.models.Hangout;
-import it.uniroma2.partyflow.models.Participant;
-import it.uniroma2.partyflow.models.PartyPlanner;
+import it.uniroma2.partyflow.models.*;
+import it.uniroma2.partyflow.utilities.CommonDefinitions;
 import it.uniroma2.partyflow.utilities.UserSession;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 
-
+/* REVIEW ricordati che qua chiami direttamente il controller gui, non deve essere così, perchè
+    se ne deve fregare dell'interfaccia grafica
+    E DEVI VEDERE SE ANCHE GLI ALTRI CONTROLLER APPLICATIVI FANNO STA CAZZATA QUA.
+ */
 //NOTE è finito per ora, devi solo fa il javadoc
 
 public class PlanHangoutController implements ParticipantHangoutPlanning, PartyPlannerHangoutPlanning {
     private static final String PLANNING_ERRSTR = "Failed to plan the hangout: ";
-
-    private static UserSession userSession = null;
-
-    static {
-        try {
-            userSession = UserSession.getInstance();
-        }
-        catch(InternalException e) {
-            HandlerSystemError handlerSystemError = HandlerSystemError.getInstance();
-            handlerSystemError.logError(PLANNING_ERRSTR + e.getMessage(),e);
-
-            handlerSystemError.handleFatalError(e);
-        }
-    }
-
     private MyHangoutsGraphicControllerGUI myHangoutsGraphicControllerGUI = null;
 
+    // ----------------------------- constructors -------------------------------
     //NOTE costruttori work in progress, ma questo fa bene
     public PlanHangoutController(MyHangoutsGraphicControllerGUI myHangoutsGraphicControllerGUI) {
         this.myHangoutsGraphicControllerGUI = myHangoutsGraphicControllerGUI;
     }
 
     public PlanHangoutController() {}
+    // --------------------------------------------------------------------------
 
-    // order the linkedhasmap by keys in alphabetical order
-    // NOTE spiega perchè fai qua l'ordinamento per visualizzare
-    private LinkedHashMap <String, Hangout> sortHangoutsByName (LinkedHashMap <String, Hangout> hangouts){
-        return new LinkedHashMap<>(new TreeMap<>(hangouts));
-    }
+
 
     @Override
     public void retrieveCreatedHangouts() throws ApplicationException {
         try{
 
+            UserSession userSession = UserSession.getInstance();
+
             // -------- obtain the createdHangouts from the PartyPlanner ------------
             DaoAbstractFactory daoAbstractFactory = DaoAbstractFactory.getFactory();
             UserDaoInterface userDao = daoAbstractFactory.getUserDao();
             PartyPlanner partyPlanner = new PartyPlanner(userDao.retriveUserByEmail(userSession.getUserEmail()));
-            LinkedHashMap<String, Hangout> createdHangouts = partyPlanner.getCreatedHangouts();
+            Set<Hangout> createdHangouts = partyPlanner.getCreatedHangouts();
             // ----------------------------------------------------------------------
 
-            createdHangouts = this.sortHangoutsByName(createdHangouts);
-
             // -------- convert the Hangouts in HangoutOverviewBeans ---------
-            List<HangoutOverviewBean> createdHangoutBeans = new ArrayList<>();
+            Set<HangoutOverviewBean> createdHangoutBeans = new HashSet<>();
 
-            for (Hangout hangout : createdHangouts.values()) {
+            for (Hangout hangout : createdHangouts) {
 
                 HangoutOverviewBean bean = new HangoutOverviewBean(
                         hangout.getHangoutName(), hangout.getDescription() );
@@ -98,7 +89,7 @@ public class PlanHangoutController implements ParticipantHangoutPlanning, PartyP
                     "Please try again later.");
 
         }
-        catch (InvalidPersistenceTypeException e) {
+        catch (InvalidPersistenceTypeException | InternalException e) {
 
             HandlerSystemError handlerSystemError = HandlerSystemError.getInstance();
             handlerSystemError.logError(PLANNING_ERRSTR + e.getMessage(), e);
@@ -116,6 +107,7 @@ public class PlanHangoutController implements ParticipantHangoutPlanning, PartyP
 
     }
 
+    //REVIEW dovrebbe andare nelle interfacce se non erro
     public HangoutDetailsBean retrieveHangoutDetails(String hangoutName) throws ApplicationException {
         try{
             // ----------------------- obtain the hangout -------------------------------
@@ -175,6 +167,105 @@ public class PlanHangoutController implements ParticipantHangoutPlanning, PartyP
             );
 
         }
+    }
+
+    @Override
+    public void proposeHangoutPlan(HangoutPlanProposalBean hangoutPlanProposalBean) throws ApplicationException {
+        try{
+            UserSession userSession = UserSession.getInstance();
+
+            // ----- 1) converts the HangoutPlanProposalBean in the corresponding model -----
+            HangoutPlanProposal hangoutPlanProposal = new HangoutPlanProposal();
+
+            hangoutPlanProposal.setHangoutName(userSession.getCurrentHangoutPlanning());
+            hangoutPlanProposal.defineSubmissionDeadline(LocalDateTime.parse(
+                    hangoutPlanProposalBean.getSubmissionDeadline(),
+                    CommonDefinitions.TIME_FORMATTER
+            ));
+
+
+            for(String date: hangoutPlanProposalBean.getDates()){
+                hangoutPlanProposal.addDate(LocalDate.parse(date, CommonDefinitions.DATE_FORMATTER));
+            }
+
+            for(String time: hangoutPlanProposalBean.getTimes()){
+                hangoutPlanProposal.addTime(LocalTime.parse(time, CommonDefinitions.TIME_FORMATTER));
+            }
+
+            for(String location: hangoutPlanProposalBean.getLocations()){
+                hangoutPlanProposal.addLocation(location);
+            }
+
+            for(int i=0; i<hangoutPlanProposalBean.getParticipantRoles().size(); i++){
+
+                hangoutPlanProposal.addTask
+                        (hangoutPlanProposalBean.getParticipantRoles().get(i),
+                                hangoutPlanProposalBean.getRequiredParticipants().get(i)
+                        );
+
+            }
+            // ------------------------------------------------------------------------------
+
+            // ------- 2) insert into the persistence the new hangout plan proposal ---------
+            DaoAbstractFactory daoAbstractFactory = DaoAbstractFactory.getFactory();
+            HangoutPlanProposalDaoInterface hangoutPlanProposalDao = daoAbstractFactory.getHangoutPlanProposalDao();
+            hangoutPlanProposalDao.insertHangoutPlanProposal(hangoutPlanProposal);
+            // ------------------------------------------------------------------------------
+
+            //REVIEW è strano che InvalidPersistenceTypeException non lo da getHangotuPlanProposalDao
+
+            // --------- 3) attach the hangoutplanproposal to the relative hangout ----------
+            HangoutDaoInterface hangoutDaoInterface = daoAbstractFactory.getHangoutDao();
+            Hangout hangout = hangoutDaoInterface.retriveHangout(userSession.getCurrentHangoutPlanning());
+            hangout.attachHangoutPlanProposal(hangoutPlanProposal);
+            // ------------------------------------------------------------------------------
+
+
+
+            // --------- 4) send the notification to all the hangout's participants ---------
+            // ------------------------------------------------------------------------------
+        }
+        catch(PersistenceGenericException | DomainConstraintViolationException e){
+            HandlerSystemError handlerSystemError = HandlerSystemError.getInstance();
+            handlerSystemError.logError(PLANNING_ERRSTR + e.getMessage(), e);
+
+            throw new ApplicationException("An unexpected error occurred while defining your hangout plan proposal. Please try again.");
+        }
+        catch (PersistenceServiceUnavailableException e) {
+            HandlerSystemError handlerSystemError = HandlerSystemError.getInstance();
+            handlerSystemError.logError(PLANNING_ERRSTR + e.getMessage(), e);
+
+            throw new ApplicationException("The service is temporarily unavailable. " +
+                    "Please try again later.");
+
+        }
+        catch (InvalidPersistenceTypeException | InternalException e) {
+
+            HandlerSystemError handlerSystemError = HandlerSystemError.getInstance();
+            handlerSystemError.logError(PLANNING_ERRSTR + e.getMessage(), e);
+
+            handlerSystemError.handleFatalError(e);
+            throw new ApplicationException("Unable to complete your hangout plan proposal due to a critical system error. " +
+                    "Please try again later.");
+        }
+        catch (EntityNotFound e) {
+            HandlerSystemError handlerSystemError = HandlerSystemError.getInstance();
+            handlerSystemError.logError(PLANNING_ERRSTR + e.getMessage(), e);
+
+            throw new ApplicationException(
+                    "The selected hangout could not be found. Please select another hangout."
+            );
+
+        }
+
+        catch (DuplicateEntityException | PersistenceConstraintViolationException e){
+            HandlerSystemError handlerSystemError = HandlerSystemError.getInstance();
+            handlerSystemError.logError(PLANNING_ERRSTR + e.getMessage(),e);
+
+            throw new ApplicationException("A hangout plan proposal already exists for the selected hangout.");
+        }
+
+
     }
 
 

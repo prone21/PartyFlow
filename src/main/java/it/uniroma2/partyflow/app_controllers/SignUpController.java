@@ -7,6 +7,7 @@ import it.uniroma2.partyflow.errorhandlers.HandlerSystemError;
 import it.uniroma2.partyflow.exceptions.daoexception.*;
 import it.uniroma2.partyflow.exceptions.uiexception.ApplicationException;
 import it.uniroma2.partyflow.models.User;
+import it.uniroma2.partyflow.utilities.CommonDefinitions;
 import it.uniroma2.partyflow.utilities.PasswordProtector;
 import it.uniroma2.partyflow.utilities.UserSession;
 
@@ -53,8 +54,7 @@ public class SignUpController {
 
             // ------------- converts the date --------------
             // defines the pattern
-            DateTimeFormatter formatter =
-                    DateTimeFormatter.ofPattern("dd/MM/uuuu");
+            DateTimeFormatter formatter = CommonDefinitions.DATE_FORMATTER;
 
             LocalDate date =
                     LocalDate.parse(signUpBean.getDateOfBirth(), formatter);

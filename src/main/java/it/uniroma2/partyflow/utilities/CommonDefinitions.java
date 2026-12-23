@@ -1,5 +1,7 @@
 package it.uniroma2.partyflow.utilities;
 
+import it.uniroma2.partyflow.beans.HangoutOverviewBean;
+import it.uniroma2.partyflow.models.Hangout;
 import it.uniroma2.partyflow.models.Task;
 import it.uniroma2.partyflow.models.User;
 
@@ -56,6 +58,10 @@ public final class CommonDefinitions {
 
     public static final Comparator<String> LOCATION_COMPARATOR =
             String.CASE_INSENSITIVE_ORDER;
+
+    public static final Comparator<HangoutOverviewBean> HANGOUT_COMPARATOR =
+            Comparator.comparing(hangout -> hangout.getHangoutName(),
+                    String.CASE_INSENSITIVE_ORDER);
 
     public static final Comparator<User> USER_COMPARATOR =
             Comparator.comparing(user -> user.getEmail());
