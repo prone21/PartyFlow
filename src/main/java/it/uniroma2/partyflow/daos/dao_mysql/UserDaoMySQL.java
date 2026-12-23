@@ -7,8 +7,11 @@ import it.uniroma2.partyflow.enums.Gender;
 import it.uniroma2.partyflow.errorhandlers.HandlerSystemError;
 import it.uniroma2.partyflow.exceptions.daoexception.*;
 import it.uniroma2.partyflow.models.LoginCredential;
+import it.uniroma2.partyflow.models.Participant;
 import it.uniroma2.partyflow.models.User;
 import it.uniroma2.partyflow.utilities.PasswordProtector;
+import it.uniroma2.partyflow.utilities.daoHelpers.QueryMySQLManager;
+
 import java.sql.*;
 
 /**
@@ -84,27 +87,25 @@ public class UserDaoMySQL implements UserDaoInterface {
      * @throws InvalidPersistenceTypeException if MySQL is not the configured persistence type
      */
 
+
+
+
     @Override
-    public void signUp(User user) throws PersistenceServiceUnavailableException, DuplicateEntityException,
-            PersistenceGenericException, PersistenceConstraintViolationException, InvalidPersistenceTypeException {
+    public void signUp(User user) throws PersistenceGenericException, DuplicateEntityException,
+            PersistenceConstraintViolationException, PersistenceServiceUnavailableException,
+            InvalidPersistenceTypeException {
 
         PreparedStatement stmt = null;
+        PreparedStatement accountTypeStmt = null;
 
-        /*
-         * Tracks the transaction lifecycle to ensure that auto-commit
-         * is restored only after a successful commit or rollback.
-         * This prevents unintentional commits of partially executed
-         * operations if an exception occurs during the transaction.
-         */
-        boolean transactionStarted = false;
-        boolean transactionCompleted = false;
+
+        boolean transactionRollback = true; // Rollback required unless commit succeeds
 
         try{
             this.connect();
-            this.conn.setAutoCommit(false); // start transaction
-            transactionStarted = true;
+            this.conn.setAutoCommit(false); // START TRANSACTION
 
-            // insert the new account in the 'users' table
+            // ------------- insert the new account in the 'users' table --------
             String query = "insert into users (email, name, surname, password, dateOfBirth" +
                     ", gender) value (?,?,?,?,?,?)";
 
@@ -118,24 +119,25 @@ public class UserDaoMySQL implements UserDaoInterface {
             stmt.setString(6, user.getGender().name());
 
             stmt.executeUpdate();
+            // ------------------------------------------------------------------
+
 
             // Insert the user into the table corresponding to their account type.
-            switch (user.getAccountType()) {
-                case PARTY_PLANNER -> {
-                    PartyPlannerDaoMySQL plannerDaoMySQL = new PartyPlannerDaoMySQL();
-                    plannerDaoMySQL.insertPartyPlanner(user);
-                }
-                case PARTICIPANT -> {
-                    ParticipantDaoMySQL participantDaoMySQL = new ParticipantDaoMySQL();
-                    participantDaoMySQL.insertParticipant(user);
-                }
-            }
+            String queryAccountType = switch (user.getAccountType()) {
+                case PARTY_PLANNER -> "INSERT INTO partyplanner (email) VALUES (?)";
+                case PARTICIPANT -> "INSERT INTO participant (email) VALUES (?)";
+            };
+            accountTypeStmt = this.conn.prepareStatement(queryAccountType);
+            accountTypeStmt.setString(1, user.getEmail());
+            accountTypeStmt.executeUpdate();
+            // ------------------------------------------------------------------
 
-            this.conn.commit(); // end transaction
-            transactionCompleted = true;
+
+            this.conn.commit(); // END TRANSACTION
+            transactionRollback = false;
         }
 
-        catch (InvalidPersistenceTypeException e){
+        catch (InvalidPersistenceTypeException | PersistenceServiceUnavailableException e){
             // log the error
             HandlerSystemError handlerSystemError = HandlerSystemError.getInstance();
             handlerSystemError.logError(e);
@@ -143,66 +145,45 @@ public class UserDaoMySQL implements UserDaoInterface {
             throw e;
         }
 
-        catch (PersistenceServiceUnavailableException | DuplicateEntityException |
-               PersistenceConstraintViolationException | PersistenceGenericException e){
-
-            // log the error
-            HandlerSystemError handlerSystemError = HandlerSystemError.getInstance();
-            handlerSystemError.logError(e);
-
-            // rollback all the action done
-            this.rollBack();
-
-            // throw the exception
-            throw e;
-        }
 
         catch (SQLException e){
             HandlerSystemError handlerSystemError = HandlerSystemError.getInstance();
             handlerSystemError.logError(e);
 
-            // rollback all the action done
-            this.rollBack();
-
-            switch (e.getErrorCode()){
-                case 1062:
-                    // Primary key or UNIQUE duplicated
-                    throw new DuplicateEntityException();
-
-                case 1451, 1452:
-                    // Break Foreign Key constraint
-                    throw new PersistenceConstraintViolationException();
-
-                default:
-                    throw new PersistenceGenericException();
-            }
+            QueryMySQLManager.insertErrorManaging(e);
         }
 
         finally {
-            try{
-                if (this.conn != null && transactionStarted) {
+            /*
+                If a rollback failed or setAutoCommit we haven't got options
+                We have to discard the connection if the rollback fails,
+                since we cannot guarantee that the changes made during the transaction have been undone.
 
-                    if (!transactionCompleted) {
+                Also, if we don't re-active the autocommit we can't persist more data without
+                explicit commit.
+
+                SUMMARY: DEVI SBRAGA' TUTTO
+             */
+
+
+            try{
+                if(this.conn != null){
+                    if(transactionRollback){
                         this.conn.rollback();
                     }
-
-                    this.conn.setAutoCommit(true);
+                    this.conn.setAutoCommit(true); // active the auto-commit
                 }
+
             }
             catch (SQLException e1){
                 HandlerSystemError handlerSystemError = HandlerSystemError.getInstance();
-                handlerSystemError.logError(e1);
+                handlerSystemError.logError("It's impossible to use this connection: " + e1);
+
+                ConnectionFactory.closeConnection();
             }
 
-            try {
-                if (stmt != null) {
-                    stmt.close();
-                }
-            }
-            catch (SQLException e2){
-                HandlerSystemError handlerSystemError = HandlerSystemError.getInstance();
-                handlerSystemError.logError(e2);
-            }
+            QueryMySQLManager.closeStatement(stmt);
+            QueryMySQLManager.closeStatement(accountTypeStmt);
         }
     }
 
@@ -264,9 +245,7 @@ public class UserDaoMySQL implements UserDaoInterface {
         }
 
         catch (SQLException e){
-            HandlerSystemError handlerSystemError = HandlerSystemError.getInstance();
-            handlerSystemError.logError(e);
-            throw new PersistenceGenericException();
+            QueryMySQLManager.selectErrorManaging(e);
         }
 
         catch (PersistenceServiceUnavailableException | EntityNotFound | InvalidPersistenceTypeException e){
@@ -278,19 +257,8 @@ public class UserDaoMySQL implements UserDaoInterface {
         }
 
         finally{
-            try {
-                if (stmt != null) {
-                    stmt.close();
-                }
-
-                if(rs != null){
-                    rs.close();
-                }
-            }
-            catch (SQLException e2){
-                HandlerSystemError handlerSystemError = HandlerSystemError.getInstance();
-                handlerSystemError.logError(e2);
-            }
+            QueryMySQLManager.closeStatement(stmt);
+            QueryMySQLManager.closeResultSet(rs);
         }
     }
 
@@ -309,18 +277,27 @@ public class UserDaoMySQL implements UserDaoInterface {
      * @throws InvalidPersistenceTypeException if MySQL is not the configured persistence type
      */
     @Override
-    public User retriveUserByEmail(String email) throws PersistenceGenericException, PersistenceServiceUnavailableException, InvalidPersistenceTypeException, EntityNotFound {
+    public User retriveUserByEmail(String email) throws EntityNotFound,
+            PersistenceServiceUnavailableException,
+            InvalidPersistenceTypeException, PersistenceGenericException {
         PreparedStatement stmt = null;
         ResultSet rs = null;
-        AccountType accountType = null;
         User user;
 
         try{
             this.connect();
 
-            // ---- obtain email, name, surname, dateOfBirth, password and gender ----
-            String query = "select email, name, surname, dateOfBirth, password, gender from\n" +
-                    "users  where email = ?";
+            // ---- obtain email, name, surname, dateOfBirth, password, gender and account_type ----
+            String query = """
+                            select u.email as email, name, surname, dateOfBirth, password, gender, 
+                                case when p.email is not null then 'PARTICIPANT'
+                                     when pp.email is not null then 'PARTY_PLANNER' end as account_type
+                            from users as u left join participant as p on u.email = p.email
+                                           left join partyplanner  as pp on u.email = pp.email
+                            where u.email = ?
+                    """;
+
+
             stmt = this.conn.prepareStatement(query);
 
             stmt.setString(1,email);
@@ -328,23 +305,13 @@ public class UserDaoMySQL implements UserDaoInterface {
             rs = stmt.executeQuery();
             // ----------------------------------------------------------
 
-            // -------------- obtain user account type ------------------
-            ParticipantDaoMySQL participantDaoMySQL = new ParticipantDaoMySQL();
-            PartyPlannerDaoMySQL partyPlannerDaoMySQL = new PartyPlannerDaoMySQL();
-            if(participantDaoMySQL.existsParticipant(email)){
-                accountType = AccountType.PARTICIPANT;
-            } else if (partyPlannerDaoMySQL.existsPartyPlanner(email)) {
-                accountType = AccountType.PARTY_PLANNER;
-
-            }
-            // ----------------------------------------------------------
-
             // --------------- define the model user --------------------
             if(rs.next()){
                 user = new User( rs.getString("name"),rs.getString("surname"),
                         rs.getString("email"),
                         rs.getString("password"), rs.getDate("dateOfBirth").toLocalDate(),
-                        accountType, Gender.valueOf(rs.getString("gender")) );
+                        AccountType.valueOf(rs.getString("account_type")),
+                        Gender.valueOf(rs.getString("gender")) );
 
                 return user;
             }
@@ -363,27 +330,25 @@ public class UserDaoMySQL implements UserDaoInterface {
         }
 
         catch (SQLException e){
-            HandlerSystemError handlerSystemError = HandlerSystemError.getInstance();
-            handlerSystemError.logError(e);
-            throw new PersistenceGenericException();
+            QueryMySQLManager.selectErrorManaging(e);
         }
 
         finally{
-            try {
-                if (stmt != null) {
-                    stmt.close();
-                }
-
-                if(rs != null){
-                    rs.close();
-                }
-            }
-            catch (SQLException e2){
-                HandlerSystemError handlerSystemError = HandlerSystemError.getInstance();
-                handlerSystemError.logError(e2);
-            }
+            QueryMySQLManager.closeStatement(stmt);
+            QueryMySQLManager.closeResultSet(rs);
         }
 
+    }
+
+
+    public Participant retriveParticipant(String email) throws PersistenceGenericException, EntityNotFound,
+            PersistenceServiceUnavailableException, InvalidPersistenceTypeException {
+
+        User participant = this.retriveUserByEmail(email);
+        return new Participant(participant.getName(), participant.getSurname(),
+                participant.getEmail(), participant.getPwd(),
+                participant.getDateOfBirth(), participant.getAccountType(),
+                participant.getGender());
     }
 
 }

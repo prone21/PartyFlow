@@ -25,6 +25,8 @@ import java.util.TreeMap;
  * persistence exceptions.</p>
  */
 
+//REVIEW grande review totale
+
 public class HangoutOpinionDaoMySQL implements HangoutOpinionDaoInterface {
 
     private Connection conn = null;
@@ -142,7 +144,7 @@ public class HangoutOpinionDaoMySQL implements HangoutOpinionDaoInterface {
                         rs.getString("participantRole")
                 );
                 opinions.computeIfAbsent(
-                        hangoutOpinion.getHangoutName(),
+                        hangoutOpinion.(),
                         key -> new ArrayList<>()
                 ).add(hangoutOpinion);
             }

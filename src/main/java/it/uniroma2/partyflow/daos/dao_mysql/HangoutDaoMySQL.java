@@ -10,6 +10,9 @@ import it.uniroma2.partyflow.exceptions.daoexception.*;
 import it.uniroma2.partyflow.exceptions.systemexception.DomainConstraintViolationException;
 import it.uniroma2.partyflow.models.Hangout;
 import it.uniroma2.partyflow.models.Participant;
+import it.uniroma2.partyflow.utilities.CommonDefinitions;
+import it.uniroma2.partyflow.utilities.HangoutsCache;
+import it.uniroma2.partyflow.utilities.daoHelpers.QueryMySQLManager;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -17,12 +20,9 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
-import java.util.HashSet;
-import java.util.LinkedHashMap;
-import java.util.Set;
+import java.util.*;
 
 //NOTE manca javadoc
-//NOTE connection per i dao è static?
 
 /**
  * MySQL implementation of the Hangout DAO interface.
@@ -35,11 +35,14 @@ import java.util.Set;
 public class HangoutDaoMySQL implements HangoutDaoInterface {
     private Connection conn = null;
 
+    private final HangoutsCache hangoutsCache = new HangoutsCache();
+
     private void connect() throws PersistenceServiceUnavailableException,
             InvalidPersistenceTypeException {
 
         this.conn = ConnectionFactory.getConnection();
     }
+
 
     /**
      * Counts the hangouts managed by the specified party planner
@@ -59,7 +62,10 @@ public class HangoutDaoMySQL implements HangoutDaoInterface {
      * @throws InfosNotAvailable if the aggregate query returns no result row
      */
     @Override
-    public int numOfTiesToResolve(String partyPlannerEmail) throws PersistenceServiceUnavailableException, InvalidPersistenceTypeException, PersistenceGenericException, InfosNotAvailable {
+    public int numOfTiesToResolve(String partyPlannerEmail)
+            throws PersistenceServiceUnavailableException,
+            InvalidPersistenceTypeException, InfosNotAvailable, PersistenceGenericException {
+
         PreparedStatement stmt = null;
         ResultSet rs = null;
 
@@ -99,37 +105,42 @@ public class HangoutDaoMySQL implements HangoutDaoInterface {
             throw e;
         }
         catch (SQLException e){
-            HandlerSystemError handlerSystemError = HandlerSystemError.getInstance();
-            handlerSystemError.logError(e);
-            throw new PersistenceGenericException();
+            QueryMySQLManager.selectErrorManaging(e);
         }
         finally{
-            try {
-                if (stmt != null) {
-                    stmt.close();
-                }
-
-                if(rs != null){
-                    rs.close();
-                }
-            }
-            catch (SQLException e2){
-                HandlerSystemError handlerSystemError = HandlerSystemError.getInstance();
-                handlerSystemError.logError(e2);
-            }
+            QueryMySQLManager.closeStatement(stmt);
+            QueryMySQLManager.closeResultSet(rs);
         }
 
     }
 
+
     @Override
-    public LinkedHashMap<String, Hangout> listAllCreatedHangout(String partyPlannerUserEmail) throws PersistenceGenericException, DomainConstraintViolationException,
+    public Map<String, Hangout> listAllCreatedHangout(String partyPlannerUserEmail)
+            throws PersistenceGenericException,
+            EntityNotFound, DomainConstraintViolationException,
+            PersistenceServiceUnavailableException, InvalidPersistenceTypeException {
+
+        if(!this.hangoutsCache.isEmpty()){
+            return new HashMap<>(this.hangoutsCache.getAllHangouts());
+        }
+        else{
+            return this.listAllCreatedHangoutByDBMS(partyPlannerUserEmail);
+        }
+
+    }
+
+
+
+    private Map<String, Hangout> listAllCreatedHangoutByDBMS(String partyPlannerUserEmail)
+            throws PersistenceGenericException, DomainConstraintViolationException,
             EntityNotFound, PersistenceServiceUnavailableException,
             InvalidPersistenceTypeException {
 
 
         ResultSet rs = null;
         PreparedStatement stmt = null;
-        LinkedHashMap<String, Hangout> createdHangouts = new LinkedHashMap<>();
+        Map<String, Hangout> createdHangouts = new HashMap<>();
 
         try{
             this.connect();
@@ -158,7 +169,7 @@ public class HangoutDaoMySQL implements HangoutDaoInterface {
             HangoutState currentHangoutState = null;
             // ------------------------------------------------------------------------------------------
 
-            ParticipantDaoMySQL participantDaoMySQL = new ParticipantDaoMySQL();
+            UserDaoMySQL userDaoMySQL = new UserDaoMySQL();
 
             Set<Participant> participants = new HashSet<>(); // list of participants for a single hangout
 
@@ -193,7 +204,7 @@ public class HangoutDaoMySQL implements HangoutDaoInterface {
                     );
                 }
 
-                Participant participant = participantDaoMySQL.retriveParticipant(
+                Participant participant = userDaoMySQL.retriveParticipant(
                         rs.getString("participantEmail"));
 
                 participants.add(participant);
@@ -213,6 +224,7 @@ public class HangoutDaoMySQL implements HangoutDaoInterface {
                 createdHangouts.put(currentName, hangout);
             }
 
+            this.hangoutsCache.cacheHangouts(createdHangouts);
             return createdHangouts;
         }
         catch (PersistenceServiceUnavailableException | EntityNotFound | InvalidPersistenceTypeException e){
@@ -223,31 +235,33 @@ public class HangoutDaoMySQL implements HangoutDaoInterface {
             throw e;
         }
         catch (SQLException e){
-            HandlerSystemError handlerSystemError = HandlerSystemError.getInstance();
-            handlerSystemError.logError(e);
-            throw new PersistenceGenericException();
+            QueryMySQLManager.selectErrorManaging(e);
         }
         finally{
-            try {
-                if (stmt != null) {
-                    stmt.close();
-                }
-
-                if(rs != null){
-                    rs.close();
-                }
-            }
-            catch (SQLException e2){
-                HandlerSystemError handlerSystemError = HandlerSystemError.getInstance();
-                handlerSystemError.logError(e2);
-            }
+            QueryMySQLManager.closeStatement(stmt);
+            QueryMySQLManager.closeResultSet(rs);
         }
-
 
     }
 
+
     @Override
-    public Hangout retriveHangout(String hangoutName) throws EntityNotFound, PersistenceServiceUnavailableException,
+    public Hangout retriveHangout(String hangoutName)
+            throws PersistenceGenericException, EntityNotFound,
+            PersistenceServiceUnavailableException,
+            DomainConstraintViolationException, InvalidPersistenceTypeException {
+
+        if(this.hangoutsCache.containsHangout(hangoutName)){
+            return this.hangoutsCache.getHangout(hangoutName);
+        }
+        else{
+            return this.retriveHangoutByDBMS(hangoutName);
+        }
+
+    }
+
+
+    private Hangout retriveHangoutByDBMS(String hangoutName) throws EntityNotFound, PersistenceServiceUnavailableException,
             InvalidPersistenceTypeException, PersistenceGenericException, DomainConstraintViolationException {
 
         PreparedStatement stmt = null;
@@ -295,8 +309,7 @@ public class HangoutDaoMySQL implements HangoutDaoInterface {
             rs1 = stmt1.executeQuery();
             Set<Participant> participants = new HashSet<>();
             LocalDate date;
-            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-
+            DateTimeFormatter formatter = CommonDefinitions.DATE_FORMATTER;
             while(rs1.next()){
                 date = LocalDate.parse(rs1.getString("u.dateOfBirth"), formatter);
 
@@ -326,32 +339,13 @@ public class HangoutDaoMySQL implements HangoutDaoInterface {
             throw e;
         }
         catch (SQLException e){
-            HandlerSystemError handlerSystemError = HandlerSystemError.getInstance();
-            handlerSystemError.logError(e);
-            throw new PersistenceGenericException();
+            QueryMySQLManager.selectErrorManaging(e);
         }
         finally{
-            try {
-                if (stmt != null) {
-                    stmt.close();
-                }
-
-                if (stmt1 != null) {
-                    stmt1.close();
-                }
-
-                if(rs != null){
-                    rs.close();
-                }
-
-                if(rs1 != null){
-                    rs1.close();
-                }
-            }
-            catch (SQLException e2){
-                HandlerSystemError handlerSystemError = HandlerSystemError.getInstance();
-                handlerSystemError.logError(e2);
-            }
+            QueryMySQLManager.closeStatement(stmt);
+            QueryMySQLManager.closeResultSet(rs);
+            QueryMySQLManager.closeStatement(stmt1);
+            QueryMySQLManager.closeResultSet(rs1);
         }
 
     }
