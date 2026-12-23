@@ -5,6 +5,7 @@ import it.uniroma2.partyflow.exceptions.systemexception.DomainConstraintViolatio
 import it.uniroma2.partyflow.models.Hangout;
 
 import java.util.LinkedHashMap;
+import java.util.Map;
 
 //NOTE manca il javadoc
 
@@ -25,16 +26,20 @@ public interface HangoutDaoInterface {
      * @throws InfosNotAvailable if the requested information cannot be retrieved
      * @throws PersistenceConstraintViolationException if a persistence constraint is violated
      */
-    int numOfTiesToResolve(String partyPlannerEmail) throws PersistenceServiceUnavailableException,
+    int numOfTiesToResolve(String partyPlannerEmail)
+            throws PersistenceServiceUnavailableException,
             InvalidPersistenceTypeException,
             PersistenceGenericException, InfosNotAvailable,
             PersistenceConstraintViolationException;
 
-    LinkedHashMap<String, Hangout> listAllCreatedHangout(String partyPlannerUserEmail) throws PersistenceGenericException, DomainConstraintViolationException,
+    Map<String, Hangout> listAllCreatedHangout(String partyPlannerUserEmail)
+            throws PersistenceGenericException, DomainConstraintViolationException,
             EntityNotFound, PersistenceServiceUnavailableException,
             InvalidPersistenceTypeException;
 
-    Hangout retriveHangout(String hangoutName) throws EntityNotFound, PersistenceServiceUnavailableException,
-            InvalidPersistenceTypeException, PersistenceGenericException, DomainConstraintViolationException
+    Hangout retriveHangout(String hangoutName)
+            throws EntityNotFound, PersistenceServiceUnavailableException,
+            InvalidPersistenceTypeException,
+            PersistenceGenericException, DomainConstraintViolationException;
 
 }

@@ -9,6 +9,7 @@ import it.uniroma2.partyflow.enums.Gender;
 import it.uniroma2.partyflow.exceptions.daoexception.*;
 import it.uniroma2.partyflow.models.LoginCredential;
 import it.uniroma2.partyflow.models.User;
+import it.uniroma2.partyflow.utilities.CommonDefinitions;
 import it.uniroma2.partyflow.utilities.daoHelpers.CSVDaoHelper;
 import it.uniroma2.partyflow.utilities.PasswordProtector;
 
@@ -129,7 +130,7 @@ public class UserDaoCSV implements UserDaoInterface {
                     user.getSurname(),
                     user.getPwd(),
                     user.getDateOfBirth().format(
-                            DateTimeFormatter.ofPattern("dd/MM/uuuu")
+                          CommonDefinitions.DATE_FORMATTER
                     ),
                     user.getGender().name(),
                     user.getAccountType().name()
@@ -242,8 +243,7 @@ public class UserDaoCSV implements UserDaoInterface {
 
             // ------------- converts the date --------------
             // defines the pattern
-            DateTimeFormatter formatter =
-                    DateTimeFormatter.ofPattern("dd/MM/uuuu");
+            DateTimeFormatter formatter = CommonDefinitions.DATE_FORMATTER;
 
             LocalDate date =
                     LocalDate.parse(csvUser.get("dateOfBirth"), formatter);

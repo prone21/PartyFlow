@@ -28,8 +28,12 @@ public interface UserDaoInterface {
      *         persistence type is incompatible with the type
      *         required by the operation
      */
-    void signUp(User user) throws PersistenceGenericException, PersistenceServiceUnavailableException,
-            DuplicateEntityException, PersistenceConstraintViolationException, InvalidPersistenceTypeException;
+    void signUp(User user)
+            throws PersistenceGenericException,
+            PersistenceServiceUnavailableException,
+            DuplicateEntityException,
+            PersistenceConstraintViolationException,
+            InvalidPersistenceTypeException;
 
 
     /**
@@ -49,7 +53,9 @@ public interface UserDaoInterface {
      *         persistence type is incompatible with the type
      *         required by the operation
      */
-    AccountType login(LoginCredential cred) throws PersistenceServiceUnavailableException, EntityNotFound, PersistenceConstraintViolationException,
+    AccountType login(LoginCredential cred)
+            throws PersistenceServiceUnavailableException,
+            EntityNotFound, PersistenceConstraintViolationException,
             PersistenceGenericException, InvalidPersistenceTypeException;
 
     /**
@@ -65,5 +71,8 @@ public interface UserDaoInterface {
      * @throws PersistenceConstraintViolationException if a persistence constraint is violated
      */
 
-    User retriveUserByEmail(String email) throws PersistenceServiceUnavailableException, InvalidPersistenceTypeException, PersistenceGenericException, EntityNotFound, PersistenceConstraintViolationException;
+    User retriveUserByEmail(String email)
+            throws PersistenceServiceUnavailableException,
+            InvalidPersistenceTypeException, PersistenceGenericException,
+            EntityNotFound, PersistenceConstraintViolationException;
 }

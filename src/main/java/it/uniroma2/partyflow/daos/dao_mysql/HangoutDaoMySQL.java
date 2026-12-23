@@ -64,7 +64,8 @@ public class HangoutDaoMySQL implements HangoutDaoInterface {
     @Override
     public int numOfTiesToResolve(String partyPlannerEmail)
             throws PersistenceServiceUnavailableException,
-            InvalidPersistenceTypeException, InfosNotAvailable, PersistenceGenericException {
+            InvalidPersistenceTypeException,
+            InfosNotAvailable, PersistenceGenericException {
 
         PreparedStatement stmt = null;
         ResultSet rs = null;
@@ -105,7 +106,7 @@ public class HangoutDaoMySQL implements HangoutDaoInterface {
             throw e;
         }
         catch (SQLException e){
-            QueryMySQLManager.selectErrorManaging(e);
+            throw QueryMySQLManager.selectErrorManaging(e);
         }
         finally{
             QueryMySQLManager.closeStatement(stmt);
@@ -235,7 +236,7 @@ public class HangoutDaoMySQL implements HangoutDaoInterface {
             throw e;
         }
         catch (SQLException e){
-            QueryMySQLManager.selectErrorManaging(e);
+            throw QueryMySQLManager.selectErrorManaging(e);
         }
         finally{
             QueryMySQLManager.closeStatement(stmt);
@@ -339,7 +340,7 @@ public class HangoutDaoMySQL implements HangoutDaoInterface {
             throw e;
         }
         catch (SQLException e){
-            QueryMySQLManager.selectErrorManaging(e);
+            throw QueryMySQLManager.selectErrorManaging(e);
         }
         finally{
             QueryMySQLManager.closeStatement(stmt);

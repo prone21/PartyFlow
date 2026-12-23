@@ -29,10 +29,10 @@ public class QueryMySQLManager {
         }
     }
 
-    public static void selectErrorManaging(SQLException e) throws PersistenceGenericException {
+    public static PersistenceGenericException selectErrorManaging(SQLException e) {
         HandlerSystemError handlerSystemError = HandlerSystemError.getInstance();
         handlerSystemError.logError(e);
-        throw new PersistenceGenericException();
+        return new PersistenceGenericException();
     }
 
 

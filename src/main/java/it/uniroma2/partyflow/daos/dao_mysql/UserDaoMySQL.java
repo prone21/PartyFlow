@@ -44,25 +44,6 @@ public class UserDaoMySQL implements UserDaoInterface {
     }
 
 
-    /**
-     * Rolls back all uncommitted operations within the current transaction.
-     *
-     * <p>Any SQLException occurring during the rollback is logged
-     * through HandlerSystemError without being propagated to the caller.</p>
-     */
-
-    private void rollBack() {
-        try{
-            if(this.conn != null){
-                this.conn.rollback();
-            }
-        }
-        catch (SQLException e1){
-            HandlerSystemError handlerSystemError = HandlerSystemError.getInstance();
-            handlerSystemError.logError(e1);
-        }
-    }
-
 
 
     /**
@@ -91,8 +72,10 @@ public class UserDaoMySQL implements UserDaoInterface {
 
 
     @Override
-    public void signUp(User user) throws PersistenceGenericException, DuplicateEntityException,
-            PersistenceConstraintViolationException, PersistenceServiceUnavailableException,
+    public void signUp(User user) throws PersistenceGenericException,
+            DuplicateEntityException,
+            PersistenceConstraintViolationException,
+            PersistenceServiceUnavailableException,
             InvalidPersistenceTypeException {
 
         PreparedStatement stmt = null;
@@ -210,8 +193,11 @@ public class UserDaoMySQL implements UserDaoInterface {
      */
 
     @Override
-    public AccountType login(LoginCredential cred) throws PersistenceGenericException,
-            EntityNotFound, PersistenceServiceUnavailableException, InvalidPersistenceTypeException {
+    public AccountType login(LoginCredential cred)
+            throws PersistenceGenericException,
+            EntityNotFound,
+            PersistenceServiceUnavailableException,
+            InvalidPersistenceTypeException {
 
         PreparedStatement stmt = null;
         ResultSet rs = null;
@@ -245,7 +231,7 @@ public class UserDaoMySQL implements UserDaoInterface {
         }
 
         catch (SQLException e){
-            QueryMySQLManager.selectErrorManaging(e);
+            throw QueryMySQLManager.selectErrorManaging(e);
         }
 
         catch (PersistenceServiceUnavailableException | EntityNotFound | InvalidPersistenceTypeException e){
@@ -330,7 +316,7 @@ public class UserDaoMySQL implements UserDaoInterface {
         }
 
         catch (SQLException e){
-            QueryMySQLManager.selectErrorManaging(e);
+            throw QueryMySQLManager.selectErrorManaging(e);
         }
 
         finally{
