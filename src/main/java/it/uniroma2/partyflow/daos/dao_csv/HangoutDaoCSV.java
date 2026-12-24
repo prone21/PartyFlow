@@ -82,7 +82,7 @@ public class HangoutDaoCSV implements HangoutDaoInterface {
 
     @Override
     public Map<String, Hangout> listAllCreatedHangout(String partyPlannerUserEmail){
-        return null;
+        return Map.of();
     }
 
     @Override

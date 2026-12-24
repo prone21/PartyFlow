@@ -3,14 +3,14 @@ package it.uniroma2.partyflow.graphic_controllers.gui.pp_graphic_controllers;
 import it.uniroma2.partyflow.app_controllers.PartyPlannerHangoutPlanning;
 import it.uniroma2.partyflow.app_controllers.PlanHangoutController;
 import it.uniroma2.partyflow.beans.HangoutPlanProposalBean;
-import it.uniroma2.partyflow.enums.Field;
+import it.uniroma2.partyflow.enums.PROPOSAL_FIELDS;
 import it.uniroma2.partyflow.errorhandlers.HandlerSystemError;
 import it.uniroma2.partyflow.errorhandlers.handlerui.HandlerCLIError;
 import it.uniroma2.partyflow.errorhandlers.handlerui.HandlerJavaFxGUIError;
 import it.uniroma2.partyflow.exceptions.systemexception.InternalException;
 import it.uniroma2.partyflow.exceptions.uiexception.ApplicationException;
 import it.uniroma2.partyflow.exceptions.uiexception.InvalidFieldFormatException;
-import it.uniroma2.partyflow.exceptions.uiexception.RequiredFieldException;
+import it.uniroma2.partyflow.exceptions.uiexception.RequiredProposalFieldException;
 import it.uniroma2.partyflow.utilities.CommonDefinitions;
 import it.uniroma2.partyflow.utilities.navigators.GUINavigatorSingleton;
 import javafx.event.ActionEvent;
@@ -21,9 +21,6 @@ import javafx.scene.layout.VBox;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
-
-import static it.uniroma2.partyflow.enums.Field.EMAIL;
-import static it.uniroma2.partyflow.enums.Field.PASSWORD;
 
 public class HangoutPlanProposalDefinitionGraphicControllerGUI {
     private static final String PROPOSAL_ERRSTR = "Failed the proposal definition: ";
@@ -75,7 +72,7 @@ public class HangoutPlanProposalDefinitionGraphicControllerGUI {
                                           VBox vBox,
                                           List<String> options,
                                           Comparator<String> comparator,
-                                          Field optionField) {
+                                          PROPOSAL_FIELDS optionUSERFIELD) {
 
         try {
             // value.trim() deletes all the spaces in 'value' if present at the start and the end of the string.
@@ -86,7 +83,7 @@ public class HangoutPlanProposalDefinitionGraphicControllerGUI {
             updatedOptions.add(value);
 
             // Validate and store the updated options in the bean.
-            switch (optionField) {
+            switch (optionUSERFIELD) {
                 case DATE -> this.hangoutPlanProposalBean.setDates(updatedOptions);
                 case TIME -> this.hangoutPlanProposalBean.setTimes(updatedOptions);
                 case LOCATION -> this.hangoutPlanProposalBean.setLocations(updatedOptions);
@@ -111,7 +108,7 @@ public class HangoutPlanProposalDefinitionGraphicControllerGUI {
                 addLabel(vBox, option);
             }
 
-        } catch (RequiredFieldException _) {
+        } catch (RequiredProposalFieldException _) {
             /*
              * Handles missing required fields in the pop-up used to insert new option.
              * Delegates the highlighting of the TextField to the JavaFxGUI error handler.
@@ -148,7 +145,7 @@ public class HangoutPlanProposalDefinitionGraphicControllerGUI {
 
     private void addOption(VBox vBox, List<String> options,
                            String title, String prompt,
-                           Comparator<String> comparator, Field optionField) {
+                           Comparator<String> comparator, PROPOSAL_FIELDS optionUSERFIELD) {
 
         // REVIEW unico problema potrebbe essere lo stile della finestra perchè in questo momento mi è sconosciuto.
 
@@ -177,7 +174,7 @@ public class HangoutPlanProposalDefinitionGraphicControllerGUI {
             dialog.getDialogPane().lookupButton(ButtonType.OK)
                     .addEventFilter(ActionEvent.ACTION, event ->
                             handleOptionConfirmation(dialog, event, vBox,
-                                    options, comparator, optionField));
+                                    options, comparator, optionUSERFIELD));
 
             dialog.showAndWait();
 
@@ -201,13 +198,13 @@ public class HangoutPlanProposalDefinitionGraphicControllerGUI {
     @FXML
     public void addDate() {
         addOption(this.datesVBox, this.dates, "Date", CommonDefinitions.DATA_FORMAT_EXTERNAL,
-                CommonDefinitions.DATE_COMPARATOR, Field.DATE);
+                CommonDefinitions.DATE_COMPARATOR, PROPOSAL_FIELDS.DATE);
     }
 
     @FXML
     public void addTime() {
         addOption(this.timesVBox, this.times, "Time", CommonDefinitions.TIME_FORMAT_EXTERNAL,
-                CommonDefinitions.TIME_COMPARATOR,  Field.TIME);
+                CommonDefinitions.TIME_COMPARATOR,  PROPOSAL_FIELDS.TIME);
     }
 
 
@@ -216,7 +213,7 @@ public class HangoutPlanProposalDefinitionGraphicControllerGUI {
     @FXML
     public void addLocation() {
         addOption(this.locationsVBox, this.locations, "Location", "Name | Address",
-                CommonDefinitions.ALPHABETIC_COMPARATOR, Field.LOCATION);
+                CommonDefinitions.ALPHABETIC_COMPARATOR, PROPOSAL_FIELDS.LOCATION);
     }
 
     // ----------------------------------------------------------------------------------
@@ -253,7 +250,7 @@ public class HangoutPlanProposalDefinitionGraphicControllerGUI {
 
             addLabel(this.rolesVBox, role + " (" + participants + ")");
 
-        } catch (RequiredFieldException _) {
+        } catch (RequiredProposalFieldException _) {
             event.consume();
 
             HandlerJavaFxGUIError handlerJavaError =
@@ -358,7 +355,7 @@ public class HangoutPlanProposalDefinitionGraphicControllerGUI {
             HandlerCLIError handlerCLIError = HandlerCLIError.getInstance();
             handlerCLIError.errorMessage(e.getMessage());
         }
-        catch (RequiredFieldException _){
+        catch (RequiredProposalFieldException _){
             HandlerJavaFxGUIError handlerJavaError =
                     HandlerJavaFxGUIError.getInstance();
 

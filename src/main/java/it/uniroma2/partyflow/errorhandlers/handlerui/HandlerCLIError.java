@@ -1,7 +1,7 @@
 package it.uniroma2.partyflow.errorhandlers.handlerui;
 
 
-import it.uniroma2.partyflow.enums.Field;
+import it.uniroma2.partyflow.enums.USER_FIELD;
 import it.uniroma2.partyflow.exceptions.systemexception.ApplicationTerminationException;
 import it.uniroma2.partyflow.launchers.CLIApplication;
 import it.uniroma2.partyflow.utilities.console.ConsolePrinter;
@@ -69,12 +69,12 @@ public class HandlerCLIError implements HandlerUIError {
      * Displays an error message identifying a missing mandatory field
      * and prompts the user to try again.
      *
-     * @param field the mandatory field that has not been provided
+     * @param userfield the mandatory field that has not been provided
      */
 
-    public void printRequiredFieldError(Field field) {
+    public void printRequiredFieldError(USER_FIELD userfield) {
 
-        String fieldName = switch (field) {
+        String fieldName = switch (userfield) {
             case NAME -> "Name";
             case SURNAME -> "Surname";
             case DATE_OF_BIRTH -> "Date of birth";

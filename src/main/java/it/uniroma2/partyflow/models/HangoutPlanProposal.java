@@ -6,6 +6,7 @@ import it.uniroma2.partyflow.utilities.CommonDefinitions;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.*;
 
 /**
@@ -113,7 +114,8 @@ public class HangoutPlanProposal {
         //
         // The negation operator (!) reverses the result, returning true
         // when the current date and time are equal to or after the deadline.
-        return !LocalDateTime.now().isBefore(this.submissionDeadline);
+        LocalDateTime now = LocalDateTime.now(ZoneId.of("Europe/Rome"));
+        return !now.isBefore(this.submissionDeadline);
     }
     // ------------------------------------------------------------------
 

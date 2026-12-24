@@ -1,8 +1,10 @@
 package it.uniroma2.partyflow.beans;
 
-import it.uniroma2.partyflow.enums.Field;
+import it.uniroma2.partyflow.enums.PROPOSAL_FIELDS;
+import it.uniroma2.partyflow.enums.USER_FIELD;
 import it.uniroma2.partyflow.exceptions.uiexception.InvalidFieldFormatException;
 import it.uniroma2.partyflow.exceptions.uiexception.RequiredFieldException;
+import it.uniroma2.partyflow.exceptions.uiexception.RequiredProposalFieldException;
 import it.uniroma2.partyflow.utilities.CommonDefinitions;
 
 import java.time.LocalDate;
@@ -60,10 +62,10 @@ public class HangoutPlanProposalBean {
 
         return true;
     }
-    public void setDates(List<String> dates) throws RequiredFieldException, InvalidFieldFormatException {
+    public void setDates(List<String> dates) throws InvalidFieldFormatException, RequiredProposalFieldException {
         for(String date: dates){
             if(date == null || date.isBlank()){
-                throw new RequiredFieldException(Field.DATE);
+                throw new RequiredProposalFieldException(PROPOSAL_FIELDS.DATE);
             }
             else if(!this.isValidDate(date)){
                 throw new InvalidFieldFormatException("Invalid date format. Please use" + CommonDefinitions.DATA_FORMAT_EXTERNAL + ".");
@@ -105,10 +107,10 @@ public class HangoutPlanProposalBean {
 
 
 
-    public void setTimes(List<String> times) throws RequiredFieldException, InvalidFieldFormatException {
+    public void setTimes(List<String> times) throws InvalidFieldFormatException, RequiredProposalFieldException {
         for(String time: times){
             if(time == null || time.isBlank()){
-                throw new RequiredFieldException(Field.TIME);
+                throw new RequiredProposalFieldException(PROPOSAL_FIELDS.TIME);
             }
             else if(!this.isValidTime(time)){
                 throw new InvalidFieldFormatException("Invalid time format. Please use " + CommonDefinitions.TIME_FORMAT_EXTERNAL);
@@ -139,10 +141,10 @@ public class HangoutPlanProposalBean {
                 && !parts[1].isBlank();
     }
 
-    public void setLocations(List<String> locations) throws RequiredFieldException, InvalidFieldFormatException {
+    public void setLocations(List<String> locations) throws InvalidFieldFormatException, RequiredProposalFieldException {
         for(String location: locations){
             if (location == null || location.isBlank()) {
-                throw new RequiredFieldException(Field.LOCATION);
+                throw new RequiredProposalFieldException(PROPOSAL_FIELDS.LOCATION);
             }
             else if(!this.isValidLocation(location)){
                 throw new InvalidFieldFormatException("Invalid location format. Please use Name | " +
@@ -166,11 +168,11 @@ public class HangoutPlanProposalBean {
     }
 
     public void setRoles(List<String> participantRoles,
-                         List<Integer> requiredParticipants) throws InvalidFieldFormatException, RequiredFieldException {
+                         List<Integer> requiredParticipants) throws InvalidFieldFormatException, RequiredProposalFieldException {
         if(participantRoles == null || participantRoles.isEmpty() ||
                 requiredParticipants == null || requiredParticipants.isEmpty()){
 
-            throw new RequiredFieldException(Field.ROLE);
+            throw new RequiredProposalFieldException(PROPOSAL_FIELDS.ROLE);
         }
 
         if (participantRoles.size() != requiredParticipants.size()) {
@@ -218,9 +220,9 @@ public class HangoutPlanProposalBean {
     }
 
 
-    public void setSubmissionDeadline(String submissionDeadline) throws RequiredFieldException, InvalidFieldFormatException {
+    public void setSubmissionDeadline(String submissionDeadline) throws InvalidFieldFormatException, RequiredProposalFieldException {
         if(submissionDeadline == null || submissionDeadline.isBlank()){
-            throw new RequiredFieldException(Field.SUBMISSION_DEADLINE);
+            throw new RequiredProposalFieldException(PROPOSAL_FIELDS.SUBMISSION_DEADLINE);
         }
         else if(!this.isValidSubmissionDeadline(submissionDeadline)){
             throw new InvalidFieldFormatException(

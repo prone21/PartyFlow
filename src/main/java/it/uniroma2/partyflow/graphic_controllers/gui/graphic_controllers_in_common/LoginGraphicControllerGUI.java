@@ -12,8 +12,8 @@ import it.uniroma2.partyflow.utilities.navigators.GUINavigatorSingleton;
 import javafx.fxml.FXML;
 import javafx.scene.control.TextField;
 
-import static it.uniroma2.partyflow.enums.Field.EMAIL;
-import static it.uniroma2.partyflow.enums.Field.PASSWORD;
+import static it.uniroma2.partyflow.enums.USER_FIELD.EMAIL;
+import static it.uniroma2.partyflow.enums.USER_FIELD.PASSWORD;
 
 
 /**
