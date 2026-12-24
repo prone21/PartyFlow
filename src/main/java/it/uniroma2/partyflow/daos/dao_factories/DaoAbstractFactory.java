@@ -1,7 +1,6 @@
 package it.uniroma2.partyflow.daos.dao_factories;
 
 import it.uniroma2.partyflow.daos.dao_interfaces.HangoutDaoInterface;
-import it.uniroma2.partyflow.daos.dao_interfaces.HangoutOpinionDaoInterface;
 import it.uniroma2.partyflow.daos.dao_interfaces.HangoutPlanProposalDaoInterface;
 import it.uniroma2.partyflow.daos.dao_interfaces.UserDaoInterface;
 import it.uniroma2.partyflow.enums.PersistenceType;
@@ -32,7 +31,7 @@ public abstract class DaoAbstractFactory {
             PersistenceConfigurator persconf = PersistenceConfigurator.getInstance();
             return switch (persconf.getPersistenceType()) {
                 case PersistenceType.MY_SQL -> DaoMySQLFactory.getInstance();
-                case PersistenceType.CSV -> DaoCSVFactory.getInstance();
+                case PersistenceType.CSV -> null;
                 case PersistenceType.IN_MEMORY -> null;
             };
         }
@@ -47,7 +46,6 @@ public abstract class DaoAbstractFactory {
 
     public abstract UserDaoInterface getUserDao() throws PersistenceServiceUnavailableException, InvalidPersistenceTypeException;
 
-   // public abstract HangoutOpinionDaoInterface getHangoutOpinionDao() throws PersistenceServiceUnavailableException, InvalidPersistenceTypeException;
     public abstract HangoutDaoInterface getHangoutDao() throws PersistenceServiceUnavailableException, InvalidPersistenceTypeException;
 
     public abstract HangoutPlanProposalDaoInterface getHangoutPlanProposalDao();
