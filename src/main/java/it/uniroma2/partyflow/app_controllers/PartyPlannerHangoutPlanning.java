@@ -10,11 +10,4 @@ public interface PartyPlannerHangoutPlanning {
     void proposeHangoutPlan(HangoutPlanProposalBean hangoutPlanProposalBean) throws ApplicationException;
     //review da valutare
     HangoutDetailsBean retrieveHangoutDetails(String hangoutName) throws ApplicationException;
-/*
-    boolean proposeHangoutPlan(HangoutPlanProposalBean proposal, HangoutBean hangout,
-                               PartyPlannerBean partyPlanner);
-    boolean retriveHangoutOpinions(PartyPlannerBean partyPlanner,  HangoutBean hangout);
-    void sendHangoutPlan(HangoutPlanBean plan);
-
- */
 }

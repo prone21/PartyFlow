@@ -13,7 +13,11 @@ import javafx.fxml.FXML;
 public class PHangoutNotificationsGraphicControllerGUI {
     //REVIEW e ti serve per il conteggio
     @FXML
-    public void initialize() {}
+    public void initialize() {
+        /*
+        I don't know what do
+         */
+    }
 
     @FXML
     public void viewHangoutReminders() {

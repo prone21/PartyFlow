@@ -4,7 +4,6 @@ import it.uniroma2.partyflow.exceptions.daoexception.*;
 import it.uniroma2.partyflow.exceptions.systemexception.DomainConstraintViolationException;
 import it.uniroma2.partyflow.models.Hangout;
 
-import java.util.LinkedHashMap;
 import java.util.Map;
 
 //NOTE manca il javadoc

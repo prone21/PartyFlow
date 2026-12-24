@@ -3,7 +3,6 @@ package it.uniroma2.partyflow.models;
 import it.uniroma2.partyflow.enums.HangoutState;
 import it.uniroma2.partyflow.errorhandlers.HandlerSystemError;
 import it.uniroma2.partyflow.exceptions.systemexception.DomainConstraintViolationException;
-import it.uniroma2.partyflow.utilities.CommonDefinitions;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.*;
@@ -16,7 +15,7 @@ public class Hangout {
     private HangoutState state = null;
 
     // Composition (0..1): the proposal's lifecycle depends on the hangout.
-    private HangoutPlanProposal hangoutPlanProposal = null;
+    private HangoutPlanProposal hangoutPlanProposal;
 
     // Aggregation (1...*): participants can exist independently of the hangout.
     // garantisce ordine ed unicità secondo la stessa chiave: l'email
@@ -30,7 +29,7 @@ public class Hangout {
         this.setState(HangoutState.CREATED);
         this.setParticipants(participants);
     }
-    public Hangout(String hangoutName, String description, String partyPlannerPlanning) throws DomainConstraintViolationException {
+    public Hangout(String hangoutName, String description, String partyPlannerPlanning) {
         this.setHangoutName(hangoutName);
         this.setDescription(description);
         this.setPartyPlannerPlanning(partyPlannerPlanning);
