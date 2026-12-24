@@ -1,4 +1,4 @@
-package it.uniroma2.partyflow.utilities.daoHelpers;
+package it.uniroma2.partyflow.utilities.daohelpers;
 
 import com.opencsv.exceptions.CsvValidationException;
 import it.uniroma2.partyflow.errorhandlers.HandlerSystemError;

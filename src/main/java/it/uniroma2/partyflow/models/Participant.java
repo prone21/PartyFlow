@@ -4,8 +4,6 @@ import it.uniroma2.partyflow.enums.AccountType;
 import it.uniroma2.partyflow.enums.Gender;
 
 import java.time.LocalDate;
-import java.util.HashSet;
-import java.util.Set;
 
 
 public class Participant extends User{

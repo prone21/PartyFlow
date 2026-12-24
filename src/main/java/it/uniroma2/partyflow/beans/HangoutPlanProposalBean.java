@@ -1,9 +1,7 @@
 package it.uniroma2.partyflow.beans;
 
 import it.uniroma2.partyflow.enums.PROPOSAL_FIELDS;
-import it.uniroma2.partyflow.enums.USER_FIELD;
 import it.uniroma2.partyflow.exceptions.uiexception.InvalidFieldFormatException;
-import it.uniroma2.partyflow.exceptions.uiexception.RequiredFieldException;
 import it.uniroma2.partyflow.exceptions.uiexception.RequiredProposalFieldException;
 import it.uniroma2.partyflow.utilities.CommonDefinitions;
 

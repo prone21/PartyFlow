@@ -112,7 +112,7 @@ public class User {
      * @return true if the objects are equal, false otherwise
      */
     @Override
-    public boolean equals(Object obj) {
+    public final boolean equals(Object obj) {
 
         // Checks whether both references point to the same object in memory.
         // If so, no further comparison is required.
@@ -144,7 +144,7 @@ public class User {
      * @return the hash code of this user
      */
     @Override
-    public int hashCode() {
+    public final int hashCode() {
 
         // Computes the hash code using the same attribute involved in equals().
         // This ensures that equal users are assigned to the same bucket

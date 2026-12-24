@@ -10,7 +10,7 @@ import it.uniroma2.partyflow.models.LoginCredential;
 import it.uniroma2.partyflow.models.Participant;
 import it.uniroma2.partyflow.models.User;
 import it.uniroma2.partyflow.utilities.PasswordProtector;
-import it.uniroma2.partyflow.utilities.daoHelpers.QueryMySQLManager;
+import it.uniroma2.partyflow.utilities.daohelpers.QueryMySQLManager;
 
 import java.sql.*;
 

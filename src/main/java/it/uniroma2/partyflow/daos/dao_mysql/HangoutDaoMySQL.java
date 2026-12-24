@@ -12,7 +12,7 @@ import it.uniroma2.partyflow.models.Hangout;
 import it.uniroma2.partyflow.models.Participant;
 import it.uniroma2.partyflow.utilities.CommonDefinitions;
 import it.uniroma2.partyflow.utilities.HangoutsCache;
-import it.uniroma2.partyflow.utilities.daoHelpers.QueryMySQLManager;
+import it.uniroma2.partyflow.utilities.daohelpers.QueryMySQLManager;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;

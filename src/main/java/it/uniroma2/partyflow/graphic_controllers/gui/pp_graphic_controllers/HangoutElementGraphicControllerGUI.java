@@ -53,7 +53,7 @@ public class HangoutElementGraphicControllerGUI {
     // --------------------------------------- display hangout details ----------------------------------------------
     @FXML
     public void viewDetails(){
-        String popupPath = "/it/uniroma2/partyflow/view/Party_Planner/hangoutDetails.fxml";
+        String hangoutDetailsView = "/it/uniroma2/partyflow/view/Party_Planner/hangoutDetails.fxml";
 
         try {
             GUINavigatorSingleton guiNavigatorSingleton = GUINavigatorSingleton.getInstance();
@@ -68,7 +68,7 @@ public class HangoutElementGraphicControllerGUI {
             // load the popup
             FXMLLoader loader = new FXMLLoader(
                     getClass().getResource(
-                            popupPath
+                            hangoutDetailsView
                     )
             );
 
@@ -116,7 +116,7 @@ public class HangoutElementGraphicControllerGUI {
             handlerSystemError.handleFatalError(e);
         }
         catch (IOException _){
-            InternalException internalException = new InternalException("Failed to load FXML view" + popupPath);
+            InternalException internalException = new InternalException("Failed to load FXML view" + hangoutDetailsView);
 
             HandlerSystemError handlerSystemError = HandlerSystemError.getInstance();
             handlerSystemError.logError(

@@ -6,7 +6,7 @@ import it.uniroma2.partyflow.errorhandlers.HandlerSystemError;
 import it.uniroma2.partyflow.exceptions.daoexception.*;
 import it.uniroma2.partyflow.models.HangoutPlanProposal;
 import it.uniroma2.partyflow.models.Task;
-import it.uniroma2.partyflow.utilities.daoHelpers.QueryMySQLManager;
+import it.uniroma2.partyflow.utilities.daohelpers.QueryMySQLManager;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
