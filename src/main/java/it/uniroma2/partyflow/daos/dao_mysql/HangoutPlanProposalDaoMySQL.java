@@ -163,9 +163,7 @@ public class HangoutPlanProposalDaoMySQL implements HangoutPlanProposalDaoInterf
     }
 
 
-    private void insertProposalDates(HangoutPlanProposal hangoutPlanProposal)
-            throws PersistenceServiceUnavailableException,
-            InvalidPersistenceTypeException, SQLException {
+    private void insertProposalDates(HangoutPlanProposal hangoutPlanProposal) throws SQLException{
 
         PreparedStatement preparedStatementDates = null;
         PreparedStatement preparedStatementFK = null;
@@ -184,13 +182,24 @@ public class HangoutPlanProposalDaoMySQL implements HangoutPlanProposalDaoInterf
 
             preparedStatementFK.setString(1,hangoutPlanProposal.getHangoutName());
 
+            /*
+                batch is a list of arguments to pass to the query.
+                when invokes executeBatch the query will be executed with
+                all these arguments.
+                In our case it means that it's like if you do x insert in the
+                same query.
+             */
+
             for (LocalDate date : hangoutPlanProposal.getDates()) {
                 preparedStatementDates.setDate(1, java.sql.Date.valueOf(date));
                 preparedStatementFK.setDate(2,java.sql.Date.valueOf(date));
 
-                preparedStatementDates.executeUpdate();
-                preparedStatementFK.executeUpdate();
+                preparedStatementDates.addBatch();
+                preparedStatementFK.addBatch();
             }
+
+            preparedStatementDates.executeBatch();
+            preparedStatementFK.executeBatch();
 
         }
         finally{
@@ -202,9 +211,7 @@ public class HangoutPlanProposalDaoMySQL implements HangoutPlanProposalDaoInterf
     }
 
 
-    private void insertProposalTimes(HangoutPlanProposal hangoutPlanProposal)
-            throws PersistenceServiceUnavailableException,
-            InvalidPersistenceTypeException, SQLException {
+    private void insertProposalTimes(HangoutPlanProposal hangoutPlanProposal) throws SQLException{
         PreparedStatement preparedStatementTimes = null;
         PreparedStatement preparedStatementFK = null;
 
@@ -226,9 +233,11 @@ public class HangoutPlanProposalDaoMySQL implements HangoutPlanProposalDaoInterf
                 preparedStatementTimes.setTime(1, java.sql.Time.valueOf(time));
                 preparedStatementFK.setTime(2, java.sql.Time.valueOf(time));
 
-                preparedStatementTimes.executeUpdate();
-                preparedStatementFK.executeUpdate();
+                preparedStatementTimes.addBatch();
+                preparedStatementFK.addBatch();
             }
+            preparedStatementTimes.executeBatch();
+            preparedStatementFK.executeBatch();
 
         }
         finally{
@@ -239,9 +248,7 @@ public class HangoutPlanProposalDaoMySQL implements HangoutPlanProposalDaoInterf
     }
 
 
-    private void insertProposalLocations(HangoutPlanProposal hangoutPlanProposal)
-            throws PersistenceServiceUnavailableException,
-            InvalidPersistenceTypeException, SQLException {
+    private void insertProposalLocations(HangoutPlanProposal hangoutPlanProposal) throws  SQLException{
 
         PreparedStatement preparedStatementLocations = null;
         PreparedStatement preparedStatementFK = null;
@@ -269,9 +276,12 @@ public class HangoutPlanProposalDaoMySQL implements HangoutPlanProposalDaoInterf
                 preparedStatementFK.setString(2,parts[0]);
                 preparedStatementFK.setString(3,parts[1]);
 
-                preparedStatementLocations.executeUpdate();
-                preparedStatementFK.executeUpdate();
+                preparedStatementLocations.addBatch();
+                preparedStatementFK.addBatch();
             }
+
+            preparedStatementLocations.executeBatch();
+            preparedStatementFK.executeBatch();
 
         }
         finally{
@@ -283,9 +293,7 @@ public class HangoutPlanProposalDaoMySQL implements HangoutPlanProposalDaoInterf
     }
 
 
-    private void insertProposalRoles(HangoutPlanProposal hangoutPlanProposal)
-            throws PersistenceServiceUnavailableException,
-            InvalidPersistenceTypeException, SQLException {
+    private void insertProposalRoles(HangoutPlanProposal hangoutPlanProposal) throws SQLException{
 
         PreparedStatement preparedStatementRoles = null;
         PreparedStatement preparedStatementFK = null;
@@ -310,9 +318,12 @@ public class HangoutPlanProposalDaoMySQL implements HangoutPlanProposalDaoInterf
                preparedStatementFK.setString(1,task.getParticipantRole());
                preparedStatementFK.setInt(3,task.getRequiredParticipants());
 
-               preparedStatementRoles.executeUpdate();
-               preparedStatementFK.executeUpdate();
+               preparedStatementRoles.addBatch();
+               preparedStatementFK.addBatch();
            }
+
+           preparedStatementFK.executeBatch();
+           preparedStatementRoles.executeBatch();
 
 
        }
