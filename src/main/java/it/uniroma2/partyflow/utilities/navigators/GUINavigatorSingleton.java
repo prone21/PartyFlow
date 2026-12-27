@@ -6,6 +6,8 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.util.ArrayDeque;
+import java.util.Deque;
 
 /**
  * Singleton responsible for managing navigation between JavaFX views.
@@ -18,7 +20,7 @@ import java.io.IOException;
 
 public class GUINavigatorSingleton {
     private final Stage stage; // The Stage in which the views (scenes) are displayed.
-    private Scene prevScene;
+    private final Deque<Scene> stackPrevScene = new ArrayDeque<Scene>();
     private static GUINavigatorSingleton instance = null;
 
     private GUINavigatorSingleton(Stage stage) {
@@ -62,7 +64,9 @@ public class GUINavigatorSingleton {
 
     public void goToView(String viewFXMLPath) throws InternalException {
         try{
-            this.prevScene = this.stage.getScene(); // obtaining the actual scene that is going to be the prevScene
+            if(this.stage.getScene() != null){
+                this.stackPrevScene.push(this.stage.getScene()); // obtaining the actual scene that is going to be the prevScene
+            }
 
             // FXMLLoader is the class responsible for converting an FXML file into JavaFX objects.
             FXMLLoader loader =
@@ -94,9 +98,8 @@ public class GUINavigatorSingleton {
 
     //It's used to go back at the previous view
     public void goBackward() {
-
-        if(this.prevScene != null) {
-            this.goToScene(this.prevScene);
+        if(!this.stackPrevScene.isEmpty()) {
+            this.goToScene(this.stackPrevScene.pop());
         }
     }
 

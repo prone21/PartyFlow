@@ -10,18 +10,19 @@ import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
+import java.util.ArrayList;
 import java.util.List;
 
 //NOTE manca il javadoc
 
 public class HangoutPlanProposalBean {
     private String hangoutName;
-    private List<String> dates;
-    private List<String> times;
-    private List<String> locations;
-    private List<String> participantRoles;
-    private List<Integer> requiredParticipants;
-    private String submissionDeadline;
+    private List<String> dates = new ArrayList<>();
+    private List<String> times = new ArrayList<>();
+    private List<String> locations =  new ArrayList<>();
+    private List<String> participantRoles =  new ArrayList<>();
+    private List<Integer> requiredParticipants =  new ArrayList<>();
+    private String submissionDeadline = "";
 
     // --------- Manage hangout name ---------
     public String getHangoutName() {
@@ -61,6 +62,10 @@ public class HangoutPlanProposalBean {
         return true;
     }
     public void setDates(List<String> dates) throws InvalidFieldFormatException, RequiredProposalFieldException {
+       //REVIEW  per un discorso logico ci dovrebbe andare comunque ovunque sto if
+        if(dates.isEmpty()){
+            throw new RequiredProposalFieldException(PROPOSAL_FIELDS.DATE);
+        }
         for(String date: dates){
             if(date == null || date.isBlank()){
                 throw new RequiredProposalFieldException(PROPOSAL_FIELDS.DATE);

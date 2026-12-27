@@ -6,6 +6,7 @@ import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.scene.control.*;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.VBox;
 
 import java.util.Objects;
 
@@ -246,6 +247,88 @@ public class HandlerJavaFxGUIError implements HandlerUIError {
                 if (newValue != null) {
                     pane.setStyle(oldStyle);
                     pane.getProperties().remove(errorKey);
+
+                    // Unregister the listener after restoring the style.
+                    group.selectedToggleProperty().removeListener(this);
+                }
+            }
+        };
+
+        group.selectedToggleProperty().addListener(listener);
+    }
+
+    public void highlightMissingFormElement(VBox vbox) {
+        String errorKey = "errorHighlighted";
+
+        // Avoid highlighting the same pane multiple times.
+        if (Boolean.TRUE.equals(vbox.getProperties().get(errorKey))) {
+            return;
+        }
+
+        // Mark the pane field as highlighted.
+        vbox.getProperties().put(errorKey, true);
+
+        // Save the original style and highlight the pane.
+        String oldStyle = vbox.getStyle();
+        vbox.setStyle(oldStyle + "; -fx-border-color: red;");
+
+        /*
+         * The AnchorPane visually contains the RadioButtons, while the
+         * ToggleGroup logically groups them and ensures that at most
+         * one RadioButton can be selected at a time.
+         *
+         * Since we already know which AnchorPane has been highlighted,
+         * we need to retrieve its associated ToggleGroup to observe
+         * changes in the selected RadioButton.
+         *
+         * When the user selects a RadioButton, the observer is notified
+         * and restores the original style of the AnchorPane.
+         */
+
+        /*
+         * 1. getChildren(): retrieves the list of direct children of the AnchorPane.
+         *
+         * 2. stream(): creates a stream to process the elements of the list.
+         *
+         * 3. filter(): keeps only objects that are instances of RadioButton.
+         *
+         * 4. map(): casts each remaining object from Node to RadioButton.
+         *
+         * 5. map(): retrieves the ToggleGroup associated with each RadioButton.
+         *
+         * 6. filter(): removes null references, since some RadioButtons
+         *    may not belong to a ToggleGroup.
+         *
+         * 7. findFirst(): retrieves the first available ToggleGroup and
+         *    returns it as an Optional, since a result may not exist.
+         *
+         * 8. orElseThrow(): extracts the ToggleGroup from the Optional or
+         *    throws a NoSuchElementException if no ToggleGroup is found.
+         *
+         * The retrieved ToggleGroup is then observed to detect when a
+         * RadioButton is selected and restore the original AnchorPane style.
+         */
+        ToggleGroup group = vbox.getChildren().stream()
+                .filter(RadioButton.class::isInstance)
+                .map(RadioButton.class::cast)
+                .map(RadioButton::getToggleGroup)
+                .filter(Objects::nonNull)
+                .findFirst()
+                .orElseThrow();
+
+        // Observe changes to the selected RadioButton.
+        ChangeListener<Toggle> listener = new ChangeListener<>() {
+
+            @Override
+            public void changed(
+                    ObservableValue<? extends Toggle> observable,
+                    Toggle oldValue,
+                    Toggle newValue) {
+
+                // Restore the original style when a RadioButton is selected.
+                if (newValue != null) {
+                    vbox.setStyle(oldStyle);
+                    vbox.getProperties().remove(errorKey);
 
                     // Unregister the listener after restoring the style.
                     group.selectedToggleProperty().removeListener(this);

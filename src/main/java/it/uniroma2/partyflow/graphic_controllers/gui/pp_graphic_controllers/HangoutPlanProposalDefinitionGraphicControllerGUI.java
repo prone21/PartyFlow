@@ -335,6 +335,8 @@ public class HangoutPlanProposalDefinitionGraphicControllerGUI {
     // ------------------------------ 'send' the proposal -------------------------------
     @FXML
     private void planHangout() {
+        boolean goHomePage = true;
+
         try{
             /*
             We have to fill the HangoutPlanProposalBean object. Dates, Times, Locations and Roles
@@ -342,6 +344,18 @@ public class HangoutPlanProposalDefinitionGraphicControllerGUI {
             the evenutal violation when the pop-up is open.
             So the only one information that we have to manage in 'propose' is the submissionedeadline.
          */
+
+            if(this.hangoutPlanProposalBean.getDates().isEmpty()){
+                throw new RequiredProposalFieldException(PROPOSAL_FIELDS.DATE);
+            } else if (this.hangoutPlanProposalBean.getTimes().isEmpty()) {
+                throw new RequiredProposalFieldException(PROPOSAL_FIELDS.TIME);
+            } else if (this.hangoutPlanProposalBean.getLocations().isEmpty()) {
+                throw new RequiredProposalFieldException(PROPOSAL_FIELDS.LOCATION);
+            } else if (this.hangoutPlanProposalBean.getParticipantRoles().isEmpty() ||
+                            this.requiredParticipants.isEmpty()) {
+                throw new RequiredProposalFieldException(PROPOSAL_FIELDS.ROLE);
+            }
+
             this.hangoutPlanProposalBean.setSubmissionDeadline(
                     submissionDeadlineTextField.getText().trim()
             );
@@ -355,31 +369,47 @@ public class HangoutPlanProposalDefinitionGraphicControllerGUI {
             HandlerCLIError handlerCLIError = HandlerCLIError.getInstance();
             handlerCLIError.errorMessage(e.getMessage());
         }
-        catch (RequiredProposalFieldException _){
+        catch (RequiredProposalFieldException e){
             HandlerJavaFxGUIError handlerJavaError =
                     HandlerJavaFxGUIError.getInstance();
 
-            handlerJavaError.highlightMissingFormElement(this.submissionDeadlineTextField);
+            switch (e.getField()){
+                case DATE -> handlerJavaError.highlightMissingFormElement(this.datesVBox);
+                case TIME -> handlerJavaError.highlightMissingFormElement(this.timesVBox);
+                case LOCATION -> handlerJavaError.highlightMissingFormElement(this.locationsVBox);
+                case ROLE -> handlerJavaError.highlightMissingFormElement(this.rolesVBox);
+                case SUBMISSION_DEADLINE -> handlerJavaError.highlightMissingFormElement(this.submissionDeadlineTextField);
+            }
+
+
+            // you have to stay in the proposal definition page
+            goHomePage = false;
         }
         catch (InvalidFieldFormatException e) {
             HandlerJavaFxGUIError handlerJavaError =
                     HandlerJavaFxGUIError.getInstance();
 
             handlerJavaError.errorMessage(e.getMessage());
+
+            // you have to stay in the proposal definition page
+            goHomePage = false;
         }
         finally {
-            // REVIEW probabilmente va bene. in ogni caso devi metterla nel finally mi sa
-            GUINavigatorSingleton guiNavigatorSingleton;
-            try {
-                guiNavigatorSingleton = GUINavigatorSingleton.getInstance();
-                guiNavigatorSingleton.goToView("/it/uniroma2/partyflow/view/Party_Planner/partyPlannerHomePage.fxml");
-            }
-            catch (InternalException e) {
-                HandlerSystemError handlerSystemError = HandlerSystemError.getInstance();
-                handlerSystemError.logError("Failed to navigate to the home page: " + e.getMessage(), e);
+            if (goHomePage) {
+                // REVIEW probabilmente va bene. in ogni caso devi metterla nel finally mi sa
+                GUINavigatorSingleton guiNavigatorSingleton;
+                try {
+                    guiNavigatorSingleton = GUINavigatorSingleton.getInstance();
+                    guiNavigatorSingleton.goToView("/it/uniroma2/partyflow/view/Party_Planner/partyPlannerHomePage.fxml");
+                }
+                catch (InternalException e) {
+                    HandlerSystemError handlerSystemError = HandlerSystemError.getInstance();
+                    handlerSystemError.logError("Failed to navigate to the home page: " + e.getMessage(), e);
 
-                handlerSystemError.handleFatalError(e);
+                    handlerSystemError.handleFatalError(e);
+                }
             }
+
         }
 
 

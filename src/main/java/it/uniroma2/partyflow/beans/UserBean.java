@@ -141,7 +141,8 @@ public class UserBean {
             this.dateOfBirth = dateOfBirth;
         }
         else{
-            throw new InvalidFieldFormatException("Invalid date format. Please use " + CommonDefinitions.DATA_FORMAT_EXTERNAL + ".");
+            throw new InvalidFieldFormatException("Invalid date. Please enter an existing date in " +
+                    CommonDefinitions.DATA_FORMAT_EXTERNAL + " format.");
         }
     }
 

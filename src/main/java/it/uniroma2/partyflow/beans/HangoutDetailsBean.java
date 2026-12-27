@@ -54,7 +54,13 @@ public class HangoutDetailsBean {
         return this.hangoutDescription;
     }
     public String getPartyPlannerEmail() {return this.partyPlannerEmail;}
-    public HangoutState getState() {return this.hangoutState;}
+    public String getState() {
+        return switch (this.hangoutState) {
+            case CREATED, PLANNED -> this.hangoutState.toString();
+            case IN_PLANNING -> "Planning in progress";
+            case WAITING_FOR_TIE_RESOLUTION -> "Tie resolution required";
+        };
+    }
     public Set<String> getParticipants() {return this.participants;}
     // ---------------------------------
 
