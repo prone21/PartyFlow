@@ -4,6 +4,8 @@ import it.uniroma2.partyflow.exceptions.systemexception.ApplicationTerminationEx
 import javafx.application.Platform;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
+import javafx.collections.ListChangeListener;
+import javafx.scene.Node;
 import javafx.scene.control.*;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
@@ -114,7 +116,14 @@ public class HandlerJavaFxGUIError implements HandlerUIError {
         String oldStyle = field.getStyle();
 
         // Highlight the text field with a red border.
-        field.setStyle(oldStyle + "; -fx-border-color: red;");
+        if (field.getBorder() != null && !field.getBorder().getStrokes().isEmpty()) {
+            field.setStyle(oldStyle + "; -fx-border-color: red;");
+        } else {
+            field.setStyle(oldStyle +
+                    "; -fx-text-box-border: red;" +
+                    " -fx-focus-color: red;" +
+                    " -fx-faint-focus-color: transparent;");
+        }
 
         /*
          * Creates an instance of an anonymous class, which is a class
@@ -258,85 +267,36 @@ public class HandlerJavaFxGUIError implements HandlerUIError {
     }
 
     public void highlightMissingFormElement(VBox vbox) {
-        String errorKey = "errorHighlighted";
+        // Find the ScrollPane that contains the VBox.
+        Node parent = vbox.getParent();
+        while (parent != null && !(parent instanceof ScrollPane)) {
+            parent = parent.getParent();
+        }
 
-        // Avoid highlighting the same pane multiple times.
-        if (Boolean.TRUE.equals(vbox.getProperties().get(errorKey))) {
+        if (!(parent instanceof ScrollPane pane)) {
+            throw new IllegalArgumentException("The VBox must be inside a ScrollPane.");
+        }
+
+        String errorKey = "errorHighlighted";
+        if (Boolean.TRUE.equals(pane.getProperties().get(errorKey))) {
             return;
         }
 
-        // Mark the pane field as highlighted.
-        vbox.getProperties().put(errorKey, true);
+        String oldStyle = pane.getStyle();
+        pane.getProperties().put(errorKey, true);
+        pane.setStyle(oldStyle + "; -fx-border-color: red;");
 
-        // Save the original style and highlight the pane.
-        String oldStyle = vbox.getStyle();
-        vbox.setStyle(oldStyle + "; -fx-border-color: red;");
-
-        /*
-         * The AnchorPane visually contains the RadioButtons, while the
-         * ToggleGroup logically groups them and ensures that at most
-         * one RadioButton can be selected at a time.
-         *
-         * Since we already know which AnchorPane has been highlighted,
-         * we need to retrieve its associated ToggleGroup to observe
-         * changes in the selected RadioButton.
-         *
-         * When the user selects a RadioButton, the observer is notified
-         * and restores the original style of the AnchorPane.
-         */
-
-        /*
-         * 1. getChildren(): retrieves the list of direct children of the AnchorPane.
-         *
-         * 2. stream(): creates a stream to process the elements of the list.
-         *
-         * 3. filter(): keeps only objects that are instances of RadioButton.
-         *
-         * 4. map(): casts each remaining object from Node to RadioButton.
-         *
-         * 5. map(): retrieves the ToggleGroup associated with each RadioButton.
-         *
-         * 6. filter(): removes null references, since some RadioButtons
-         *    may not belong to a ToggleGroup.
-         *
-         * 7. findFirst(): retrieves the first available ToggleGroup and
-         *    returns it as an Optional, since a result may not exist.
-         *
-         * 8. orElseThrow(): extracts the ToggleGroup from the Optional or
-         *    throws a NoSuchElementException if no ToggleGroup is found.
-         *
-         * The retrieved ToggleGroup is then observed to detect when a
-         * RadioButton is selected and restore the original AnchorPane style.
-         */
-        ToggleGroup group = vbox.getChildren().stream()
-                .filter(RadioButton.class::isInstance)
-                .map(RadioButton.class::cast)
-                .map(RadioButton::getToggleGroup)
-                .filter(Objects::nonNull)
-                .findFirst()
-                .orElseThrow();
-
-        // Observe changes to the selected RadioButton.
-        ChangeListener<Toggle> listener = new ChangeListener<>() {
-
+        // Restore the outer border when a valid option is added.
+        vbox.getChildren().addListener(new ListChangeListener<Node>() {
             @Override
-            public void changed(
-                    ObservableValue<? extends Toggle> observable,
-                    Toggle oldValue,
-                    Toggle newValue) {
-
-                // Restore the original style when a RadioButton is selected.
-                if (newValue != null) {
-                    vbox.setStyle(oldStyle);
-                    vbox.getProperties().remove(errorKey);
-
-                    // Unregister the listener after restoring the style.
-                    group.selectedToggleProperty().removeListener(this);
+            public void onChanged(Change<? extends Node> change) {
+                if (vbox.getChildren().stream().anyMatch(Label.class::isInstance)) {
+                    pane.setStyle(oldStyle);
+                    pane.getProperties().remove(errorKey);
+                    vbox.getChildren().removeListener(this);
                 }
             }
-        };
-
-        group.selectedToggleProperty().addListener(listener);
+        });
     }
 
 

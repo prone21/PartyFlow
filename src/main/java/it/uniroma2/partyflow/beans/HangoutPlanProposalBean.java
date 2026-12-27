@@ -62,8 +62,7 @@ public class HangoutPlanProposalBean {
         return true;
     }
     public void setDates(List<String> dates) throws InvalidFieldFormatException, RequiredProposalFieldException {
-       //REVIEW  per un discorso logico ci dovrebbe andare comunque ovunque sto if
-        if(dates.isEmpty()){
+        if(dates == null || dates.isEmpty()){
             throw new RequiredProposalFieldException(PROPOSAL_FIELDS.DATE);
         }
         for(String date: dates){
@@ -71,7 +70,8 @@ public class HangoutPlanProposalBean {
                 throw new RequiredProposalFieldException(PROPOSAL_FIELDS.DATE);
             }
             else if(!this.isValidDate(date)){
-                throw new InvalidFieldFormatException("Invalid date format. Please use" + CommonDefinitions.DATA_FORMAT_EXTERNAL + ".");
+                throw new InvalidFieldFormatException("Invalid date. Please enter an existing date in " +
+                        CommonDefinitions.DATA_FORMAT_EXTERNAL + " format.");
             }
         }
 
@@ -111,6 +111,9 @@ public class HangoutPlanProposalBean {
 
 
     public void setTimes(List<String> times) throws InvalidFieldFormatException, RequiredProposalFieldException {
+        if(times == null || times.isEmpty()){
+            throw new RequiredProposalFieldException(PROPOSAL_FIELDS.TIME);
+        }
         for(String time: times){
             if(time == null || time.isBlank()){
                 throw new RequiredProposalFieldException(PROPOSAL_FIELDS.TIME);
@@ -145,6 +148,9 @@ public class HangoutPlanProposalBean {
     }
 
     public void setLocations(List<String> locations) throws InvalidFieldFormatException, RequiredProposalFieldException {
+        if(locations == null || locations.isEmpty()){
+            throw new RequiredProposalFieldException(PROPOSAL_FIELDS.LOCATION);
+        }
         for(String location: locations){
             if (location == null || location.isBlank()) {
                 throw new RequiredProposalFieldException(PROPOSAL_FIELDS.LOCATION);
@@ -182,6 +188,12 @@ public class HangoutPlanProposalBean {
             throw new InvalidFieldFormatException(
                     "Participant roles and required participants must have the same size."
             );
+        }
+
+        for (String role : participantRoles) {
+            if (role == null || role.isBlank()) {
+                throw new RequiredProposalFieldException(PROPOSAL_FIELDS.ROLE);
+            }
         }
 
         this.participantRoles = participantRoles;
@@ -234,5 +246,22 @@ public class HangoutPlanProposalBean {
         this.submissionDeadline = submissionDeadline;
     }
     // -------------------------------------------------------------------
+
+    public void validateRequiredLists() throws RequiredProposalFieldException {
+        if(this.getDates().isEmpty()){
+            throw new RequiredProposalFieldException(PROPOSAL_FIELDS.DATE);
+        }
+        else if (this.getTimes().isEmpty()) {
+            throw new RequiredProposalFieldException(PROPOSAL_FIELDS.TIME);
+        }
+        else if (this.getLocations().isEmpty()) {
+            throw new RequiredProposalFieldException(PROPOSAL_FIELDS.LOCATION);
+        }
+        else if (this.getParticipantRoles().isEmpty() ||
+                this.getRequiredParticipants().isEmpty()) {
+            throw new RequiredProposalFieldException(PROPOSAL_FIELDS.ROLE);
+        }
+    }
+
 
 }

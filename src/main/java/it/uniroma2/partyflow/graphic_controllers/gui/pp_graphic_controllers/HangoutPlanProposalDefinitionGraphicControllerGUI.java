@@ -345,20 +345,14 @@ public class HangoutPlanProposalDefinitionGraphicControllerGUI {
             So the only one information that we have to manage in 'propose' is the submissionedeadline.
          */
 
-            if(this.hangoutPlanProposalBean.getDates().isEmpty()){
-                throw new RequiredProposalFieldException(PROPOSAL_FIELDS.DATE);
-            } else if (this.hangoutPlanProposalBean.getTimes().isEmpty()) {
-                throw new RequiredProposalFieldException(PROPOSAL_FIELDS.TIME);
-            } else if (this.hangoutPlanProposalBean.getLocations().isEmpty()) {
-                throw new RequiredProposalFieldException(PROPOSAL_FIELDS.LOCATION);
-            } else if (this.hangoutPlanProposalBean.getParticipantRoles().isEmpty() ||
-                            this.requiredParticipants.isEmpty()) {
-                throw new RequiredProposalFieldException(PROPOSAL_FIELDS.ROLE);
-            }
+
+            this.hangoutPlanProposalBean.validateRequiredLists();
+
 
             this.hangoutPlanProposalBean.setSubmissionDeadline(
                     submissionDeadlineTextField.getText().trim()
             );
+
 
             // propose the plan for the hangout
             PartyPlannerHangoutPlanning planHangoutController = new PlanHangoutController();
@@ -366,6 +360,7 @@ public class HangoutPlanProposalDefinitionGraphicControllerGUI {
         }
         catch (ApplicationException e){
             //REVIEW PROBLEMI NON è GUI
+            //REVIEW non so nemmeno se mette false go homepage
             HandlerCLIError handlerCLIError = HandlerCLIError.getInstance();
             handlerCLIError.errorMessage(e.getMessage());
         }
