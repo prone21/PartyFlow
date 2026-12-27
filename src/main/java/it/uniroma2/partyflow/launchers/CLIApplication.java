@@ -31,7 +31,10 @@ public class CLIApplication implements UIApplication {
      */
     private static CLIApplication instance = null;
 
-    private CLIApplication(){}
+    private CLIApplication(){
+        HandlerSystemError handlerSystemError = HandlerSystemError.getInstance();
+        handlerSystemError.logInfo("Using CLI user interface as specified in configUI.ini");
+    }
 
     public static CLIApplication getInstance(){
         if(instance == null){

@@ -10,7 +10,7 @@ import it.uniroma2.partyflow.models.LoginCredential;
 import it.uniroma2.partyflow.models.Participant;
 import it.uniroma2.partyflow.models.User;
 import it.uniroma2.partyflow.utilities.PasswordProtector;
-import it.uniroma2.partyflow.utilities.daohelpers.QueryMySQLManager;
+import it.uniroma2.partyflow.utilities.daohelpers.MySQLDaoHelper;
 
 import java.sql.*;
 
@@ -133,7 +133,7 @@ public class UserDaoMySQL implements UserDaoInterface {
             HandlerSystemError handlerSystemError = HandlerSystemError.getInstance();
             handlerSystemError.logError(e);
 
-            QueryMySQLManager.insertErrorManaging(e);
+            MySQLDaoHelper.insertErrorManaging(e);
         }
 
         finally {
@@ -165,8 +165,8 @@ public class UserDaoMySQL implements UserDaoInterface {
                 ConnectionFactory.closeConnection();
             }
 
-            QueryMySQLManager.closeStatement(stmt);
-            QueryMySQLManager.closeStatement(accountTypeStmt);
+            MySQLDaoHelper.closeStatement(stmt);
+            MySQLDaoHelper.closeStatement(accountTypeStmt);
         }
     }
 
@@ -231,7 +231,7 @@ public class UserDaoMySQL implements UserDaoInterface {
         }
 
         catch (SQLException e){
-            throw QueryMySQLManager.selectErrorManaging(e);
+            throw MySQLDaoHelper.selectErrorManaging(e);
         }
 
         catch (PersistenceServiceUnavailableException | EntityNotFound | InvalidPersistenceTypeException e){
@@ -243,8 +243,8 @@ public class UserDaoMySQL implements UserDaoInterface {
         }
 
         finally{
-            QueryMySQLManager.closeStatement(stmt);
-            QueryMySQLManager.closeResultSet(rs);
+            MySQLDaoHelper.closeStatement(stmt);
+            MySQLDaoHelper.closeResultSet(rs);
         }
     }
 
@@ -316,12 +316,12 @@ public class UserDaoMySQL implements UserDaoInterface {
         }
 
         catch (SQLException e){
-            throw QueryMySQLManager.selectErrorManaging(e);
+            throw MySQLDaoHelper.selectErrorManaging(e);
         }
 
         finally{
-            QueryMySQLManager.closeStatement(stmt);
-            QueryMySQLManager.closeResultSet(rs);
+            MySQLDaoHelper.closeStatement(stmt);
+            MySQLDaoHelper.closeResultSet(rs);
         }
 
     }

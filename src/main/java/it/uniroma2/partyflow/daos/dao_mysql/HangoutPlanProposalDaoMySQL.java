@@ -6,7 +6,7 @@ import it.uniroma2.partyflow.errorhandlers.HandlerSystemError;
 import it.uniroma2.partyflow.exceptions.daoexception.*;
 import it.uniroma2.partyflow.models.HangoutPlanProposal;
 import it.uniroma2.partyflow.models.Task;
-import it.uniroma2.partyflow.utilities.daohelpers.QueryMySQLManager;
+import it.uniroma2.partyflow.utilities.daohelpers.MySQLDaoHelper;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -123,7 +123,7 @@ public class HangoutPlanProposalDaoMySQL implements HangoutPlanProposalDaoInterf
             handlerSystemError.logError(e);
 
 
-            QueryMySQLManager.insertErrorManaging(e);
+            MySQLDaoHelper.insertErrorManaging(e);
         }
         finally{
 
@@ -155,7 +155,7 @@ public class HangoutPlanProposalDaoMySQL implements HangoutPlanProposalDaoInterf
                 ConnectionFactory.closeConnection();
             }
 
-            QueryMySQLManager.closeStatement(preparedStatement);
+            MySQLDaoHelper.closeStatement(preparedStatement);
         }
 
 
@@ -203,8 +203,8 @@ public class HangoutPlanProposalDaoMySQL implements HangoutPlanProposalDaoInterf
 
         }
         finally{
-            QueryMySQLManager.closeStatement(preparedStatementFK);
-            QueryMySQLManager.closeStatement(preparedStatementDates);
+            MySQLDaoHelper.closeStatement(preparedStatementFK);
+            MySQLDaoHelper.closeStatement(preparedStatementDates);
         }
 
 
@@ -241,8 +241,8 @@ public class HangoutPlanProposalDaoMySQL implements HangoutPlanProposalDaoInterf
 
         }
         finally{
-            QueryMySQLManager.closeStatement(preparedStatementFK);
-            QueryMySQLManager.closeStatement(preparedStatementTimes);
+            MySQLDaoHelper.closeStatement(preparedStatementFK);
+            MySQLDaoHelper.closeStatement(preparedStatementTimes);
         }
 
     }
@@ -285,8 +285,8 @@ public class HangoutPlanProposalDaoMySQL implements HangoutPlanProposalDaoInterf
 
         }
         finally{
-            QueryMySQLManager.closeStatement(preparedStatementFK);
-            QueryMySQLManager.closeStatement(preparedStatementLocations);
+            MySQLDaoHelper.closeStatement(preparedStatementFK);
+            MySQLDaoHelper.closeStatement(preparedStatementLocations);
         }
 
 
@@ -328,8 +328,8 @@ public class HangoutPlanProposalDaoMySQL implements HangoutPlanProposalDaoInterf
 
        }
        finally{
-           QueryMySQLManager.closeStatement(preparedStatementFK);
-           QueryMySQLManager.closeStatement(preparedStatementRoles);
+           MySQLDaoHelper.closeStatement(preparedStatementFK);
+           MySQLDaoHelper.closeStatement(preparedStatementRoles);
        }
 
     }

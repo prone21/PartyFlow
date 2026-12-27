@@ -179,7 +179,7 @@ public class PlanHangoutController implements ParticipantHangoutPlanning, PartyP
             hangoutPlanProposal.setHangoutName(userSession.getCurrentHangoutPlanning());
             hangoutPlanProposal.defineSubmissionDeadline(LocalDateTime.parse(
                     hangoutPlanProposalBean.getSubmissionDeadline(),
-                    CommonDefinitions.TIME_FORMATTER
+                    CommonDefinitions.DATE_TIME_FORMATTER
             ));
 
 

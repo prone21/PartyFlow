@@ -16,10 +16,12 @@ import javafx.stage.Stage;
 
 public class GUIApplication extends Application implements UIApplication {
 
+
     @Override
     public void launch(){
         Application.launch(GUIApplication.class);
     }
+
 
 
     /**
@@ -80,6 +82,11 @@ public class GUIApplication extends Application implements UIApplication {
         }
 
         handlerSystemError.logInfo("GUI application shutdown complete");
+    }
+
+    public GUIApplication(){
+        HandlerSystemError handlerSystemError = HandlerSystemError.getInstance();
+        handlerSystemError.logInfo("Using GUI user interface as specified in configUI.ini");
     }
 
 

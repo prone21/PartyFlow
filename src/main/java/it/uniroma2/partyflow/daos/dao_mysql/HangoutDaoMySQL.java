@@ -10,16 +10,14 @@ import it.uniroma2.partyflow.exceptions.daoexception.*;
 import it.uniroma2.partyflow.exceptions.systemexception.DomainConstraintViolationException;
 import it.uniroma2.partyflow.models.Hangout;
 import it.uniroma2.partyflow.models.Participant;
-import it.uniroma2.partyflow.utilities.CommonDefinitions;
 import it.uniroma2.partyflow.utilities.HangoutsCache;
-import it.uniroma2.partyflow.utilities.daohelpers.QueryMySQLManager;
+import it.uniroma2.partyflow.utilities.daohelpers.MySQLDaoHelper;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 import java.util.*;
 
 //NOTE manca javadoc
@@ -106,11 +104,11 @@ public class HangoutDaoMySQL implements HangoutDaoInterface {
             throw e;
         }
         catch (SQLException e){
-            throw QueryMySQLManager.selectErrorManaging(e);
+            throw MySQLDaoHelper.selectErrorManaging(e);
         }
         finally{
-            QueryMySQLManager.closeStatement(stmt);
-            QueryMySQLManager.closeResultSet(rs);
+            MySQLDaoHelper.closeStatement(stmt);
+            MySQLDaoHelper.closeResultSet(rs);
         }
 
     }
@@ -236,11 +234,11 @@ public class HangoutDaoMySQL implements HangoutDaoInterface {
             throw e;
         }
         catch (SQLException e){
-            throw QueryMySQLManager.selectErrorManaging(e);
+            throw MySQLDaoHelper.selectErrorManaging(e);
         }
         finally{
-            QueryMySQLManager.closeStatement(stmt);
-            QueryMySQLManager.closeResultSet(rs);
+            MySQLDaoHelper.closeStatement(stmt);
+            MySQLDaoHelper.closeResultSet(rs);
         }
 
     }
@@ -310,9 +308,8 @@ public class HangoutDaoMySQL implements HangoutDaoInterface {
             rs1 = stmt1.executeQuery();
             Set<Participant> participants = new HashSet<>();
             LocalDate date;
-            DateTimeFormatter formatter = CommonDefinitions.DATE_FORMATTER;
             while(rs1.next()){
-                date = LocalDate.parse(rs1.getString("u.dateOfBirth"), formatter);
+                date = rs1.getDate("dateOfBirth").toLocalDate();
 
                 participants.add(
                         new Participant(
@@ -340,13 +337,13 @@ public class HangoutDaoMySQL implements HangoutDaoInterface {
             throw e;
         }
         catch (SQLException e){
-            throw QueryMySQLManager.selectErrorManaging(e);
+            throw MySQLDaoHelper.selectErrorManaging(e);
         }
         finally{
-            QueryMySQLManager.closeStatement(stmt);
-            QueryMySQLManager.closeResultSet(rs);
-            QueryMySQLManager.closeStatement(stmt1);
-            QueryMySQLManager.closeResultSet(rs1);
+            MySQLDaoHelper.closeStatement(stmt);
+            MySQLDaoHelper.closeResultSet(rs);
+            MySQLDaoHelper.closeStatement(stmt1);
+            MySQLDaoHelper.closeResultSet(rs1);
         }
 
     }

@@ -10,9 +10,9 @@ import java.sql.*;
  * shared by multiple dao_mysql.
  */
 
-public class QueryMySQLManager {
+public class MySQLDaoHelper {
 
-    private QueryMySQLManager() {}
+    private MySQLDaoHelper() {}
 
     public static void insertErrorManaging(SQLException e) throws DuplicateEntityException, PersistenceConstraintViolationException, PersistenceGenericException {
         switch (e.getErrorCode()) {
