@@ -12,6 +12,7 @@ import it.uniroma2.partyflow.exceptions.daoexception.*;
 import it.uniroma2.partyflow.exceptions.systemexception.DomainConstraintViolationException;
 import it.uniroma2.partyflow.exceptions.systemexception.InternalException;
 import it.uniroma2.partyflow.exceptions.uiexception.ApplicationException;
+import it.uniroma2.partyflow.exceptions.uiexception.InvalidFieldFormatException;
 import it.uniroma2.partyflow.graphic_controllers.gui.pp_graphic_controllers.MyHangoutsGraphicControllerGUI;
 import it.uniroma2.partyflow.models.*;
 import it.uniroma2.partyflow.utilities.CommonDefinitions;
@@ -20,6 +21,7 @@ import it.uniroma2.partyflow.utilities.UserSession;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.time.format.DateTimeParseException;
 import java.util.*;
 
 /* REVIEW ricordati che qua chiami direttamente il controller gui, non deve essere così, perchè
@@ -169,7 +171,7 @@ public class PlanHangoutController implements ParticipantHangoutPlanning, PartyP
     }
 
     @Override
-    public void proposeHangoutPlan(HangoutPlanProposalBean hangoutPlanProposalBean) throws ApplicationException {
+    public void proposeHangoutPlan(HangoutPlanProposalBean hangoutPlanProposalBean) throws ApplicationException, InvalidFieldFormatException {
         try{
             UserSession userSession = UserSession.getInstance();
 
@@ -182,9 +184,13 @@ public class PlanHangoutController implements ParticipantHangoutPlanning, PartyP
                     CommonDefinitions.DATE_TIME_FORMATTER
             ));
 
-
-            for(String date: hangoutPlanProposalBean.getDates()){
-                hangoutPlanProposal.addDate(LocalDate.parse(date, CommonDefinitions.DATE_FORMATTER));
+            try{
+                for(String date: hangoutPlanProposalBean.getDates()){
+                    hangoutPlanProposal.addDate(LocalDate.parse(date, CommonDefinitions.DATE_FORMATTER));
+                }
+            }
+            catch(DateTimeParseException _){
+                throw new InvalidFieldFormatException("The date doesn't exist");
             }
 
             for(String time: hangoutPlanProposalBean.getTimes()){

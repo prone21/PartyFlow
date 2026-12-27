@@ -176,6 +176,8 @@ public class HangoutPlanProposalBean {
         return this.requiredParticipants;
     }
 
+
+    //REVIEW OCCHIO
     public void setRoles(List<String> participantRoles,
                          List<Integer> requiredParticipants) throws InvalidFieldFormatException, RequiredProposalFieldException {
         if(participantRoles == null || participantRoles.isEmpty() ||
@@ -206,6 +208,7 @@ public class HangoutPlanProposalBean {
 
 
     // ------------------- Manage submission deadline --------------------
+//REVIEW OCCHIO
     public String getSubmissionDeadline() {
         return this.submissionDeadline;
     }

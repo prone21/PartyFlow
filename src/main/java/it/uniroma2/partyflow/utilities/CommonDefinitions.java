@@ -30,16 +30,16 @@ public final class CommonDefinitions {
 
     // --------------------- formatters ---------------------
     public static final DateTimeFormatter DATE_FORMATTER =
-            DateTimeFormatter.ofPattern(DATA_FORMAT_INTERNAL)
-                    .withResolverStyle(ResolverStyle.STRICT);
+            DateTimeFormatter.ofPattern(DATA_FORMAT_INTERNAL);
+                    //.withResolverStyle(ResolverStyle.STRICT);
 
     public static final DateTimeFormatter TIME_FORMATTER =
-            DateTimeFormatter.ofPattern(TIME_FORMAT_INTERNAL)
-                    .withResolverStyle(ResolverStyle.STRICT);
+            DateTimeFormatter.ofPattern(TIME_FORMAT_INTERNAL);
+                    //.withResolverStyle(ResolverStyle.STRICT);
 
     public static final DateTimeFormatter DATE_TIME_FORMATTER =
-            DateTimeFormatter.ofPattern(DATE_TIME_FORMAT_INTERNAL)
-                    .withResolverStyle(ResolverStyle.STRICT);
+            DateTimeFormatter.ofPattern(DATE_TIME_FORMAT_INTERNAL);
+                    //.withResolverStyle(ResolverStyle.STRICT);
     // ------------------------------------------------------
 
 

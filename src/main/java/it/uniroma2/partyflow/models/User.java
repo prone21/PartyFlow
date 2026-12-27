@@ -4,6 +4,7 @@ import it.uniroma2.partyflow.enums.AccountType;
 import it.uniroma2.partyflow.enums.Gender;
 import java.time.LocalDate;
 import java.util.Objects;
+import java.time.ZoneId;
 
 /**
  * Domain model representing a user of the PartyFlow application.
@@ -87,7 +88,13 @@ public class User {
         this.pwd = pwd;
     }
 
+    //un LocalDate rappresenta già una data che esiste nel calendario,
+    // ma potrebbe non essere valida come data di nascita
     public void setDateOfBirth (LocalDate date){
+        if (date != null && date.isAfter(LocalDate.now(ZoneId.systemDefault()))) {
+            throw new IllegalArgumentException("Date of birth cannot be in the future");
+        }
+
         this.dateOfBirth = date;
     }
 
