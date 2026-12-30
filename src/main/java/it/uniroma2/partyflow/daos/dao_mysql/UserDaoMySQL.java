@@ -6,6 +6,7 @@ import it.uniroma2.partyflow.enums.AccountType;
 import it.uniroma2.partyflow.enums.Gender;
 import it.uniroma2.partyflow.errorhandlers.HandlerSystemError;
 import it.uniroma2.partyflow.exceptions.daoexception.*;
+import it.uniroma2.partyflow.exceptions.systemexception.DomainConstraintViolationException;
 import it.uniroma2.partyflow.models.LoginCredential;
 import it.uniroma2.partyflow.models.Participant;
 import it.uniroma2.partyflow.models.User;
@@ -265,7 +266,7 @@ public class UserDaoMySQL implements UserDaoInterface {
     @Override
     public User retriveUserByEmail(String email) throws EntityNotFound,
             PersistenceServiceUnavailableException,
-            InvalidPersistenceTypeException, PersistenceGenericException {
+            InvalidPersistenceTypeException, PersistenceGenericException, DomainConstraintViolationException {
         PreparedStatement stmt = null;
         ResultSet rs = null;
         User user;
@@ -328,7 +329,7 @@ public class UserDaoMySQL implements UserDaoInterface {
 
 
     Participant retriveParticipant(String email) throws PersistenceGenericException, EntityNotFound,
-            PersistenceServiceUnavailableException, InvalidPersistenceTypeException {
+            PersistenceServiceUnavailableException, InvalidPersistenceTypeException, DomainConstraintViolationException {
 
         User participant = this.retriveUserByEmail(email);
         return new Participant(participant.getName(), participant.getSurname(),

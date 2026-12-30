@@ -7,6 +7,7 @@ import it.uniroma2.partyflow.enums.PROPOSAL_FIELDS;
 import it.uniroma2.partyflow.errorhandlers.HandlerSystemError;
 import it.uniroma2.partyflow.errorhandlers.handlerui.HandlerCLIError;
 import it.uniroma2.partyflow.errorhandlers.handlerui.HandlerJavaFxGUIError;
+import it.uniroma2.partyflow.exceptions.systemexception.DomainConstraintViolationException;
 import it.uniroma2.partyflow.exceptions.systemexception.InternalException;
 import it.uniroma2.partyflow.exceptions.uiexception.ApplicationException;
 import it.uniroma2.partyflow.exceptions.uiexception.InvalidFieldFormatException;
@@ -359,10 +360,9 @@ public class HangoutPlanProposalDefinitionGraphicControllerGUI {
             planHangoutController.proposeHangoutPlan(this.hangoutPlanProposalBean) ;
         }
         catch (ApplicationException e){
-            //REVIEW PROBLEMI NON è GUI
-            //REVIEW non so nemmeno se mette false go homepage
-            HandlerCLIError handlerCLIError = HandlerCLIError.getInstance();
-            handlerCLIError.errorMessage(e.getMessage());
+            // spiega perchp nn è false goHomePage
+            HandlerJavaFxGUIError handlerJavaFxGUIError = HandlerJavaFxGUIError.getInstance();
+            handlerJavaFxGUIError.errorMessage(e.getMessage());
         }
         catch (RequiredProposalFieldException e){
             HandlerJavaFxGUIError handlerJavaError =
@@ -380,7 +380,7 @@ public class HangoutPlanProposalDefinitionGraphicControllerGUI {
             // you have to stay in the proposal definition page
             goHomePage = false;
         }
-        catch (InvalidFieldFormatException e) {
+        catch (InvalidFieldFormatException | DomainConstraintViolationException e) {
             HandlerJavaFxGUIError handlerJavaError =
                     HandlerJavaFxGUIError.getInstance();
 

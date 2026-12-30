@@ -18,11 +18,11 @@ import java.util.*;
 public class PartyPlanner extends User {
 
     public PartyPlanner(String name, String surname, String email, String pwd,
-                        LocalDate date, AccountType accountType, Gender gender) {
+                        LocalDate date, AccountType accountType, Gender gender) throws DomainConstraintViolationException {
         super(name, surname, email, pwd, date, accountType, gender);
     }
 
-    public PartyPlanner(User user) {
+    public PartyPlanner(User user) throws DomainConstraintViolationException {
         super(user.getName(), user.getSurname(), user.getEmail(), user.getPwd(),
                user.getDateOfBirth(), user.getAccountType(), user.getGender());
     }

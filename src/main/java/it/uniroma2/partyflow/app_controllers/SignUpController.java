@@ -5,6 +5,7 @@ import it.uniroma2.partyflow.daos.dao_interfaces.UserDaoInterface;
 import it.uniroma2.partyflow.daos.dao_factories.DaoAbstractFactory;
 import it.uniroma2.partyflow.errorhandlers.HandlerSystemError;
 import it.uniroma2.partyflow.exceptions.daoexception.*;
+import it.uniroma2.partyflow.exceptions.systemexception.DomainConstraintViolationException;
 import it.uniroma2.partyflow.exceptions.uiexception.ApplicationException;
 import it.uniroma2.partyflow.models.User;
 import it.uniroma2.partyflow.utilities.CommonDefinitions;
@@ -13,6 +14,7 @@ import it.uniroma2.partyflow.utilities.UserSession;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 
 
 /**
@@ -47,17 +49,24 @@ public class SignUpController {
      * a persistence constraint is violated, the persistence service
      * is unavailable, or an unexpected persistence error occurs
      */
-    public void createAccount(UserBean signUpBean) throws ApplicationException{
+    public void createAccount(UserBean signUpBean) throws ApplicationException, DomainConstraintViolationException {
+        LocalDate date = null;
 
         try{
             // --------convert the bean to the model---------
 
             // ------------- converts the date --------------
             // defines the pattern
-            DateTimeFormatter formatter = CommonDefinitions.DATE_FORMATTER;
+            try{
+                DateTimeFormatter formatter = CommonDefinitions.DATE_FORMATTER;
+                date = LocalDate.parse(signUpBean.getDateOfBirth(), formatter);
+            }
+            catch (DateTimeParseException _){
+                throw new DomainConstraintViolationException(
+                        "Date of birth doesn't exist");
+            }
 
-            LocalDate date =
-                    LocalDate.parse(signUpBean.getDateOfBirth(), formatter);
+
             // -----------------------------------------------
 
             // ---------- makes the password secure ----------

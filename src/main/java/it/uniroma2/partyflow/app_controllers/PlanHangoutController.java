@@ -171,7 +171,9 @@ public class PlanHangoutController implements ParticipantHangoutPlanning, PartyP
     }
 
     @Override
-    public void proposeHangoutPlan(HangoutPlanProposalBean hangoutPlanProposalBean) throws ApplicationException, InvalidFieldFormatException {
+    public void proposeHangoutPlan(HangoutPlanProposalBean hangoutPlanProposalBean)
+            throws ApplicationException,
+            DomainConstraintViolationException {
         try{
             UserSession userSession = UserSession.getInstance();
 
@@ -179,22 +181,25 @@ public class PlanHangoutController implements ParticipantHangoutPlanning, PartyP
             HangoutPlanProposal hangoutPlanProposal = new HangoutPlanProposal();
 
             hangoutPlanProposal.setHangoutName(userSession.getCurrentHangoutPlanning());
-            hangoutPlanProposal.defineSubmissionDeadline(LocalDateTime.parse(
-                    hangoutPlanProposalBean.getSubmissionDeadline(),
-                    CommonDefinitions.DATE_TIME_FORMATTER
-            ));
+
+
+            try {
+                for (String date : hangoutPlanProposalBean.getDates()) {
+                    hangoutPlanProposal.addDate(
+                            LocalDate.parse(date, CommonDefinitions.DATE_FORMATTER)
+                    );
+                }
+            } catch (DateTimeParseException _) {
+                throw new DomainConstraintViolationException("The date doesn't exist");
+            }
 
             try{
-                for(String date: hangoutPlanProposalBean.getDates()){
-                    hangoutPlanProposal.addDate(LocalDate.parse(date, CommonDefinitions.DATE_FORMATTER));
+                for(String time: hangoutPlanProposalBean.getTimes()){
+                    hangoutPlanProposal.addTime(LocalTime.parse(time, CommonDefinitions.TIME_FORMATTER));
                 }
             }
-            catch(DateTimeParseException _){
-                throw new InvalidFieldFormatException("The date doesn't exist");
-            }
-
-            for(String time: hangoutPlanProposalBean.getTimes()){
-                hangoutPlanProposal.addTime(LocalTime.parse(time, CommonDefinitions.TIME_FORMATTER));
+            catch (DateTimeParseException _) {
+                throw new DomainConstraintViolationException("The time doesn't exist");
             }
 
             for(String location: hangoutPlanProposalBean.getLocations()){
@@ -209,6 +214,23 @@ public class PlanHangoutController implements ParticipantHangoutPlanning, PartyP
                         );
 
             }
+
+
+            //review è importante sia dopo per il controllo delle date con la submission deadline
+            // review alto coupling con ordine
+            // review a meno che levi il controllo là e lo metti in validate
+            try{
+                hangoutPlanProposal.defineSubmissionDeadline(LocalDateTime.parse(
+                        hangoutPlanProposalBean.getSubmissionDeadline(),
+                        CommonDefinitions.DATE_TIME_FORMATTER
+                ));
+            }
+            catch(DateTimeParseException _){
+                throw new DomainConstraintViolationException(
+                        "The submission deadline contains an invalid date or time.");
+            }
+
+
             // ------------------------------------------------------------------------------
 
             // ------- 2) insert into the persistence the new hangout plan proposal ---------
@@ -230,7 +252,7 @@ public class PlanHangoutController implements ParticipantHangoutPlanning, PartyP
             // --------- 4) send the notification to all the hangout's participants ---------
             // ------------------------------------------------------------------------------
         }
-        catch(PersistenceGenericException | DomainConstraintViolationException e){
+        catch(PersistenceGenericException e){
             HandlerSystemError handlerSystemError = HandlerSystemError.getInstance();
             handlerSystemError.logError(PLANNING_ERRSTR + e.getMessage(), e);
 

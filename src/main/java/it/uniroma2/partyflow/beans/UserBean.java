@@ -107,26 +107,7 @@ public class UserBean {
 
 // ------------------------Manage Date of Birth-------------------------
     private boolean isValidDate(String date) {
-        /*
-         * Defines the expected date format:
-         * dd   = two-digit day
-         * MM   = two-digit month
-         * uuuu = four-digit year
-         *
-         * STRICT mode ensures that the date actually exists.
-         */
-
-        // Defines the expected date format and enables strict validation.
-        DateTimeFormatter formatter = CommonDefinitions.DATE_FORMATTER;
-
-        try {
-            LocalDate.parse(date, formatter);
-        } catch (DateTimeParseException _) {
-            // Thrown when the date doesn't respect the format
-            return false;
-        }
-
-        return true;
+        return date.matches(CommonDefinitions.DATA_REGEX);
     }
 
     public String getDateOfBirth() {

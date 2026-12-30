@@ -5,6 +5,7 @@ import it.uniroma2.partyflow.daos.dao_factories.DaoAbstractFactory;
 import it.uniroma2.partyflow.daos.dao_interfaces.UserDaoInterface;
 import it.uniroma2.partyflow.errorhandlers.HandlerSystemError;
 import it.uniroma2.partyflow.exceptions.daoexception.*;
+import it.uniroma2.partyflow.exceptions.systemexception.DomainConstraintViolationException;
 import it.uniroma2.partyflow.exceptions.systemexception.InternalException;
 import it.uniroma2.partyflow.exceptions.uiexception.ApplicationException;
 import it.uniroma2.partyflow.exceptions.uiexception.InvalidFieldFormatException;
@@ -56,7 +57,7 @@ public class ManageProfileController {
      * @throws RequiredFieldException if a required field in the UserBean is missing
      * @throws InvalidFieldFormatException if a field in the UserBean has an invalid format
      */
-    public UserBean retriveProfile() throws ApplicationException, RequiredFieldException, InvalidFieldFormatException {
+    public UserBean retriveProfile() throws ApplicationException, RequiredFieldException, InvalidFieldFormatException, DomainConstraintViolationException {
         try{
             // 1) retrive session
             UserSession session = UserSession.getInstance();

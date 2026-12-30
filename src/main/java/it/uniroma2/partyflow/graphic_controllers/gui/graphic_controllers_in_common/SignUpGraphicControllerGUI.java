@@ -7,6 +7,7 @@ import it.uniroma2.partyflow.enums.Gender;
 import it.uniroma2.partyflow.errorhandlers.handlerui.HandlerJavaFxGUIError;
 import it.uniroma2.partyflow.errorhandlers.HandlerSystemError;
 
+import it.uniroma2.partyflow.exceptions.systemexception.DomainConstraintViolationException;
 import it.uniroma2.partyflow.exceptions.systemexception.InternalException;
 import it.uniroma2.partyflow.exceptions.uiexception.*;
 import it.uniroma2.partyflow.utilities.navigators.GUINavigatorSingleton;
@@ -209,7 +210,7 @@ public class SignUpGraphicControllerGUI {
 
         }
 
-        catch (InvalidFieldFormatException e) {
+        catch (InvalidFieldFormatException | DomainConstraintViolationException e) {
             /*
              * Handles invalid field formats in the sign-up form.
              * Delegates the display of the exception message

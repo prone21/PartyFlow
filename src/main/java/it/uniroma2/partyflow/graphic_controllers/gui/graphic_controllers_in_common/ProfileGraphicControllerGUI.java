@@ -4,6 +4,7 @@ import it.uniroma2.partyflow.app_controllers.ManageProfileController;
 import it.uniroma2.partyflow.beans.UserBean;
 import it.uniroma2.partyflow.errorhandlers.HandlerSystemError;
 import it.uniroma2.partyflow.errorhandlers.handlerui.HandlerJavaFxGUIError;
+import it.uniroma2.partyflow.exceptions.systemexception.DomainConstraintViolationException;
 import it.uniroma2.partyflow.exceptions.systemexception.InternalException;
 import it.uniroma2.partyflow.exceptions.uiexception.ApplicationException;
 import it.uniroma2.partyflow.exceptions.uiexception.InvalidFieldFormatException;
@@ -82,7 +83,7 @@ public class ProfileGraphicControllerGUI {
             fullNameLabel.setText(user.getName()+" "+user.getSurname());
             roleBadgeLabel.setText(user.getAccountType().toString());
         }
-        catch (ApplicationException e){
+        catch (ApplicationException | DomainConstraintViolationException e){
             HandlerJavaFxGUIError handlerJavaFxGUIError = HandlerJavaFxGUIError.getInstance();
             handlerJavaFxGUIError.errorMessage(e.getMessage());
         }

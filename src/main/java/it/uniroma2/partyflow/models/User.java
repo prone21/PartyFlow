@@ -2,6 +2,8 @@ package it.uniroma2.partyflow.models;
 
 import it.uniroma2.partyflow.enums.AccountType;
 import it.uniroma2.partyflow.enums.Gender;
+import it.uniroma2.partyflow.exceptions.systemexception.DomainConstraintViolationException;
+
 import java.time.LocalDate;
 import java.util.Objects;
 import java.time.ZoneId;
@@ -26,7 +28,7 @@ public class User {
 
 
     public User(String name, String surname, String email, String pwd,
-                    LocalDate dateOfBirth, AccountType accountType, Gender gender){
+                    LocalDate dateOfBirth, AccountType accountType, Gender gender) throws DomainConstraintViolationException {
 
 
         this.setName(name);
@@ -90,9 +92,10 @@ public class User {
 
     //un LocalDate rappresenta già una data che esiste nel calendario,
     // ma potrebbe non essere valida come data di nascita
-    public void setDateOfBirth (LocalDate date){
+    public void setDateOfBirth (LocalDate date) throws DomainConstraintViolationException {
         if (date != null && date.isAfter(LocalDate.now(ZoneId.systemDefault()))) {
-            throw new IllegalArgumentException("Date of birth cannot be in the future");
+            throw new DomainConstraintViolationException(
+                    "Date of birth cannot be in the future.");
         }
 
         this.dateOfBirth = date;

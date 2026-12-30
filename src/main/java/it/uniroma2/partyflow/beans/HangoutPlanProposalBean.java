@@ -40,26 +40,7 @@ public class HangoutPlanProposalBean {
     }
 
     private boolean isValidDate(String date) {
-        /*
-         * Defines the expected date format:
-         * dd   = two-digit day
-         * MM   = two-digit month
-         * uuuu = four-digit year
-         *
-         * STRICT mode ensures that the date actually exists.
-         */
-
-        // Defines the expected date format and enables strict validation.
-        DateTimeFormatter formatter = CommonDefinitions.DATE_FORMATTER;
-
-        try {
-            LocalDate.parse(date, formatter);
-        } catch (DateTimeParseException _) {
-            // Thrown when the date doesn't respect the format
-            return false;
-        }
-
-        return true;
+        return date.matches(CommonDefinitions.DATA_REGEX);
     }
     public void setDates(List<String> dates) throws InvalidFieldFormatException, RequiredProposalFieldException {
         if(dates == null || dates.isEmpty()){
@@ -88,24 +69,7 @@ public class HangoutPlanProposalBean {
 
 
     private boolean isValidTime(String time) {
-        /*
-         * Defines the expected time format:
-         * HH = two-digit hour (00-23)
-         * mm = two-digit minute (00-59)
-         *
-         * STRICT mode ensures that the time is valid.
-         */
-
-        DateTimeFormatter formatter = CommonDefinitions.TIME_FORMATTER;
-
-        try {
-            LocalTime.parse(time, formatter);
-        } catch (DateTimeParseException _) {
-            // Thrown when the time is invalid or does not respect the format.
-            return false;
-        }
-
-        return true;
+        return time.matches(CommonDefinitions.TIME_REGEX);
     }
 
 
@@ -177,7 +141,6 @@ public class HangoutPlanProposalBean {
     }
 
 
-    //REVIEW OCCHIO
     public void setRoles(List<String> participantRoles,
                          List<Integer> requiredParticipants) throws InvalidFieldFormatException, RequiredProposalFieldException {
         if(participantRoles == null || participantRoles.isEmpty() ||
@@ -208,33 +171,13 @@ public class HangoutPlanProposalBean {
 
 
     // ------------------- Manage submission deadline --------------------
-//REVIEW OCCHIO
     public String getSubmissionDeadline() {
         return this.submissionDeadline;
     }
 
 
     private boolean isValidSubmissionDeadline(String submissionDeadline) {
-        /*
-         * Defines the expected date and time format:
-         * dd   = two-digit day
-         * MM   = two-digit month
-         * uuuu = four-digit year
-         * HH   = two-digit hour (00-23)
-         * mm   = two-digit minute (00-59)
-         *
-         * STRICT mode ensures that both date and time are valid.
-         */
-
-        DateTimeFormatter formatter = CommonDefinitions.DATE_TIME_FORMATTER;
-
-        try {
-            LocalDateTime.parse(submissionDeadline, formatter);
-        } catch (DateTimeParseException _) {
-            return false;
-        }
-
-        return true;
+        return submissionDeadline.matches(CommonDefinitions.DATE_TIME_REGEX);
     }
 
 

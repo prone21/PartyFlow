@@ -75,11 +75,18 @@ public class HangoutPlanProposal {
 
 
     // -------------------------- domain operations --------------------------
-    public void addDate(LocalDate date) {
+    public void addDate(LocalDate date) throws DomainConstraintViolationException {
+        if (this.submissionDeadline != null) {
+            checkDeadline(this.submissionDeadline, date, Collections.min(this.times));
+        }
         this.dates.add(date);
     }
 
-    public void addTime(LocalTime time) {
+
+    public void addTime(LocalTime time) throws DomainConstraintViolationException {
+        if (this.submissionDeadline != null) {
+            checkDeadline(this.submissionDeadline, Collections.min(this.dates), time);
+        }
         this.times.add(time);
     }
 
@@ -91,7 +98,17 @@ public class HangoutPlanProposal {
         this.tasks.add(new Task(role, numOfParticipants));
     }
 
-    public void defineSubmissionDeadline(LocalDateTime deadline) {this.submissionDeadline = deadline;}
+    public void defineSubmissionDeadline(LocalDateTime deadline)
+            throws DomainConstraintViolationException {
+
+        if (deadline == null || this.dates.isEmpty() || this.times.isEmpty()) {
+            throw new DomainConstraintViolationException(
+                    "A submission deadline, at least one date and one time are required.");
+        }
+
+        checkDeadline(deadline, Collections.min(this.dates), Collections.min(this.times));
+        this.submissionDeadline = deadline;
+    }
 
     //REVIEW per ora sta bene, però sarebbe da capire bene le implicazioni
     public Set<Task> getTasks() {
@@ -102,6 +119,17 @@ public class HangoutPlanProposal {
         return copyTasks;
 
 
+    }
+
+
+    private void checkDeadline(LocalDateTime deadline, LocalDate date, LocalTime time)
+            throws DomainConstraintViolationException {
+
+        //Quindi entri nell'if quando la deadline è uguale o successiva alla data e all'ora proposte.
+        if (!deadline.isBefore(LocalDateTime.of(date, time))) {
+            throw new DomainConstraintViolationException(
+                    "The submission deadline must precede all proposed dates and times.");
+        }
     }
 
     //REVIEW va bene, però è capire come e quando usare
