@@ -170,22 +170,26 @@ public class PlanHangoutController implements ParticipantHangoutPlanning, PartyP
         }
     }
 
+
+    //REVIEW va bene, magari devi terminarlo ma i commenti sono ok. Il javadoc lo fai solo alla fine di tutto il metodo
     @Override
     public void proposeHangoutPlan(HangoutPlanProposalBean hangoutPlanProposalBean)
             throws ApplicationException,
             DomainConstraintViolationException {
+
+        LocalDateTime deadline;
+        Set<LocalDate> dates = new HashSet<>();
+        Set<LocalTime> times = new HashSet<>();
+        Set<String> locations = new HashSet<>();
+        Set<Task> tasks = new HashSet<>();
+
         try{
             UserSession userSession = UserSession.getInstance();
 
             // ----- 1) converts the HangoutPlanProposalBean in the corresponding model -----
-            HangoutPlanProposal hangoutPlanProposal = new HangoutPlanProposal();
-
-            hangoutPlanProposal.setHangoutName(userSession.getCurrentHangoutPlanning());
-
-
             try {
                 for (String date : hangoutPlanProposalBean.getDates()) {
-                    hangoutPlanProposal.addDate(
+                    dates.add(
                             LocalDate.parse(date, CommonDefinitions.DATE_FORMATTER)
                     );
                 }
@@ -195,41 +199,43 @@ public class PlanHangoutController implements ParticipantHangoutPlanning, PartyP
 
             try{
                 for(String time: hangoutPlanProposalBean.getTimes()){
-                    hangoutPlanProposal.addTime(LocalTime.parse(time, CommonDefinitions.TIME_FORMATTER));
+                    times.add(LocalTime.parse(time, CommonDefinitions.TIME_FORMATTER));
                 }
             }
             catch (DateTimeParseException _) {
                 throw new DomainConstraintViolationException("The time doesn't exist");
             }
 
-            for(String location: hangoutPlanProposalBean.getLocations()){
-                hangoutPlanProposal.addLocation(location);
-            }
+
+            locations.addAll(hangoutPlanProposalBean.getLocations());
+
 
             for(int i=0; i<hangoutPlanProposalBean.getParticipantRoles().size(); i++){
 
-                hangoutPlanProposal.addTask
-                        (hangoutPlanProposalBean.getParticipantRoles().get(i),
-                                hangoutPlanProposalBean.getRequiredParticipants().get(i)
+                tasks.add
+                        (
+                                new Task (
+                                        hangoutPlanProposalBean.getParticipantRoles().get(i),
+                                        hangoutPlanProposalBean.getRequiredParticipants().get(i)
+                                )
                         );
 
             }
 
-
-            //review è importante sia dopo per il controllo delle date con la submission deadline
-            // review alto coupling con ordine
-            // review a meno che levi il controllo là e lo metti in validate
             try{
-                hangoutPlanProposal.defineSubmissionDeadline(LocalDateTime.parse(
+                deadline = LocalDateTime.parse(
                         hangoutPlanProposalBean.getSubmissionDeadline(),
-                        CommonDefinitions.DATE_TIME_FORMATTER
-                ));
+                        CommonDefinitions.DATE_TIME_FORMATTER);
             }
             catch(DateTimeParseException _){
                 throw new DomainConstraintViolationException(
                         "The submission deadline contains an invalid date or time.");
             }
 
+            HangoutPlanProposal hangoutPlanProposal = new HangoutPlanProposal(
+                    userSession.getCurrentHangoutPlanning(),deadline, dates,
+                    times, locations, tasks
+            );
 
             // ------------------------------------------------------------------------------
 
@@ -239,7 +245,6 @@ public class PlanHangoutController implements ParticipantHangoutPlanning, PartyP
             hangoutPlanProposalDao.insertHangoutPlanProposal(hangoutPlanProposal);
             // ------------------------------------------------------------------------------
 
-            //REVIEW è strano che InvalidPersistenceTypeException non lo da getHangotuPlanProposalDao
 
             // --------- 3) attach the hangoutplanproposal to the relative hangout ----------
             HangoutDaoInterface hangoutDaoInterface = daoAbstractFactory.getHangoutDao();

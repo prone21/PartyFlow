@@ -3,22 +3,19 @@ package it.uniroma2.partyflow.models;
 import it.uniroma2.partyflow.enums.HangoutState;
 import it.uniroma2.partyflow.errorhandlers.HandlerSystemError;
 import it.uniroma2.partyflow.exceptions.systemexception.DomainConstraintViolationException;
-import java.time.LocalDate;
-import java.time.LocalTime;
 import java.util.*;
 
-
+//REVIEW quando risolvi tutti i review allora fai il javadoc
 public class Hangout {
     private String hangoutName = "";
     private String description = "";
     private String partyPlannerPlanning = "";
     private HangoutState state = null;
 
-    // Composition (0..1): the proposal's lifecycle depends on the hangout.
+    // Composition (0..1)
     private HangoutPlanProposal hangoutPlanProposal;
 
-    // Aggregation (1...*): participants can exist independently of the hangout.
-    // garantisce ordine ed unicità secondo la stessa chiave: l'email
+    // Aggregation (1...*)
     private final Set<Participant> participants = new HashSet<>();
 
     public Hangout(String hangoutName, String description, String partyPlannerPlanning,
@@ -74,13 +71,13 @@ public class Hangout {
     public void setParticipants(Set<Participant> participants)
             throws DomainConstraintViolationException {
 
+        // This if-statement is important because of the Aggregation (1...*) specified in the class diagram
         if (participants == null || participants.isEmpty()) {
             throw new DomainConstraintViolationException(
-                    "An hangout must have at least one participant.");
+                    "A hangout must have at least one participant.");
         }
 
         this.participants.clear();
-        // L'ordinamento e l'unicità per email vengono applicati dal TreeSet interno durante addAll().
         this.participants.addAll(participants);
     }
 
@@ -89,38 +86,20 @@ public class Hangout {
 
     // -------------------------- domain operations --------------------------
 
+    /*
+        Collections.unmodifiableSet() prevents callers from modifying
+        the internal collection through its getter, ensuring that changes
+        can only be made through the dedicated methods of the class.
+     */
     public Set<Participant> getParticipants() {
         return Collections.unmodifiableSet(this.participants);
     }
 
+
+    // REVIEW da rivedere quando abbiamo a che fare con le opinioni e quindi poi fai il javadoc
     public void attachHangoutPlanProposal(HangoutPlanProposal proposal) throws DomainConstraintViolationException {
         try{
-            // Creates a new proposal instance to preserve exclusive ownership.
-            HangoutPlanProposal proposalCopy = new HangoutPlanProposal();
-
-            proposalCopy.setHangoutName(proposal.getHangoutName());
-            proposalCopy.defineSubmissionDeadline(proposal.getSubmissionDeadline());
-
-            // LocalDate is immutable, so its references can be safely shared.
-            for (LocalDate date : proposal.getDates()) {
-                proposalCopy.addDate(date);
-            }
-
-            // LocalTime is immutable.
-            for (LocalTime time : proposal.getTimes()) {
-                proposalCopy.addTime(time);
-            }
-
-            // String is immutable.
-            for (String location : proposal.getLocations()) {
-                proposalCopy.addLocation(location);
-            }
-
-            proposalCopy.setTasks(proposal.getTasks());
-
             /*
-            REVIEW da rivedere quando abbiamo a che fare con le opinioni
-
             // Creates independent copies of the opinions,
             // preserving references to the associated participants.
             for (HangoutOpinion opinion : proposal.getHangoutOpinions()) {
@@ -139,8 +118,18 @@ public class Hangout {
 
              */
 
-            // Assigns the copied proposal instead of the original reference.
-            this.hangoutPlanProposal = proposalCopy;
+            // Assigns the copied proposal instead of the original reference because of the
+            // Composition (0..1) defined in the class diagram.
+
+            // Creates a new proposal instance to preserve exclusive ownership.
+            this.hangoutPlanProposal = new HangoutPlanProposal(
+                    proposal.getHangoutName(),
+                    proposal.getSubmissionDeadline(),
+                    proposal.getDates(),
+                    proposal.getTimes(),
+                    proposal.getLocations(),
+                    proposal.getTasks()
+            );
             this.setState(HangoutState.IN_PLANNING);
         }
         catch(DomainConstraintViolationException e){

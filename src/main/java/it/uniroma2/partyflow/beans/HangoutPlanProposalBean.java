@@ -4,25 +4,34 @@ import it.uniroma2.partyflow.enums.PROPOSAL_FIELDS;
 import it.uniroma2.partyflow.exceptions.uiexception.InvalidFieldFormatException;
 import it.uniroma2.partyflow.exceptions.uiexception.RequiredProposalFieldException;
 import it.uniroma2.partyflow.utilities.CommonDefinitions;
-
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.LocalTime;
-import java.time.format.DateTimeFormatter;
-import java.time.format.DateTimeParseException;
-import java.util.ArrayList;
 import java.util.List;
 
-//NOTE manca il javadoc
+/**
+ * Collects the data entered by the party planner.
+ *
+ * <p>The setters check for missing values and validate the format
+ * of the supplied input.</p>
+ *
+ * <p>The setters validate the supplied values but cannot detect
+ * missing fields if the corresponding setters are never called.</p>
+ *
+ * <p>Once the proposal has been filled in, call
+ * {@link #validateRequiredLists()} to verify that each required
+ * list contains at least one element. This method checks only the
+ * lists; {@link #setSubmissionDeadline(String)} validates the
+ * submission deadline separately.</p>
+ */
 
 public class HangoutPlanProposalBean {
     private String hangoutName;
-    private List<String> dates = new ArrayList<>();
-    private List<String> times = new ArrayList<>();
-    private List<String> locations =  new ArrayList<>();
-    private List<String> participantRoles =  new ArrayList<>();
-    private List<Integer> requiredParticipants =  new ArrayList<>();
-    private String submissionDeadline = "";
+    private List<String> dates;
+    private List<String> times;
+    private List<String> locations;
+    private List<String> participantRoles;
+    private List<Integer> requiredParticipants;
+    private String submissionDeadline;
+
+
 
     // --------- Manage hangout name ---------
     public String getHangoutName() {
@@ -42,16 +51,14 @@ public class HangoutPlanProposalBean {
     private boolean isValidDate(String date) {
         return date.matches(CommonDefinitions.DATA_REGEX);
     }
+
     public void setDates(List<String> dates) throws InvalidFieldFormatException, RequiredProposalFieldException {
-        if(dates == null || dates.isEmpty()){
-            throw new RequiredProposalFieldException(PROPOSAL_FIELDS.DATE);
-        }
         for(String date: dates){
             if(date == null || date.isBlank()){
                 throw new RequiredProposalFieldException(PROPOSAL_FIELDS.DATE);
             }
             else if(!this.isValidDate(date)){
-                throw new InvalidFieldFormatException("Invalid date. Please enter an existing date in " +
+                throw new InvalidFieldFormatException("Invalid date. Please enter a date in " +
                         CommonDefinitions.DATA_FORMAT_EXTERNAL + " format.");
             }
         }
@@ -67,17 +74,11 @@ public class HangoutPlanProposalBean {
         return this.times;
     }
 
-
     private boolean isValidTime(String time) {
         return time.matches(CommonDefinitions.TIME_REGEX);
     }
 
-
-
     public void setTimes(List<String> times) throws InvalidFieldFormatException, RequiredProposalFieldException {
-        if(times == null || times.isEmpty()){
-            throw new RequiredProposalFieldException(PROPOSAL_FIELDS.TIME);
-        }
         for(String time: times){
             if(time == null || time.isBlank()){
                 throw new RequiredProposalFieldException(PROPOSAL_FIELDS.TIME);
@@ -100,7 +101,7 @@ public class HangoutPlanProposalBean {
     }
 
     private boolean isValidLocation(String location) {
-        // decompose the string using like division character dhe pipe.
+        // decompose the string using like division character the pipe.
         // using -1 you said that there isn't an upper bound for the pipes in the string
         // also said that if you have a string like "pippo|" the string will be divided in ("pippo", "").
         String[] parts = location.split("\\|", -1);
@@ -112,9 +113,6 @@ public class HangoutPlanProposalBean {
     }
 
     public void setLocations(List<String> locations) throws InvalidFieldFormatException, RequiredProposalFieldException {
-        if(locations == null || locations.isEmpty()){
-            throw new RequiredProposalFieldException(PROPOSAL_FIELDS.LOCATION);
-        }
         for(String location: locations){
             if (location == null || location.isBlank()) {
                 throw new RequiredProposalFieldException(PROPOSAL_FIELDS.LOCATION);
@@ -143,11 +141,6 @@ public class HangoutPlanProposalBean {
 
     public void setRoles(List<String> participantRoles,
                          List<Integer> requiredParticipants) throws InvalidFieldFormatException, RequiredProposalFieldException {
-        if(participantRoles == null || participantRoles.isEmpty() ||
-                requiredParticipants == null || requiredParticipants.isEmpty()){
-
-            throw new RequiredProposalFieldException(PROPOSAL_FIELDS.ROLE);
-        }
 
         if (participantRoles.size() != requiredParticipants.size()) {
             throw new InvalidFieldFormatException(
@@ -193,18 +186,22 @@ public class HangoutPlanProposalBean {
     }
     // -------------------------------------------------------------------
 
+
     public void validateRequiredLists() throws RequiredProposalFieldException {
-        if(this.getDates().isEmpty()){
+        if(this.getDates() == null || this.getDates().isEmpty()){
             throw new RequiredProposalFieldException(PROPOSAL_FIELDS.DATE);
         }
-        else if (this.getTimes().isEmpty()) {
+        else if (this.getTimes() == null || this.getTimes().isEmpty()) {
             throw new RequiredProposalFieldException(PROPOSAL_FIELDS.TIME);
         }
-        else if (this.getLocations().isEmpty()) {
+        else if (this.getLocations() == null || this.getLocations().isEmpty()) {
             throw new RequiredProposalFieldException(PROPOSAL_FIELDS.LOCATION);
         }
         else if (this.getParticipantRoles().isEmpty() ||
-                this.getRequiredParticipants().isEmpty()) {
+                this.getRequiredParticipants().isEmpty() ||
+                this.getParticipantRoles() == null ||
+                this.getRequiredParticipants() == null) {
+
             throw new RequiredProposalFieldException(PROPOSAL_FIELDS.ROLE);
         }
     }

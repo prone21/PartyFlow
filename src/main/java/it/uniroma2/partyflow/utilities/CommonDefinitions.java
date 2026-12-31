@@ -10,7 +10,16 @@ import java.time.format.DateTimeFormatter;
 import java.time.format.ResolverStyle;
 import java.util.Comparator;
 
-//NOTE a meno di aggiunte è ok
+/**
+ * <p>Centralizes definitions shared across the application to ensure
+ * consistency and avoid duplication.</p>
+ *
+ * <p>Keeping each definition in one place allows changes to be made
+ * without updating every class that uses it.</p>
+ *
+ * <p>This utility class provides only static members and cannot
+ * be instantiated by callers.</p>
+ */
 
 public final class CommonDefinitions {
 
@@ -30,6 +39,7 @@ public final class CommonDefinitions {
     public static final String DATE_TIME_FORMAT_INTERNAL = "dd/MM/uuuu HH:mm";
     public static final String DATE_TIME_FORMAT_EXTERNAL = "dd/MM/yyyy HH:mm";
     // ------------------------------------------------------
+
 
 
     // --------------------- formatters ---------------------
@@ -59,6 +69,7 @@ public final class CommonDefinitions {
     public static final Comparator<Task> TASK_COMPARATOR =
             Comparator.comparing(task -> task.getParticipantRole());
 
+    // String.CASE_INSENSITIVE_ORDER is a comparator that compares strings in lexicographical order, ignoring case.
     public static final Comparator<String> ALPHABETIC_COMPARATOR =
             String.CASE_INSENSITIVE_ORDER;
 
